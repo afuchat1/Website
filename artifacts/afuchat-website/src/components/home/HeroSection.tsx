@@ -14,7 +14,7 @@ export default function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               className="text-blue-400 font-semibold text-[10px] sm:text-xs uppercase tracking-widest mb-3 sm:mb-5"
             >
-              Independent products. Built for you.
+              ATL Uganda. Independent products.
             </motion.p>
             <motion.h1
               initial={{ opacity: 0, y: 24 }}

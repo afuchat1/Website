@@ -5,7 +5,7 @@ import { PRODUCT_DATA } from '@/data/products';
 const BASE_URL = 'https://afuchat.com';
 
 export const metadata: Metadata = {
-  title: 'All Products — Eight Tools, One Ecosystem',
+  title: 'ATL Uganda Products — Eight Independent Digital Tools',
   description:
     'Explore eight standalone digital products: AfuMail, AfuChat, AfuAI, AfuCloud, AfuMovies, AfuMall, AfuNews, and AfuBlog. Each built to excel independently, better together.',
   keywords: [
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${BASE_URL}/products` },
   openGraph: {
-    title: 'All AfuChat Products — Eight Tools, One Ecosystem',
+    title: 'ATL Uganda Products — Eight Independent Digital Tools',
     description:
       'Explore eight standalone digital products. Each built to excel independently, better together.',
     url: `${BASE_URL}/products`,
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
         url: '/illustrations/ill-sec-products.webp',
         width: 1200,
         height: 630,
-        alt: 'AfuChat product suite — eight independent tools',
+        alt: 'ATL Uganda product suite — eight independent digital tools',
       },
     ],
   },
@@ -32,8 +32,8 @@ export const metadata: Metadata = {
 const itemListJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'AfuChat Products',
-  description: 'Eight independent digital products by AfuChat Technologies',
+  name: 'ATL Uganda Products',
+  description: 'Eight independent digital products from ATL Uganda and AfuChat Technologies Limited.',
   numberOfItems: PRODUCT_DATA.length,
   itemListElement: PRODUCT_DATA.map((p, i) => ({
     '@type': 'ListItem',

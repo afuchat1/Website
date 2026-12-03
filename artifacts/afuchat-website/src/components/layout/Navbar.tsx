@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ChevronDown, Github } from 'lucide-react';
 import { PRODUCT_DATA } from '@/data/products';
+import BrandLogo from '@/components/layout/BrandLogo';
 
-const LOGO_SRC = '/assets/afuchat_logo_transparent.png';
 const GITHUB_REPO_URL = 'https://github.com/afuchat1/Website';
 
 function formatStars(count: number) {
@@ -90,10 +90,7 @@ export default function Navbar() {
       <div className="max-container container-pad h-16 flex items-center justify-between">
 
         {/* ── Logo ── */}
-        <Link href="/" className="flex items-center gap-2 flex-shrink-0">
-          <img src={LOGO_SRC} alt="AfuChat" className="h-8 w-auto" />
-          <span className="font-bold text-white text-lg">AfuChat</span>
-        </Link>
+        <BrandLogo />
 
         {/* ── Desktop Nav ── */}
         <nav className="hidden md:flex items-center gap-7">

@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: [product.name, product.category, 'AfuChat', ...product.features],
     alternates: { canonical: `${BASE_URL}${product.path}` },
     openGraph: {
-      title: `${product.name} — ${product.tagline} | AfuChat`,
+      title: `${product.name} — ${product.tagline} | ATL Uganda`,
       description: product.description,
       url: `${BASE_URL}${product.path}`,
       images: [

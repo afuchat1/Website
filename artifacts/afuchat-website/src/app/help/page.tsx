@@ -4,13 +4,13 @@ import GenericPageView from '@/views/GenericPage';
 const BASE_URL = 'https://afuchat.com';
 
 export const metadata: Metadata = {
-  title: 'Help Center — AfuChat',
+  title: 'Help Center — ATL Uganda',
   description:
     'Get help with AfuChat products. Browse documentation, FAQs, and support resources for AfuMail, AfuChat, AfuAI, AfuCloud, AfuMovies, AfuMall, AfuNews, and AfuBlog.',
   keywords: ['AfuChat help', 'support', 'documentation', 'FAQ', 'AfuChat guide', 'customer support'],
   alternates: { canonical: `${BASE_URL}/help` },
   openGraph: {
-    title: 'AfuChat Help Center',
+    title: 'ATL Uganda Help Center',
     description: 'Documentation, FAQs, and support for all AfuChat products.',
     url: `${BASE_URL}/help`,
     images: [{ url: '/illustrations/ill-sec-help.webp', width: 1200, height: 630, alt: 'AfuChat help center' }],
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  name: 'AfuChat Help Center',
+  name: 'ATL Uganda Help Center',
   url: `${BASE_URL}/help`,
   mainEntity: [
     {

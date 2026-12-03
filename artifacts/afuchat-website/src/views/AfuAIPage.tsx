@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react';
 import { ScanSearch, BrainCircuit, Activity, Copy, Check, ArrowRight, Github } from 'lucide-react';
 import { PRODUCT_DATA } from '@/data/products';
 import { openCookiePreferences } from '@/lib/cookieConsent';
+import BrandLogo from '@/components/layout/BrandLogo';
 
 /* ─────────────────────────────────────────────
    COPY BUTTON
@@ -123,7 +124,6 @@ for await (const event of client.chat.stream({
 /* ─────────────────────────────────────────────
    INLINE FOOTER
 ───────────────────────────────────────────── */
-const _FL = '/assets/afuchat_logo_transparent.png';
 const _FT = '/assets/trustpilot_logo.png';
 const _FG = '/assets/google_play_badge.png';
 const ENGagera_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.engagera.mobile';
@@ -144,7 +144,7 @@ function PageFooter() {
       <div className="max-container container-pad pt-14 pb-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10 md:mb-12">
           <div className="col-span-1 sm:col-span-2 md:col-span-1">
-            <Link href="/" className="flex items-center gap-2.5 mb-4"><img src={_FL} alt="AfuChat" className="h-7 w-auto" /><span className="text-white font-bold text-base">AfuChat</span></Link>
+            <BrandLogo className="mb-4" markClassName="h-7 w-7" nameClassName="text-base" />
             <p className="text-white/38 text-sm leading-relaxed mb-4">Independent products.<br />Built for the world.</p>
             <div className="flex items-center gap-3 flex-wrap mb-4">
               <a href="https://www.trustpilot.com/review/afuchat.com" target="_blank" rel="noopener noreferrer" className="bg-white hover:bg-white/90 transition-colors rounded-full px-3 py-1.5 flex items-center"><img src={_FT} alt="Trustpilot" className="h-4 w-auto" loading="lazy" /></a>

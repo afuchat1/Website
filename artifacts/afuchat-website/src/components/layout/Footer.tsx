@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { PRODUCT_DATA } from '@/data/products';
 import { TRUSTPILOT_PROFILE_URL, TRUSTPILOT_SUMMARY } from '@/data/trustpilot';
 import { openCookiePreferences } from '@/lib/cookieConsent';
+import BrandLogo from '@/components/layout/BrandLogo';
 
-const LOGO_SRC         = '/assets/afuchat_logo_transparent.png';
 const TRUSTPILOT_LOGO  = '/assets/trustpilot_logo.png';
 const GOOGLE_PLAY_BADGE = '/assets/google_play_badge.png';
 const AFUCHAT_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.afuchat.afuapp';
@@ -47,10 +47,7 @@ export default function Footer() {
 
           {/* Brand */}
           <div className="col-span-1 sm:col-span-2 md:col-span-1">
-            <Link href="/" className="flex items-center gap-2.5 mb-5">
-              <img src={LOGO_SRC} alt="AfuChat" className="h-8 w-auto" />
-              <span className="text-white font-bold text-lg">AfuChat</span>
-            </Link>
+            <BrandLogo className="mb-5" />
             <p className="text-white/40 text-sm leading-relaxed mb-5">
               Independent products.<br />Built for the world.
             </p>

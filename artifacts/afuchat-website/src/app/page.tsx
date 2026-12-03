@@ -2,21 +2,21 @@ import type { Metadata } from 'next';
 import HomeView from '@/views/Home';
 
 export const metadata: Metadata = {
-  title: 'AfuChat — Powerful tools. Standalone brilliance. Zero friction.',
+  title: 'ATL Uganda — Independent Digital Products & Technology',
   description:
-    'Whether you need blazingly fast chat, secure cloud storage, or an intelligent assistant — pick what you need. They work perfectly apart, and even better together.',
+    'Explore ATL Uganda’s technology platform, with independent products for AI, messaging, cloud storage, email, streaming, shopping, news, and publishing.',
   alternates: { canonical: 'https://afuchat.com/' },
   openGraph: {
-    title: 'AfuChat — Powerful tools. Standalone brilliance. Zero friction.',
+    title: 'ATL Uganda — Independent Digital Products & Technology',
     description:
-      'Whether you need blazingly fast chat, secure cloud storage, or an intelligent assistant — pick what you need.',
+      'Explore independent digital products from ATL Uganda.',
     url: 'https://afuchat.com/',
     images: [
       {
-        url: '/assets/afuchat_logo_transparent.png',
+        url: '/assets/atl-uganda-og.png',
         width: 1200,
         height: 630,
-        alt: 'AfuChat homepage — independent tools for everyone',
+        alt: 'ATL Uganda — independent digital products',
       },
     ],
   },

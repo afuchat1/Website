@@ -129,7 +129,7 @@ export default function CookieConsent() {
         </div>
 
         <p className="text-sm text-white/50 leading-relaxed mb-5">
-          AfuChat uses four types of cookies as described below. You can decide which categories of
+          ATL Uganda uses four types of cookies as described below. You can decide which categories of
           cookies you wish to accept to improve your experience on our site. To learn more, please read our{' '}
           <a href="/legal/cookies" className="text-blue-400 hover:text-blue-300 underline underline-offset-2">
             Cookie Policy

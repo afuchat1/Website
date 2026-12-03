@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   keywords: ['AfuChat reviews', 'AfuChat Trustpilot', 'AfuChat rating', 'user reviews'],
   alternates: { canonical: `${BASE_URL}/reviews` },
   openGraph: {
-    title: `AfuChat Reviews — ${TRUSTPILOT_SUMMARY.rating} Stars on Trustpilot`,
+    title: `ATL Uganda Reviews — ${TRUSTPILOT_SUMMARY.rating} Stars on Trustpilot`,
     description: `${TRUSTPILOT_SUMMARY.reviewCount} verified reviews. Real users share their experiences with AfuChat products.`,
     url: `${BASE_URL}/reviews`,
     images: [{ url: '/assets/trustpilot_logo.png', width: 1200, height: 630, alt: 'AfuChat Trustpilot reviews' }],
@@ -20,10 +20,10 @@ export const metadata: Metadata = {
 const reviewsJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Product',
-  name: 'AfuChat',
-  description: 'Eight independent digital products by AfuChat Technologies',
+  name: 'ATL Uganda',
+  description: 'Independent digital products from ATL Uganda and AfuChat Technologies Limited.',
   url: BASE_URL,
-  image: `${BASE_URL}/assets/afuchat_logo_transparent.png`,
+  image: `${BASE_URL}/assets/atl-uganda-og.png`,
   brand: { '@type': 'Brand', name: 'AfuChat Technologies Limited' },
   aggregateRating: {
     '@type': 'AggregateRating',

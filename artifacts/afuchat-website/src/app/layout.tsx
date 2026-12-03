@@ -8,12 +8,13 @@ const BASE_URL = 'https://afuchat.com';
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: 'AfuChat — Powerful tools. Standalone brilliance.',
-    template: '%s | AfuChat',
+    default: 'ATL Uganda — Independent Digital Products & Technology',
+    template: '%s | ATL Uganda',
   },
   description:
-    'AfuChat Technologies builds eight independent digital products — AfuMail, AfuChat, AfuAI, AfuCloud, AfuMovies, AfuMall, AfuNews, and AfuBlog. Use one, use them all.',
+    'ATL Uganda is a technology platform for independent AI, messaging, cloud, email, streaming, shopping, news, and publishing products for people and teams.',
   keywords: [
+    'ATL Uganda', 'Uganda technology company', 'AfuChat Technologies Limited',
     'AfuChat', 'AfuMail', 'AfuAI', 'AfuCloud', 'AfuMovies', 'AfuMall', 'AfuNews', 'AfuBlog',
     'messaging', 'cloud storage', 'AI assistant', 'email', 'streaming', 'shopping',
   ],
@@ -35,16 +36,16 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: BASE_URL,
-    siteName: 'AfuChat',
-    title: 'AfuChat — Powerful tools. Standalone brilliance.',
+    siteName: 'ATL Uganda',
+    title: 'ATL Uganda — Independent Digital Products & Technology',
     description:
-      'Eight independent digital products that work perfectly apart and even better together.',
+      'Explore independent messaging, AI, cloud, email, entertainment, shopping, news, and publishing products from ATL Uganda.',
     images: [
       {
-        url: '/assets/afuchat_logo_transparent.png',
+        url: '/assets/atl-uganda-og.png',
         width: 1200,
         height: 630,
-        alt: 'AfuChat — Independent tools for everyone',
+        alt: 'ATL Uganda — Independent digital products',
         type: 'image/png',
       },
     ],
@@ -53,14 +54,17 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@afuchat',
     creator: '@afuchat',
-    title: 'AfuChat — Powerful tools. Standalone brilliance.',
+    title: 'ATL Uganda — Independent Digital Products & Technology',
     description:
-      'Eight independent digital products that work perfectly apart and even better together.',
-    images: ['/assets/afuchat_logo_transparent.png'],
+      'Explore independent digital products from ATL Uganda.',
+    images: ['/assets/atl-uganda-og.png'],
   },
   icons: {
-    icon: [{ url: '/favicon.png', type: 'image/png' }],
-    shortcut: '/favicon.png',
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.png', type: 'image/png' },
+    ],
+    shortcut: '/favicon.svg',
     apple: '/favicon.png',
   },
   alternates: { canonical: BASE_URL },
@@ -71,12 +75,14 @@ const orgJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'AfuChat Technologies Limited',
+  alternateName: 'ATL Uganda',
   url: BASE_URL,
   logo: {
     '@type': 'ImageObject',
-    url: `${BASE_URL}/assets/afuchat_logo_transparent.png`,
+    url: `${BASE_URL}/assets/atl-uganda-logo.svg`,
     width: 512,
     height: 512,
+    caption: 'ATL Uganda logo',
   },
   sameAs: [
     'https://github.com/afuchat1/Website',
@@ -92,15 +98,10 @@ const orgJsonLd = {
 const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'AfuChat',
+  name: 'ATL Uganda',
   url: BASE_URL,
   description:
-    'Eight independent digital products: AfuMail, AfuChat, AfuAI, AfuCloud, AfuMovies, AfuMall, AfuNews, and AfuBlog.',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: { '@type': 'EntryPoint', urlTemplate: `${BASE_URL}/products/{search_term_string}` },
-    'query-input': 'required name=search_term_string',
-  },
+    'ATL Uganda is the digital product showcase for AfuChat Technologies Limited, with independent products for messaging, AI, cloud storage, email, entertainment, shopping, news, and publishing.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

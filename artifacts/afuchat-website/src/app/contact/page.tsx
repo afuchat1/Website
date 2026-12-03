@@ -4,12 +4,12 @@ import GenericPageView from '@/views/GenericPage';
 const BASE_URL = 'https://afuchat.com';
 
 export const metadata: Metadata = {
-  title: 'Contact — AfuChat',
+  title: 'Contact — ATL Uganda',
   description:
     "Get in touch with the AfuChat team. We're here to help with product questions, partnerships, press inquiries, and enterprise sales.",
   alternates: { canonical: `${BASE_URL}/contact` },
   openGraph: {
-    title: 'Contact AfuChat',
+    title: 'Contact ATL Uganda',
     description: "We're here to help with product questions, partnerships, and enterprise sales.",
     url: `${BASE_URL}/contact`,
     images: [{ url: '/illustrations/ill-sec-contact.webp', width: 1200, height: 630, alt: 'Contact AfuChat' }],

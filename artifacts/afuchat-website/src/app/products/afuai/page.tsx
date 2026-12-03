@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   keywords: ['AfuAI', 'AI assistant', 'artificial intelligence', 'AfuChat AI', 'smart assistant', 'voice recognition'],
   alternates: { canonical: `${BASE_URL}/products/afuai` },
   openGraph: {
-    title: 'AfuAI — Intelligence, Built In | AfuChat',
+    title: 'AfuAI — Intelligence, Built In | ATL Uganda',
     description:
       'Your personal smart assistant. Context-aware, deeply integrated, and powered by live web search.',
     url: `${BASE_URL}/products/afuai`,
