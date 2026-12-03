@@ -24,6 +24,7 @@ export default function BrandLogo({
         width={40}
         height={40}
         className={`${markClassName} object-contain`}
+        style={{ filter: 'brightness(0) invert(1)' }}
       />
       <span className={`font-bold text-white ${nameClassName}`}>ATL Uganda</span>
     </Link>

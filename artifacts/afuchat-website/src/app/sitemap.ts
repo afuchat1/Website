@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/about/leadership`,   lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE_URL}/about/careers`,      lastModified: now, changeFrequency: 'weekly',  priority: 0.6 },
     { url: `${BASE_URL}/about/press`,        lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${BASE_URL}/about/brand`,        lastModified: now, changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${BASE_URL}/logos`,              lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE_URL}/contact`,            lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/help`,               lastModified: now, changeFrequency: 'weekly',  priority: 0.6 },
     { url: `${BASE_URL}/legal/privacy`,      lastModified: now, changeFrequency: 'monthly', priority: 0.4 },

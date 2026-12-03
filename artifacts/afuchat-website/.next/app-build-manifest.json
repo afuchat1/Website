@@ -16,15 +16,20 @@
       "static/chunks/main-app.js",
       "static/chunks/app/page.js"
     ],
-    "/robots.txt/route": [
+    "/logos/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/robots.txt/route.js"
+      "static/chunks/app/logos/page.js"
     ],
     "/sitemap.xml/route": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
       "static/chunks/app/sitemap.xml/route.js"
+    ],
+    "/about/brand/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/about/brand/page.js"
     ]
   }
 }

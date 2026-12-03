@@ -1,5 +1,6 @@
 {
-  "/robots.txt/route": "app/robots.txt/route.js",
   "/sitemap.xml/route": "app/sitemap.xml/route.js",
-  "/page": "app/page.js"
+  "/page": "app/page.js",
+  "/logos/page": "app/logos/page.js",
+  "/about/brand/page": "app/about/brand/page.js"
 }

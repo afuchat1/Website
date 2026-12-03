@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { PRODUCT_DATA } from '@/data/products';
 import {
-  illSecAbout, illSecBrand, illSecCareers, illSecContact,
+  illSecAbout, illSecCareers, illSecContact,
   illSecEnterprise, illSecHelp, illSecIdentity, illSecLeadership,
   illSecPress, illSecSecurity, illSecSitemap,
 } from '@/data/illustrations';
@@ -70,14 +70,6 @@ const PAGE_CONTENT: Record<string, {
       { heading: 'Media resources', body: 'Journalists and content creators can find our logo assets, product screenshots, and executive bios in our press kit. For interview requests or embargoed briefings, reach out to our communications team directly.' },
       { heading: 'Recent coverage', body: 'AfuChat has been featured in leading technology and business publications covering our approach to building fast, focused digital tools.' },
       { heading: 'Press contact', body: 'For all media inquiries, email press@afuchat.com. We aim to respond to journalists within one business day.' },
-    ],
-  },
-  brand: {
-    accent: '#8B5CF6', illustration: illSecBrand,
-    sections: [
-      { heading: 'Our visual identity', body: 'The AfuChat brand is built around a single idea — clarity. Our logo, color palette, and typography are designed to feel consistent across our product suite while giving each app its own distinct personality.' },
-      { heading: 'Logo usage', body: 'Please do not alter, recolor, or distort the AfuChat logo. Maintain clear space around it equal to the height of the logomark, and always use the provided source files rather than recreating it.' },
-      { heading: 'Download assets', body: 'Approved logos, color specifications, and typography guidelines are available for partners and press upon request at brand@afuchat.com.' },
     ],
   },
   help: {

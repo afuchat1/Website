@@ -95,6 +95,7 @@ export default function Footer() {
                 { label: 'About',      href: '/about' },
                 { label: 'Developers', href: '/developers' },
                 { label: 'Partners',   href: '/partners' },
+                { label: 'Logos',      href: '/logos' },
                 { label: 'Careers',    href: '/about/careers' },
               ].map(l => (
                 <li key={l.href}>
