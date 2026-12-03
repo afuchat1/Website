@@ -111,14 +111,6 @@ const PAGE_CONTENT: Record<string, {
       { heading: 'Service Modifications', body: 'We reserve the right to modify or discontinue any part of our services at any time. We will provide reasonable notice of significant changes whenever possible.' },
     ],
   },
-  cookies: {
-    accent: '#F59E0B',
-    sections: [
-      { heading: 'What Are Cookies', body: 'Cookies are small text files stored on your device when you visit our website. They help us recognize your device and remember your preferences.' },
-      { heading: 'How We Use Them', body: 'We use cookies for essential website functions and, when permitted, analytics to understand how people interact with our site so we can improve it.' },
-      { heading: 'Your Choices', body: 'You can control cookie settings through your browser preferences. However, disabling certain cookies may limit your ability to use some features of our products.' },
-    ],
-  },
 };
 
 const fallback = {
@@ -162,7 +154,7 @@ export default function GenericPage({ title, type }: GenericPageProps) {
       </div>
 
       {/* Related products */}
-      {!['privacy', 'terms', 'cookies'].includes(type) && (
+      {!['privacy', 'terms'].includes(type) && (
         <div className="max-container container-pad py-16">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10">
             <p className="font-semibold text-xs uppercase tracking-widest mb-3 text-white/50">Our Products</p>

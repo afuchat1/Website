@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 type Partner = {
   name: string;
@@ -95,18 +95,23 @@ function PartnerCard({ partner, colored, onToggle, duplicate = false }: {
 }
 
 export default function PartnersShowcase() {
-  const [coloredPartners, setColoredPartners] = useState<Set<string>>(() => new Set());
+  const [coloredPartner, setColoredPartner] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!coloredPartner) return;
+
+    const clearWhenClickingAway = (event: PointerEvent) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('.partner-logo-toggle')) return;
+      setColoredPartner(null);
+    };
+
+    document.addEventListener('pointerdown', clearWhenClickingAway);
+    return () => document.removeEventListener('pointerdown', clearWhenClickingAway);
+  }, [coloredPartner]);
 
   function togglePartnerColor(name: string) {
-    setColoredPartners((current) => {
-      const next = new Set(current);
-      if (next.has(name)) {
-        next.delete(name);
-      } else {
-        next.add(name);
-      }
-      return next;
-    });
+    setColoredPartner((current) => (current === name ? null : name));
   }
 
   return (
@@ -124,7 +129,7 @@ export default function PartnersShowcase() {
             <PartnerCard
               key={partner.name}
               partner={partner}
-              colored={coloredPartners.has(partner.name)}
+              colored={coloredPartner === partner.name}
               onToggle={togglePartnerColor}
             />
           ))}
@@ -132,7 +137,7 @@ export default function PartnersShowcase() {
             <PartnerCard
               key={`${partner.name}-duplicate`}
               partner={partner}
-              colored={coloredPartners.has(partner.name)}
+              colored={coloredPartner === partner.name}
               onToggle={togglePartnerColor}
               duplicate
             />

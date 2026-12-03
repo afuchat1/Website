@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
-import CookieConsent from '@/components/layout/CookieConsent';
+import ClearSharedAuthCookies from '@/components/layout/ClearSharedAuthCookies';
 import '@/app/globals.css';
 
 const BASE_URL = 'https://afuchat.com';
@@ -121,7 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <Navbar />
         <main className="pt-16">{children}</main>
-        <CookieConsent />
+        <ClearSharedAuthCookies />
       </body>
     </html>
   );

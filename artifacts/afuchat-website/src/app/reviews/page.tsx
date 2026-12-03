@@ -1,17 +1,17 @@
 import type { Metadata } from 'next';
 import ReviewsView from '@/views/Reviews';
-import { TRUSTPILOT_SUMMARY, TRUSTPILOT_REVIEWS } from '@/data/trustpilot';
+import { TRUSTPILOT_SUMMARY, TRUSTPILOT_DISPLAY_REVIEWS } from '@/data/trustpilot';
 
 const BASE_URL = 'https://afuchat.com';
 
 export const metadata: Metadata = {
   title: 'Reviews — Loved by Real Users',
-  description: `AfuChat has a ${TRUSTPILOT_SUMMARY.rating} star rating on Trustpilot from ${TRUSTPILOT_SUMMARY.reviewCount} verified reviews. See what real users say about AfuMail, AfuChat, AfuAI, AfuCloud, and more.`,
+  description: `AfuChat has a ${TRUSTPILOT_SUMMARY.rating} star TrustScore on Trustpilot from ${TRUSTPILOT_SUMMARY.reviewCount} public reviews. See what users say about AfuMail, AfuChat, AfuAI, AfuCloud, and more.`,
   keywords: ['AfuChat reviews', 'AfuChat Trustpilot', 'AfuChat rating', 'user reviews'],
   alternates: { canonical: `${BASE_URL}/reviews` },
   openGraph: {
     title: `ATL Uganda Reviews — ${TRUSTPILOT_SUMMARY.rating} Stars on Trustpilot`,
-    description: `${TRUSTPILOT_SUMMARY.reviewCount} verified reviews. Real users share their experiences with AfuChat products.`,
+    description: `${TRUSTPILOT_SUMMARY.reviewCount} public Trustpilot reviews. Real users share their experiences with AfuChat products.`,
     url: `${BASE_URL}/reviews`,
     images: [{ url: '/assets/trustpilot_logo.png', width: 1200, height: 630, alt: 'AfuChat Trustpilot reviews' }],
   },
@@ -32,9 +32,9 @@ const reviewsJsonLd = {
     worstRating: '1',
     reviewCount: TRUSTPILOT_SUMMARY.reviewCount.toString(),
   },
-  review: TRUSTPILOT_REVIEWS.map(r => ({
+  review: TRUSTPILOT_DISPLAY_REVIEWS.map(r => ({
     '@type': 'Review',
-    author: { '@type': 'Person', name: r.author },
+    ...(r.author ? { author: { '@type': 'Person', name: r.author } } : {}),
     datePublished: r.date,
     reviewBody: r.quote,
     reviewRating: {

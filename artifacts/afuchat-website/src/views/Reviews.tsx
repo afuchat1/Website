@@ -3,57 +3,8 @@
 'use client';
 import { motion } from 'framer-motion';
 import { Star, ExternalLink } from 'lucide-react';
-import Link from 'next/link';
-import { openCookiePreferences } from '@/lib/cookieConsent';
-import BrandLogo from '@/components/layout/BrandLogo';
-import AfuChatStoreBadges from '@/components/layout/AfuChatStoreBadges';
-
-const _FP = [
-  { n: 'AfuMail',   p: '/products/afumail',   i: '/illustrations/icon3d-afumail.webp' },
-  { n: 'AfuChat',   p: '/products/afuchat',   i: '/illustrations/icon3d-afuchat.webp' },
-  { n: 'AfuAI',     p: '/products/afuai',     i: '/illustrations/icon3d-afuai.webp' },
-  { n: 'AfuCloud',  p: '/products/afucloud',  i: '/illustrations/icon3d-afucloud.webp' },
-  { n: 'AfuMovies', p: '/products/afumovies', i: '/illustrations/icon3d-afumovies.webp' },
-  { n: 'AfuMall',   p: '/products/afumall',   i: '/illustrations/icon3d-afumall.webp' },
-  { n: 'AfuNews',   p: '/products/afunews',   i: '/illustrations/icon3d-afunews.webp' },
-  { n: 'AfuBlog',   p: '/products/afublog',   i: '/illustrations/icon3d-afublog.webp' },
-];
-function PageFooter() {
-  const yr = new Date().getFullYear();
-  return (
-    <footer className="relative">
-      <div className="max-container container-pad pt-16 pb-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10 md:mb-14">
-          <div className="col-span-1 sm:col-span-2 md:col-span-1">
-            <BrandLogo className="mb-5" />
-            <p className="text-white/40 text-sm leading-relaxed mb-5">Independent products.<br />Built for the world.</p>
-            <div className="flex items-center gap-3 flex-wrap mb-5">
-              <AfuChatStoreBadges />
-            </div>
-            <p className="text-white/22 text-xs">AfuChat Technologies Limited</p>
-          </div>
-          <div>
-            <h4 className="text-white/50 font-semibold text-xs uppercase tracking-widest mb-5">Products</h4>
-            <ul className="flex flex-col gap-3.5">{_FP.slice(0,4).map(p=><li key={p.n}><Link href={p.p} className="flex items-center gap-2.5 text-white/38 hover:text-white text-sm transition-colors"><img src={p.i} alt="" className="w-5 h-5 object-contain" loading="lazy"/>{p.n}</Link></li>)}</ul>
-          </div>
-          <div>
-            <h4 className="text-white/50 font-semibold text-xs uppercase tracking-widest mb-5">More</h4>
-            <ul className="flex flex-col gap-3.5">{_FP.slice(4).map(p=><li key={p.n}><Link href={p.p} className="flex items-center gap-2.5 text-white/38 hover:text-white text-sm transition-colors"><img src={p.i} alt="" className="w-5 h-5 object-contain" loading="lazy"/>{p.n}</Link></li>)}</ul>
-          </div>
-          <div>
-            <h4 className="text-white/50 font-semibold text-xs uppercase tracking-widest mb-5">Company</h4>
-            <ul className="flex flex-col gap-3">{[{l:'About',h:'/about'},{l:'Developers',h:'/developers'},{l:'Partners',h:'/partners'},{l:'Careers',h:'/about/careers'}].map(x=><li key={x.h}><Link href={x.h} className="text-white/38 hover:text-white text-sm transition-colors">{x.l}</Link></li>)}</ul>
-          </div>
-        </div>
-        <div className="border-t border-white/8 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-white/22 text-xs">© {yr} AfuChat Technologies Limited. All rights reserved.</p>
-          <div className="flex items-center gap-5">{[{l:'Privacy Policy',h:'/legal/privacy'},{l:'Terms of Service',h:'/legal/terms'},{l:'Cookie Policy',h:'/legal/cookies'}].map(x=><Link key={x.h} href={x.h} className="text-white/28 hover:text-white/60 text-xs transition-colors">{x.l}</Link>)}<button onClick={openCookiePreferences} className="text-white/28 hover:text-white/60 text-xs transition-colors">Manage Cookies</button></div>
-        </div>
-      </div>
-    </footer>
-  );
-}
-import { TRUSTPILOT_PROFILE_URL, TRUSTPILOT_REVIEWS, TRUSTPILOT_SUMMARY, type TrustpilotReview } from '@/data/trustpilot';
+import Footer from '@/components/layout/Footer';
+import { TRUSTPILOT_DISPLAY_REVIEWS, TRUSTPILOT_PROFILE_URL, TRUSTPILOT_SUMMARY, type TrustpilotReview } from '@/data/trustpilot';
 
 
 function initials(name: string) {
@@ -78,7 +29,7 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-function ReviewCard({ review, index }: { review: TrustpilotReview; index: number }) {
+function ReviewCard({ review }: { review: TrustpilotReview }) {
   return (
     <a
       href={review.url}
@@ -88,15 +39,19 @@ function ReviewCard({ review, index }: { review: TrustpilotReview; index: number
     >
       <Stars rating={review.rating} />
       <p className="text-white font-semibold text-lg mt-4 mb-2 leading-snug">{review.title}</p>
-      <p className="text-white/70 text-sm leading-relaxed flex-1">"{review.quote}"</p>
+      {review.quote && <p className="text-white/70 text-sm leading-relaxed flex-1">"{review.quote}"</p>}
       <div className="flex items-center justify-between mt-6 pt-5 border-t border-white/10">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full shrink-0 bg-gradient-to-br from-[#1F7AFF] to-[#6C63FF] flex items-center justify-center text-white text-xs font-bold">
-            {initials(review.author)}
-          </div>
+          {review.author ? (
+            <div className="w-9 h-9 rounded-full shrink-0 bg-gradient-to-br from-[#1F7AFF] to-[#6C63FF] flex items-center justify-center text-white text-xs font-bold">
+              {initials(review.author)}
+            </div>
+          ) : (
+            <div className="w-9 h-9 rounded-full shrink-0 bg-white/10 flex items-center justify-center text-white/60 text-[10px] font-bold" aria-hidden="true">TP</div>
+          )}
           <div>
-            <p className="text-white font-bold text-sm">{review.author}</p>
-            <p className="text-white/40 text-xs mt-0.5">{review.country} · {review.date}</p>
+            <p className="text-white font-bold text-sm">{review.author ?? 'Trustpilot review'}</p>
+            <p className="text-white/40 text-xs mt-0.5">{review.country ? `${review.country} · ` : ''}{review.date}</p>
           </div>
         </div>
         <ExternalLink className="w-4 h-4 text-white/30 group-hover:text-white/60 transition-colors shrink-0" />
@@ -106,9 +61,9 @@ function ReviewCard({ review, index }: { review: TrustpilotReview; index: number
 }
 
 export default function Reviews() {
-  const mid = Math.ceil(TRUSTPILOT_REVIEWS.length / 2);
-  const firstRow = TRUSTPILOT_REVIEWS.slice(0, mid);
-  const secondRow = TRUSTPILOT_REVIEWS.slice(mid);
+  const mid = Math.ceil(TRUSTPILOT_DISPLAY_REVIEWS.length / 2);
+  const firstRow = TRUSTPILOT_DISPLAY_REVIEWS.slice(0, mid);
+  const secondRow = TRUSTPILOT_DISPLAY_REVIEWS.slice(mid);
 
   return (
     <div className="relative flex flex-col w-full">
@@ -149,7 +104,7 @@ export default function Reviews() {
               <div className="reviews-marquee-fade absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-[#040c1e] to-transparent z-10 pointer-events-none" />
               <div className="reviews-marquee-track px-4 sm:px-6 lg:px-8">
                 {[...firstRow, ...firstRow].map((review, i) => (
-                  <ReviewCard key={`row1-${i}`} review={review} index={i} />
+                  <ReviewCard key={`row1-${review.url}-${i}`} review={review} />
                 ))}
               </div>
             </div>
@@ -158,7 +113,7 @@ export default function Reviews() {
               <div className="reviews-marquee-fade absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-[#040c1e] to-transparent z-10 pointer-events-none" />
               <div className="reviews-marquee-track reviews-marquee-track--reverse px-4 sm:px-6 lg:px-8">
                 {[...secondRow, ...secondRow].map((review, i) => (
-                  <ReviewCard key={`row2-${i}`} review={review} index={i} />
+                  <ReviewCard key={`row2-${review.url}-${i}`} review={review} />
                 ))}
               </div>
             </div>
@@ -166,7 +121,7 @@ export default function Reviews() {
 
         </div>
       </section>
-      <PageFooter />
+      <Footer />
     </div>
   );
 }

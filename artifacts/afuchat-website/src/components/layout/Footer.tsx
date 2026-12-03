@@ -1,7 +1,6 @@
 'use client';
 import Link from 'next/link';
 import { PRODUCT_DATA } from '@/data/products';
-import { openCookiePreferences } from '@/lib/cookieConsent';
 import BrandLogo from '@/components/layout/BrandLogo';
 import AfuChatStoreBadges from '@/components/layout/AfuChatStoreBadges';
 
@@ -73,6 +72,7 @@ export default function Footer() {
                 { label: 'About',      href: '/about' },
                 { label: 'Developers', href: '/developers' },
                 { label: 'Partners',   href: '/partners' },
+                { label: 'Reviews',    href: '/reviews' },
                 { label: 'Logos',      href: '/logos' },
                 { label: 'Careers',    href: '/about/careers' },
               ].map(l => (
@@ -95,18 +95,11 @@ export default function Footer() {
             {[
               { label: 'Privacy Policy',   href: '/legal/privacy' },
               { label: 'Terms of Service', href: '/legal/terms' },
-              { label: 'Cookie Policy',    href: '/legal/cookies' },
             ].map(l => (
               <Link key={l.href} href={l.href} className="text-white/28 hover:text-white/60 text-xs transition-colors">
                 {l.label}
               </Link>
             ))}
-            <button
-              onClick={openCookiePreferences}
-              className="text-white/28 hover:text-white/60 text-xs transition-colors"
-            >
-              Manage Cookies
-            </button>
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 'use client';
 import { motion } from 'framer-motion';
 import { Star } from 'lucide-react';
-import { TRUSTPILOT_PROFILE_URL, TRUSTPILOT_REVIEWS, TRUSTPILOT_SUMMARY, type TrustpilotReview } from '@/data/trustpilot';
+import { TRUSTPILOT_DISPLAY_REVIEWS, TRUSTPILOT_PROFILE_URL, TRUSTPILOT_SUMMARY, type TrustpilotReview } from '@/data/trustpilot';
 
 const TRUSTPILOT_LOGO = '/assets/trustpilot_logo.png';
 
@@ -27,23 +27,29 @@ function ReviewCard({ review }: { review: TrustpilotReview }) {
     <div className="flex-shrink-0 w-[300px] sm:w-[340px] bg-white/4 rounded-2xl p-5 flex flex-col gap-3">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#1F7AFF] to-[#6C63FF] flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
-            {initials(review.author)}
-          </div>
+          {review.author ? (
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#1F7AFF] to-[#6C63FF] flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+              {initials(review.author)}
+            </div>
+          ) : (
+            <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white/60 text-[10px] font-bold flex-shrink-0" aria-hidden="true">
+              TP
+            </div>
+          )}
           <div>
-            <p className="text-white/80 text-sm font-semibold leading-none mb-0.5">{review.author}</p>
+            <p className="text-white/80 text-sm font-semibold leading-none mb-0.5">{review.author ?? 'Trustpilot review'}</p>
             <p className="text-white/30 text-xs leading-none">{review.date}</p>
           </div>
         </div>
         <Stars rating={review.rating} />
       </div>
-      <p className="text-white/55 text-sm leading-relaxed">{review.quote}</p>
+      {review.quote && <p className="text-white/55 text-sm leading-relaxed">{review.quote}</p>}
     </div>
   );
 }
 
 export default function ReviewsSection() {
-  const doubled = [...TRUSTPILOT_REVIEWS, ...TRUSTPILOT_REVIEWS];
+  const doubled = [...TRUSTPILOT_DISPLAY_REVIEWS, ...TRUSTPILOT_DISPLAY_REVIEWS];
 
   return (
     <section className="py-16 sm:py-20 overflow-hidden">
