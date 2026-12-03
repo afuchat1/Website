@@ -2,6 +2,7 @@
 'use client';
 import Link from 'next/link';
 import HeroSection from '@/components/home/HeroSection';
+import PartnersShowcase from '@/components/home/PartnersShowcase';
 import ProductsSection from '@/components/home/ProductsSection';
 import ReviewsSection from '@/components/home/ReviewsSection';
 import IdentitySection from '@/components/home/IdentitySection';
@@ -62,6 +63,7 @@ export default function Home() {
   return (
     <div className="relative flex flex-col w-full">
       <HeroSection />
+      <PartnersShowcase />
       <ProductsSection />
       <ReviewsSection />
       <IdentitySection />
