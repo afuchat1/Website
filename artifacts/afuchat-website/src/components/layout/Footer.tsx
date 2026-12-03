@@ -4,10 +4,9 @@ import { PRODUCT_DATA } from '@/data/products';
 import { TRUSTPILOT_PROFILE_URL, TRUSTPILOT_SUMMARY } from '@/data/trustpilot';
 import { openCookiePreferences } from '@/lib/cookieConsent';
 import BrandLogo from '@/components/layout/BrandLogo';
+import AfuChatStoreBadges from '@/components/layout/AfuChatStoreBadges';
 
 const TRUSTPILOT_LOGO  = '/assets/trustpilot_logo.png';
-const GOOGLE_PLAY_BADGE = '/assets/google_play_badge.png';
-const AFUCHAT_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.afuchat.afuapp';
 
 function StoreButtons() {
   return (
@@ -21,16 +20,7 @@ function StoreButtons() {
       >
         <img src={TRUSTPILOT_LOGO} alt="Trustpilot" className="h-5 w-auto" loading="lazy" decoding="async" />
       </a>
-      <a
-        href={AFUCHAT_PLAY_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Download the AfuChat app on Google Play"
-        className="flex flex-col gap-1"
-      >
-        <span className="text-white/55 text-[10px] font-semibold uppercase tracking-widest">Download AfuChat</span>
-        <img src={GOOGLE_PLAY_BADGE} alt="Get it on Google Play" className="h-10 w-auto" loading="lazy" decoding="async" />
-      </a>
+      <AfuChatStoreBadges />
     </div>
   );
 }

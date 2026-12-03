@@ -21,15 +21,10 @@
       "static/chunks/main-app.js",
       "static/chunks/app/logos/page.js"
     ],
-    "/sitemap.xml/route": [
+    "/products/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/sitemap.xml/route.js"
-    ],
-    "/about/brand/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/about/brand/page.js"
+      "static/chunks/app/products/page.js"
     ]
   }
 }
