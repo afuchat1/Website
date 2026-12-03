@@ -75,10 +75,11 @@ function PartnerCard({ partner, colored, onToggle, duplicate = false }: {
         type="button"
         className="partner-logo-toggle"
         aria-pressed={colored}
+        aria-label={`${colored ? 'Show gray' : 'Show original colors for'} ${partner.name}`}
         tabIndex={duplicate ? -1 : 0}
         onClick={() => onToggle(partner.name)}
       >
-        <span className="partner-logo-frame">
+        <span className={`partner-logo-frame${colored ? ' is-colored' : ''}`}>
           <img
             src={partner.image}
             alt={`${partner.name} logo`}
@@ -88,11 +89,6 @@ function PartnerCard({ partner, colored, onToggle, duplicate = false }: {
             decoding="async"
           />
         </span>
-        {!duplicate && (
-          <span className="sr-only">
-            {partner.description} {colored ? 'Original colors shown.' : 'Activate to show original colors.'}
-          </span>
-        )}
       </button>
     </li>
   );

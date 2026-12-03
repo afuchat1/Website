@@ -144,19 +144,19 @@ export default function Reviews() {
 
           {/* Sliding review rows — two rows drifting in opposite directions */}
           <div className="flex flex-col gap-6 mb-20 -mx-4 sm:-mx-6 lg:-mx-8">
-            <div className="relative overflow-hidden">
-              <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-[#040c1e] to-transparent z-10 pointer-events-none" />
-              <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-[#040c1e] to-transparent z-10 pointer-events-none" />
-              <div className="flex gap-6 w-max animate-[marquee_50s_linear_infinite] px-4 sm:px-6 lg:px-8">
+            <div className="reviews-marquee-viewport">
+              <div className="reviews-marquee-fade absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-[#040c1e] to-transparent z-10 pointer-events-none" />
+              <div className="reviews-marquee-fade absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-[#040c1e] to-transparent z-10 pointer-events-none" />
+              <div className="reviews-marquee-track px-4 sm:px-6 lg:px-8">
                 {[...firstRow, ...firstRow].map((review, i) => (
                   <ReviewCard key={`row1-${i}`} review={review} index={i} />
                 ))}
               </div>
             </div>
-            <div className="relative overflow-hidden">
-              <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-[#040c1e] to-transparent z-10 pointer-events-none" />
-              <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-[#040c1e] to-transparent z-10 pointer-events-none" />
-              <div className="flex gap-6 w-max animate-[marquee-reverse_50s_linear_infinite] px-4 sm:px-6 lg:px-8">
+            <div className="reviews-marquee-viewport">
+              <div className="reviews-marquee-fade absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-[#040c1e] to-transparent z-10 pointer-events-none" />
+              <div className="reviews-marquee-fade absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-[#040c1e] to-transparent z-10 pointer-events-none" />
+              <div className="reviews-marquee-track reviews-marquee-track--reverse px-4 sm:px-6 lg:px-8">
                 {[...secondRow, ...secondRow].map((review, i) => (
                   <ReviewCard key={`row2-${i}`} review={review} index={i} />
                 ))}

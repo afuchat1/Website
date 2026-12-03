@@ -84,10 +84,10 @@ export default function ReviewsSection() {
       </div>
 
       {/* Infinite marquee */}
-      <div className="relative">
-        <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-[#040c1e] to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-[#040c1e] to-transparent z-10 pointer-events-none" />
-        <div className="flex gap-4 animate-[marquee_40s_linear_infinite] w-max">
+      <div className="reviews-marquee-viewport">
+        <div className="reviews-marquee-fade absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-[#040c1e] to-transparent z-10 pointer-events-none" />
+        <div className="reviews-marquee-fade absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-[#040c1e] to-transparent z-10 pointer-events-none" />
+        <div className="reviews-marquee-track reviews-marquee-track--home">
           {doubled.map((review, i) => (
             <ReviewCard key={i} review={review} />
           ))}
