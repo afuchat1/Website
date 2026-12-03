@@ -1,25 +1,13 @@
 'use client';
 import Link from 'next/link';
 import { PRODUCT_DATA } from '@/data/products';
-import { TRUSTPILOT_PROFILE_URL, TRUSTPILOT_SUMMARY } from '@/data/trustpilot';
 import { openCookiePreferences } from '@/lib/cookieConsent';
 import BrandLogo from '@/components/layout/BrandLogo';
 import AfuChatStoreBadges from '@/components/layout/AfuChatStoreBadges';
 
-const TRUSTPILOT_LOGO  = '/assets/trustpilot_logo.png';
-
 function StoreButtons() {
   return (
     <div className="flex items-center gap-3 flex-wrap">
-      <a
-        href={TRUSTPILOT_PROFILE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${TRUSTPILOT_SUMMARY.rating.toFixed(1)} stars on Trustpilot`}
-        className="bg-white hover:bg-white/90 transition-colors rounded-full px-3 py-1.5 flex items-center"
-      >
-        <img src={TRUSTPILOT_LOGO} alt="Trustpilot" className="h-5 w-auto" loading="lazy" decoding="async" />
-      </a>
       <AfuChatStoreBadges />
     </div>
   );

@@ -9,7 +9,7 @@ export default function DeveloperSection() {
       <div className="max-container container-pad">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <p className="text-green-400 font-semibold text-[10px] sm:text-xs uppercase tracking-widest mb-4">Developer Platform</p>
+            <p className="text-white/50 font-semibold text-[10px] sm:text-xs uppercase tracking-widest mb-4">Developer Platform</p>
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-5 tracking-tight leading-tight">
               Build on AfuChat.<br />Ship faster.
             </h2>

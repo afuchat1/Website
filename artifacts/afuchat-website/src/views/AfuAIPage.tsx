@@ -124,7 +124,6 @@ for await (const event of client.chat.stream({
 /* ─────────────────────────────────────────────
    INLINE FOOTER
 ───────────────────────────────────────────── */
-const _FT = '/assets/trustpilot_logo.png';
 const _FG = '/assets/google_play_badge.png';
 const ENGagera_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.engagera.mobile';
 const _FP = [
@@ -147,7 +146,6 @@ function PageFooter() {
             <BrandLogo className="mb-4" markClassName="h-7 w-7" nameClassName="text-base" />
             <p className="text-white/38 text-sm leading-relaxed mb-4">Independent products.<br />Built for the world.</p>
             <div className="flex items-center gap-3 flex-wrap mb-4">
-              <a href="https://www.trustpilot.com/review/afuchat.com" target="_blank" rel="noopener noreferrer" className="bg-white hover:bg-white/90 transition-colors rounded-full px-3 py-1.5 flex items-center"><img src={_FT} alt="Trustpilot" className="h-4 w-auto" loading="lazy" /></a>
               <a href={ENGagera_PLAY_URL} target="_blank" rel="noopener noreferrer" aria-label="Download the Engagera app on Google Play" className="flex flex-col gap-1">
                 <span className="text-white/55 text-[10px] font-semibold uppercase tracking-widest">Download Engagera</span>
                 <img src={_FG} alt="Get the Engagera app on Google Play" className="h-9 w-auto" loading="lazy" />
@@ -196,9 +194,9 @@ export default function AfuAIPage() {
         <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}
           className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div>
-            <p className="text-amber-400 text-[10px] font-semibold uppercase tracking-widest mb-4">AfuAI</p>
+            <p className="text-white/50 text-[10px] font-semibold uppercase tracking-widest mb-4">AfuAI</p>
             <h1 className="text-[2.6rem] sm:text-5xl lg:text-[3.25rem] font-extrabold text-white tracking-tight leading-[1.05] mb-4">
-              Intelligence,<br /><span className="text-amber-400">built in.</span>
+              Intelligence,<br /><span>built in.</span>
             </h1>
             <p className="text-white/45 text-base leading-relaxed mb-7 max-w-[420px]">
               AfuAI powers a new generation of products that think, search, and respond in real time. Starting with Engagera — live AI chat, web search, and image generation.
@@ -231,7 +229,7 @@ export default function AfuAIPage() {
                   <span className="w-2 h-2 rounded-full shrink-0 bg-green-400" />
                   <span className="text-white/30 text-[11px] uppercase tracking-widest font-semibold">Platform</span>
                 </div>
-                <p className="text-2xl font-extrabold tracking-tight text-green-400">Ready</p>
+                <p className="text-2xl font-extrabold tracking-tight text-white/70">Ready</p>
               </div>
 
               <div className="w-px h-8 bg-white/8 self-center" />
@@ -245,7 +243,7 @@ export default function AfuAIPage() {
 
               <div>
                 <p className="text-white/30 text-[11px] uppercase tracking-widest font-semibold mb-1">Experience</p>
-                <p className="text-2xl font-extrabold tracking-tight text-[#1F95FF]">Real time</p>
+                <p className="text-2xl font-extrabold tracking-tight text-white/70">Real time</p>
               </div>
             </div>
           </div>

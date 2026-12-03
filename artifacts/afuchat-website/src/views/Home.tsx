@@ -12,7 +12,6 @@ import { openCookiePreferences } from '@/lib/cookieConsent';
 import BrandLogo from '@/components/layout/BrandLogo';
 import AfuChatStoreBadges from '@/components/layout/AfuChatStoreBadges';
 
-const _FT = '/assets/trustpilot_logo.png';
 const _FP = [
   { n: 'AfuMail',   p: '/products/afumail',   i: '/illustrations/icon3d-afumail.webp' },
   { n: 'AfuChat',   p: '/products/afuchat',   i: '/illustrations/icon3d-afuchat.webp' },
@@ -33,7 +32,6 @@ function PageFooter() {
             <BrandLogo className="mb-5" />
             <p className="text-white/40 text-sm leading-relaxed mb-5">Independent products.<br />Built for the world.</p>
             <div className="flex items-center gap-3 flex-wrap mb-5">
-              <a href="https://www.trustpilot.com/review/afuchat.com" target="_blank" rel="noopener noreferrer" className="bg-white hover:bg-white/90 transition-colors rounded-full px-3 py-1.5 flex items-center"><img src={_FT} alt="Trustpilot" className="h-5 w-auto" loading="lazy" /></a>
               <AfuChatStoreBadges />
             </div>
             <p className="text-white/22 text-xs">AfuChat Technologies Limited</p>

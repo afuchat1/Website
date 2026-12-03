@@ -12,7 +12,7 @@ export default function Products() {
       <div className="max-container container-pad pt-8 pb-10 sm:pt-20 sm:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
-            <p className="text-purple-400 font-semibold text-[10px] sm:text-xs uppercase tracking-widest mb-3">Our Products</p>
+            <p className="text-white/50 font-semibold text-[10px] sm:text-xs uppercase tracking-widest mb-3">Our Products</p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-5 tracking-tight leading-tight">
               Eight tools.<br />One vision.
             </h1>
@@ -46,7 +46,7 @@ export default function Products() {
                       <p className="text-white/38 text-xs">{p.category}</p>
                     </div>
                   </div>
-                  <p className="text-xs font-semibold mb-2 leading-snug" style={{ color: p.color }}>{p.tagline}</p>
+                  <p className="text-white/65 text-xs font-semibold mb-2 leading-snug">{p.tagline}</p>
                   <p className="text-white/40 text-xs leading-relaxed line-clamp-3">{p.description}</p>
                 </div>
               </Link>

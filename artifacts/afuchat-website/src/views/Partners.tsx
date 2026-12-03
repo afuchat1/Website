@@ -12,7 +12,7 @@ export default function Partners() {
       <div className="max-container container-pad pt-12 pb-10 sm:pt-20 sm:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <p className="text-[#F59E0B] font-semibold text-[10px] sm:text-xs uppercase tracking-widest mb-3">Partner Program</p>
+            <p className="text-white/50 font-semibold text-[10px] sm:text-xs uppercase tracking-widest mb-3">Partner Program</p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-5 tracking-tight leading-tight">
               Build the future<br />with us.
             </h1>
@@ -37,7 +37,7 @@ export default function Partners() {
       {/* Why partner */}
       <div className="max-container container-pad py-16 sm:py-20">
         <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10">
-          <p className="text-[#F59E0B] font-semibold text-xs uppercase tracking-widest mb-3">Why Partner</p>
+          <p className="text-white/50 font-semibold text-xs uppercase tracking-widest mb-3">Why Partner</p>
           <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Why build with us?</h2>
         </motion.div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
@@ -59,7 +59,7 @@ export default function Partners() {
       {/* Programs */}
       <div className="max-container container-pad py-16 sm:py-20">
         <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10">
-          <p className="text-[#F59E0B] font-semibold text-xs uppercase tracking-widest mb-3">Programs</p>
+          <p className="text-white/50 font-semibold text-xs uppercase tracking-widest mb-3">Programs</p>
           <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Partnership Tracks</h2>
         </motion.div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-10">
@@ -69,9 +69,9 @@ export default function Partners() {
             { title: 'Media Partners',      color: '#F59E0B', desc: 'Collaborate on content distribution via AfuNews and AfuMovies. For publishers and creators.',                        link: 'Apply now →' },
           ].map((track, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}>
-              <h3 className="text-lg font-bold mb-3" style={{ color: track.color }}>{track.title}</h3>
+              <h3 className="text-lg font-bold mb-3 text-white">{track.title}</h3>
               <p className="text-white/50 text-sm leading-relaxed mb-4">{track.desc}</p>
-              <a href="#apply" className="text-sm font-semibold transition-colors hover:opacity-80" style={{ color: track.color }}>{track.link}</a>
+              <a href="#apply" className="text-sm font-semibold text-white/70 transition-colors hover:text-white">{track.link}</a>
             </motion.div>
           ))}
         </div>

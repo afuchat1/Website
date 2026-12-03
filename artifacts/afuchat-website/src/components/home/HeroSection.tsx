@@ -12,7 +12,7 @@ export default function HeroSection() {
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-blue-400 font-semibold text-[10px] sm:text-xs uppercase tracking-widest mb-3 sm:mb-5"
+              className="text-white/55 font-semibold text-[10px] sm:text-xs uppercase tracking-widest mb-3 sm:mb-5"
             >
               ATL Uganda. Independent products.
             </motion.p>
@@ -23,7 +23,7 @@ export default function HeroSection() {
               className="text-[32px] leading-[1.1] sm:text-5xl lg:text-6xl font-extrabold text-white mb-4 sm:mb-5 tracking-tight"
             >
               Powerful tools.<br />Standalone brilliance.<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Zero friction.</span>
+              <span>Zero friction.</span>
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}

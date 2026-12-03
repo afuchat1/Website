@@ -26,7 +26,7 @@ export default function ProductsSection() {
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-purple-400 font-semibold text-[10px] sm:text-xs uppercase tracking-widest mb-3 sm:mb-5"
+              className="text-white/50 font-semibold text-[10px] sm:text-xs uppercase tracking-widest mb-3 sm:mb-5"
             >
               Our Products
             </motion.p>

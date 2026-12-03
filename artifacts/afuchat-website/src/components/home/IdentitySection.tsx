@@ -27,7 +27,7 @@ export default function IdentitySection() {
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-blue-400 font-semibold text-[10px] sm:text-xs uppercase tracking-widest mb-4"
+              className="text-white/50 font-semibold text-[10px] sm:text-xs uppercase tracking-widest mb-4"
             >
               Identity
             </motion.p>
