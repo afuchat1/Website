@@ -74,7 +74,7 @@ function PartnerCard({ partner, duplicate = false }: {
       <span className="partner-logo-frame">
         <img
           src={partner.image}
-          alt={duplicate ? '' : `${partner.name} logo — an AfuChat partner`}
+          alt={duplicate ? '' : `${partner.name} logo`}
           width={partner.width}
           height={partner.height}
           loading="lazy"
@@ -85,7 +85,6 @@ function PartnerCard({ partner, duplicate = false }: {
         <strong>{partner.name}</strong>
         <span>{partner.description}</span>
       </span>
-      {!duplicate && <span className="partner-card-label">AfuChat partner</span>}
     </>
   );
 
@@ -97,7 +96,7 @@ function PartnerCard({ partner, duplicate = false }: {
           href={partner.website}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${partner.name}, AfuChat partner. Visit official website.`}
+          aria-label={`${partner.name}. Visit official website.`}
         >
           {content}
         </a>

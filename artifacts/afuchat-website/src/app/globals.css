@@ -177,8 +177,8 @@ a.partner-card:focus-visible {
   height: auto;
   max-height: 5rem;
   object-fit: contain;
-  filter: grayscale(1) brightness(0) invert(.76);
-  opacity: .86;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, .08));
+  opacity: 1;
 }
 
 .partner-card-copy {
@@ -197,16 +197,6 @@ a.partner-card:focus-visible {
   color: rgba(248, 250, 252, .64);
   font-size: .75rem;
   line-height: 1.5;
-}
-
-.partner-card-label {
-  margin-top: auto;
-  padding-top: .9rem;
-  color: rgba(248, 250, 252, .48);
-  font-size: .62rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
 }
 
 @keyframes partners-slide {

@@ -47,3 +47,6 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# Generated Next.js webpack cache
+/artifacts/afuchat-website/.next/cache/webpack/server-production/0.pack
