@@ -8,7 +8,7 @@ const BASE_URL = 'https://afuchat.com';
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: 'ATL Uganda — Independent Digital Products & Technology',
+    default: 'ATL Uganda: Independent Digital Products & Technology',
     template: '%s | ATL Uganda',
   },
   description:
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: BASE_URL,
     siteName: 'ATL Uganda',
-    title: 'ATL Uganda — Independent Digital Products & Technology',
+    title: 'ATL Uganda: Independent Digital Products & Technology',
     description:
       'Explore independent messaging, AI, cloud, email, entertainment, shopping, news, and publishing products from ATL Uganda.',
     images: [
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
         url: '/assets/atl-uganda-og.png',
         width: 1200,
         height: 630,
-        alt: 'ATL Uganda — Independent digital products',
+        alt: 'ATL Uganda independent digital products',
         type: 'image/png',
       },
     ],
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@afuchat',
     creator: '@afuchat',
-    title: 'ATL Uganda — Independent Digital Products & Technology',
+    title: 'ATL Uganda: Independent Digital Products & Technology',
     description:
       'Explore independent digital products from ATL Uganda.',
     images: ['/assets/atl-uganda-og.png'],
@@ -108,7 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning style={{ background: '#040c1e' }}>
       <body suppressHydrationWarning>
-        {/* JSON-LD structured data — intentionally in <body> so that
+        {/* JSON-LD structured data is intentionally in <body> so that
             Replit's devtools <script> injection into <head> cannot cause
             a hydration mismatch. JSON-LD is valid anywhere in the document. */}
         <script

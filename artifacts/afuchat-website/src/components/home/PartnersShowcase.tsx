@@ -27,14 +27,14 @@ const PARTNERS: Partner[] = [
   },
   {
     name: 'AJS Digital Services & IT Solutions',
-    description: 'An Entebbe-based ICT training academy and digital services provider.',
+    description: 'An ICT training academy and digital services provider based in Entebbe.',
     image: '/partners/ajs-digital-services.png',
     width: 484,
     height: 183,
   },
   {
     name: 'Mindset Media Radio',
-    description: 'An Entebbe radio station with English- and Luganda-language programming, news, and community content.',
+    description: 'An Entebbe radio station with programming in English and Luganda, news, and community content.',
     image: '/partners/mindset-media-radio.png',
     width: 175,
     height: 180,

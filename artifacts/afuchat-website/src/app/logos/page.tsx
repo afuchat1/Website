@@ -5,12 +5,12 @@ const BASE_URL = 'https://afuchat.com';
 const LOGO_PATH = '/assets/atl-uganda-logo.svg';
 
 export const metadata: Metadata = {
-  title: 'ATL Uganda Logos — Official Logo Download',
+  title: 'ATL Uganda Logos: Official Logo Download',
   description:
     'Download the official ATL Uganda logo as a transparent, scalable SVG for websites, media, and partner materials.',
   alternates: { canonical: `${BASE_URL}/logos` },
   openGraph: {
-    title: 'ATL Uganda Logos — Official Logo Download',
+    title: 'ATL Uganda Logos: Official Logo Download',
     description: 'Download the official ATL Uganda logo as a transparent, scalable SVG.',
     url: `${BASE_URL}/logos`,
     images: [
@@ -69,7 +69,7 @@ export default function LogosPage() {
           <aside className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-8">
             <h2 className="text-xl font-bold">Using the logo</h2>
             <p className="mt-3 text-sm leading-relaxed text-white/55">
-              The download is the original single-color vector, with no background. Place it on a light surface for the supplied black version.
+              The download is the original single color vector, with no background. Place it on a light surface for the supplied black version.
             </p>
             <div className="mt-8 border-t border-white/10 pt-6">
               <h3 className="text-sm font-semibold text-white/85">File details</h3>

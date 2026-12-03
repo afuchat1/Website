@@ -50,7 +50,7 @@ const DEPARTMENTS = [
     name: 'Technical Leadership & Architecture',
     description: 'Guide system design, engineering standards, technical planning, and mentoring.',
     focus: 'System design · Reviews · Standards · Mentoring',
-    products: 'Cross-product engineering',
+    products: 'Engineering across products',
   },
   {
     name: 'Product, Data & Growth',
@@ -75,14 +75,14 @@ const PRODUCTS = [
 const CONTRIBUTION_PATHS = [
   'Developer',
   'Technical Lead',
-  'Potential Co-Founder',
+  'Potential Co Founder',
   'Contributor / Mentor',
 ];
 
 const AVAILABILITY_OPTIONS = [
-  'Part-time',
-  'Full-time',
-  'Flexible / project-based',
+  'Part time',
+  'Full time',
+  'Flexible / project based',
   'Mentoring / occasional',
 ];
 
@@ -139,7 +139,7 @@ export default function Careers() {
       message,
     ].join('\n');
 
-    const subject = `Contributor introduction — ${fullName}`;
+    const subject = `Contributor introduction: ${fullName}`;
     window.location.href = `mailto:hello@afuchat.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
@@ -153,7 +153,7 @@ export default function Careers() {
           Build products. Shape the company. Grow together.
         </h1>
         <p className="mb-8 max-w-3xl text-base leading-relaxed text-white/60 sm:text-lg">
-          We welcome engineers, designers, and product-minded builders who want to contribute to our growing digital product ecosystem. Explore a department, choose the products that interest you, and tell us what you can build.
+          We welcome engineers, designers, and builders with a product mindset who want to contribute to our growing digital product ecosystem. Explore a department, choose the products that interest you, and tell us what you can build.
         </p>
         <div className="mb-8 flex flex-wrap gap-3">
           <a
@@ -170,7 +170,7 @@ export default function Careers() {
           </a>
         </div>
         <p className="max-w-3xl text-xs leading-relaxed text-white/40">
-          This is an early-stage venture opportunity, not a conventional salaried job. Salary is not guaranteed. Equity is not automatic and would only be considered under separately discussed and documented terms.
+          This is an early stage venture opportunity, not a conventional salaried job. Salary is not guaranteed. Equity is not automatic and would only be considered under separately discussed and documented terms.
         </p>
       </section>
 
@@ -180,7 +180,7 @@ export default function Careers() {
           A chance to help build from the ground up.
         </h2>
         <p className="max-w-3xl text-base leading-relaxed text-white/55">
-          AfuChat Technologies Limited is developing a portfolio of independent digital products. We are looking for people who want to contribute meaningfully, collaborate openly, and help make long-term technical and product decisions. Depending on fit and mutual agreement, applicants may discuss developer, contributor, technical lead, or potential co-founder paths.
+          AfuChat Technologies Limited is developing a portfolio of independent digital products. We are looking for people who want to contribute meaningfully, collaborate openly, and help make long term technical and product decisions. Depending on fit and mutual agreement, applicants may discuss developer, contributor, technical lead, or potential founder paths.
         </p>
       </section>
 
@@ -312,7 +312,7 @@ export default function Careers() {
 
           <details className="rounded-2xl bg-white/[0.035] p-5">
             <summary className="cursor-pointer text-sm font-medium text-white/80">
-              Skills and technologies — optional, select any
+              Skills and technologies (optional), select any
             </summary>
             <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {SKILLS.map((skill, index) => (

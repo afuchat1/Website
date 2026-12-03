@@ -19,7 +19,7 @@ const PAGE_CONTENT: Record<string, {
   about: {
     accent: '#1F95FF', illustration: illSecAbout,
     sections: [
-      { heading: 'Who we are', body: 'AfuChat Technologies Limited is a technology company founded with a single belief: powerful tools should be accessible to everyone. We build standalone products that excel in their respective categories — from intelligent assistants to seamless messaging.' },
+      { heading: 'Who we are', body: 'AfuChat Technologies Limited is a technology company founded with a single belief: powerful tools should be accessible to everyone. We build independent products that excel in their respective categories, from intelligent assistants to seamless messaging.' },
       { heading: 'Our mission', body: "We believe that the best software empowers people to do their best work and live their best lives. Our mission is to build tools that are intuitive, beautiful, and deeply useful. Each product we create is designed to solve a specific problem brilliantly, allowing anyone in the world to adopt what they need without friction." },
       { heading: 'How we build', body: 'Every product we ship starts with a focus on craft and utility. While our products can work together seamlessly, each is designed to stand entirely on its own merit. This independent thinking ensures we never compromise on quality for the sake of forced integration.' },
     ],
@@ -35,7 +35,7 @@ const PAGE_CONTENT: Record<string, {
   enterprise: {
     accent: '#1F95FF', illustration: illSecEnterprise,
     sections: [
-      { heading: 'Enterprise-grade products', body: 'AfuChat offers dedicated enterprise plans with advanced security controls, custom domain support, audit logging, and dedicated infrastructure. Deploy any combination of our products within your organization with full administrative control.' },
+      { heading: 'Enterprise products', body: 'AfuChat offers dedicated enterprise plans with advanced security controls, custom domain support, audit logging, and dedicated infrastructure. Deploy any combination of our products within your organization with full administrative control.' },
       { heading: 'Security & compliance', body: 'Enterprise accounts include SOC 2 Type II compliance reports, data residency options, single tenant deployments, and custom data retention policies. Our security team works directly with enterprise customers to meet their specific regulatory requirements.' },
       { heading: 'Custom integrations', body: 'Our enterprise APIs give your IT team the ability to connect our products with your existing identity providers, HR systems, and business tools. SAML SSO, SCIM provisioning, and a full management API are all included.' },
     ],
@@ -43,7 +43,7 @@ const PAGE_CONTENT: Record<string, {
   security: {
     accent: '#16C784', illustration: illSecSecurity,
     sections: [
-      { heading: 'Security by design', body: 'Security is not an add-on at AfuChat — it is the foundation every product is built on. We use AES-256 encryption for data at rest, TLS 1.3 for data in transit, and zero-knowledge architecture where applicable.' },
+      { heading: 'Security by design', body: 'Security is not an extra at AfuChat. It is the foundation every product is built on. We use AES-256 encryption for data at rest, TLS 1.3 for data in transit, and zero knowledge architecture where applicable.' },
       { heading: 'Responsible disclosure', body: 'We maintain a public responsible disclosure program. If you discover a security vulnerability in any AfuChat product, please report it to security@afuchat.com. We respond within 24 hours and provide a full resolution timeline.' },
       { heading: 'Certifications', body: 'AfuChat maintains SOC 2 Type II certification across all products. Enterprise customers can request our full compliance documentation through their account administrator.' },
     ],
@@ -51,16 +51,16 @@ const PAGE_CONTENT: Record<string, {
   identity: {
     accent: '#8B5CF6', illustration: illSecIdentity,
     sections: [
-      { heading: 'Your digital identity', body: 'AfuMail is more than email — it is a portable identity layer that connects you to every AfuChat product without a separate account for each one.' },
-      { heading: 'How it works', body: 'Sign in once with your AfuMail address and access AfuCloud, AfuChat, AfuAI, and more — all without re-entering credentials. Your identity stays yours, and you control exactly which products can access it.' },
-      { heading: 'Privacy by design', body: 'We do not sell identity data. Information shared with AfuChat products is protected with privacy-first principles and clear controls.' },
+      { heading: 'Your digital identity', body: 'AfuMail is more than email. It is a portable identity layer that connects you to every AfuChat product without a separate account for each one.' },
+      { heading: 'How it works', body: 'Sign in once with your AfuMail address and access AfuCloud, AfuChat, AfuAI, and more, all without entering your credentials again. Your identity stays yours, and you control exactly which products can access it.' },
+      { heading: 'Privacy by design', body: 'We do not sell identity data. Information shared with AfuChat products is protected by privacy focused principles and clear controls.' },
     ],
   },
   careers: {
     accent: '#16C784', illustration: illSecCareers,
     sections: [
-      { heading: 'Build the future', body: 'We are looking for people who want to build digital products used by millions — engineers, designers, and operators who care about craft, speed, and the details that make software feel effortless.' },
-      { heading: 'How we work', body: 'Small autonomous teams own entire products end-to-end. We favor shipping over process, and we default to giving people real ownership early. Remote-friendly, with hubs in Hong Kong, Singapore, and London.' },
+      { heading: 'Build the future', body: 'We are looking for people who want to build digital products used by millions: engineers, designers, and operators who care about craft, speed, and the details that make software feel effortless.' },
+      { heading: 'How we work', body: 'Small autonomous teams own entire products from start to finish. We favor shipping over process, and we default to giving people real ownership early. Remote work is welcome, with hubs in Hong Kong, Singapore, and London.' },
       { heading: 'Benefits', body: 'Competitive pay and equity, fully covered health coverage, flexible time off, and a learning budget for every employee. We also give every team member free access to all our premium products.' },
     ],
   },
@@ -83,14 +83,14 @@ const PAGE_CONTENT: Record<string, {
   sitemap: {
     accent: '#64748B', illustration: illSecSitemap,
     sections: [
-      { heading: 'Find your way around', body: 'A complete directory of every page across the AfuChat corporate site — products, company information, developer resources, and legal documentation.' },
+      { heading: 'Find your way around', body: 'A complete directory of every page across the AfuChat corporate site, including products, company information, developer resources, and legal documentation.' },
       { heading: 'Need something else?', body: 'If you cannot find a page you are looking for, visit our Help Center or contact our team directly.' },
     ],
   },
   contact: {
     accent: '#1F95FF', illustration: illSecContact,
     sections: [
-      { heading: 'Get in touch', body: 'We would love to hear from you. Whether you have a question about our products, pricing, enterprise needs, or just want to say hello — our team is ready to answer.' },
+      { heading: 'Get in touch', body: 'We would love to hear from you. Whether you have a question about our products, pricing, enterprise needs, or just want to say hello, our team is ready to answer.' },
       { heading: 'Support', body: 'For product support, email support@afuchat.com or reach out from within any AfuChat product. We respond within 4 hours on business days.' },
       { heading: 'Partnerships', body: 'Interested in partnering with AfuChat? Visit our partners page or email partnerships@afuchat.com.' },
     ],
@@ -100,7 +100,7 @@ const PAGE_CONTENT: Record<string, {
     sections: [
       { heading: 'Information We Collect', body: 'We collect information to provide better services to all our users. This includes basic details like your account information, as well as usage data when you interact with our products.' },
       { heading: 'How We Use Your Data', body: 'Your privacy is paramount. We use the information we collect strictly to operate, maintain, and improve our services. We do not sell your personal data to third parties.' },
-      { heading: 'Data Security', body: 'We implement industry-standard security measures, including end-to-end encryption where applicable, to protect your personal information against unauthorized access, alteration, or destruction.' },
+      { heading: 'Data Security', body: 'We implement industry standard security measures, including end to end encryption where applicable, to protect your personal information against unauthorized access, alteration, or destruction.' },
     ],
   },
   terms: {
