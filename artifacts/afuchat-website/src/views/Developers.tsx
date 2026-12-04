@@ -21,7 +21,6 @@ export default function Developers() {
       <div className="max-container container-pad pt-12 pb-10 sm:pt-20 sm:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
-            <p className="text-white/50 font-semibold text-[10px] sm:text-xs uppercase tracking-widest mb-3">Developer Platform</p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-5 tracking-tight leading-tight">
               Build for millions.<br />Ship in hours.
             </h1>
@@ -46,7 +45,6 @@ export default function Developers() {
       {/* Resources grid */}
       <div className="max-container container-pad py-16 sm:py-20">
         <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10">
-          <p className="text-white/50 font-semibold text-xs uppercase tracking-widest mb-3">Documentation</p>
           <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Everything you need to build.</h2>
         </motion.div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">

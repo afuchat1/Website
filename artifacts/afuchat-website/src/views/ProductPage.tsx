@@ -47,7 +47,6 @@ export default function ProductPage({ id }: { id: string }) {
       {/* Other products */}
       <div className="max-container container-pad py-16">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10">
-          <p className="font-semibold text-xs uppercase tracking-widest mb-3 text-white/40">Ecosystem</p>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <h2 className="text-2xl font-bold text-white tracking-tight">Works even better together.</h2>
             <img src={illSecEcosystem} alt="AfuChat ecosystem" className="w-full max-w-xs drop-shadow-2xl hidden lg:block" loading="lazy" decoding="async" />

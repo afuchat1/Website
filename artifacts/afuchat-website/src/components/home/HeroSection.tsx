@@ -9,13 +9,6 @@ export default function HeroSection() {
       <div className="relative z-10 max-container container-pad w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center pt-8 pb-4 sm:pt-12 sm:pb-8 lg:py-20">
           <div>
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-white/55 font-semibold text-[10px] sm:text-xs uppercase tracking-widest mb-3 sm:mb-5"
-            >
-              ATL Uganda. Independent products.
-            </motion.p>
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}

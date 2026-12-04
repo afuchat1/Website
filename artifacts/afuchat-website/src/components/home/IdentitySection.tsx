@@ -23,14 +23,6 @@ export default function IdentitySection() {
             <img src={illSecIdentity} alt="AfuMail identity" className="w-full max-w-sm drop-shadow-2xl" loading="lazy" decoding="async" />
           </motion.div>
           <div>
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-white/50 font-semibold text-[10px] sm:text-xs uppercase tracking-widest mb-4"
-            >
-              Identity
-            </motion.p>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}

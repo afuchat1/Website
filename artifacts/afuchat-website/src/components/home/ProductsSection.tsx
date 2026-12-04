@@ -22,14 +22,6 @@ export default function ProductsSection() {
 
           {/* Content */}
           <div className="order-1 lg:order-2">
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-white/50 font-semibold text-[10px] sm:text-xs uppercase tracking-widest mb-3 sm:mb-5"
-            >
-              Our Products
-            </motion.p>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}

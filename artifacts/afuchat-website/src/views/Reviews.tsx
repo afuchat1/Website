@@ -71,10 +71,6 @@ export default function Reviews() {
         <div className="max-container container-pad">
           {/* Hero */}
           <div className="text-center mb-16">
-            <motion.p
-              initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
-              className="text-white/50 font-semibold text-xs uppercase tracking-widest mb-4"
-            >Customer Stories</motion.p>
             <motion.h1
               initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
               className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-4"

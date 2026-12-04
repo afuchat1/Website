@@ -56,14 +56,6 @@ export default function ReviewsSection() {
       <div className="max-container container-pad mb-8 sm:mb-12">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-white/35 font-semibold text-[10px] sm:text-xs uppercase tracking-widest mb-3"
-            >
-              Reviews
-            </motion.p>
             <motion.h2
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}

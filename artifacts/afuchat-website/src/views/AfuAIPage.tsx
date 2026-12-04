@@ -193,7 +193,6 @@ export default function AfuAIPage() {
         <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}
           className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div>
-            <p className="text-white/50 text-[10px] font-semibold uppercase tracking-widest mb-4">AfuAI</p>
             <h1 className="text-[2.6rem] sm:text-5xl lg:text-[3.25rem] font-extrabold text-white tracking-tight leading-[1.05] mb-4">
               Intelligence,<br /><span>built in.</span>
             </h1>
@@ -259,7 +258,6 @@ export default function AfuAIPage() {
       ══════════════════════════════════════ */}
       <section className="max-container container-pad pb-14 sm:pb-20">
         <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <p className="text-white/25 text-[10px] font-semibold uppercase tracking-widest mb-3">First product</p>
           <div className="flex items-center gap-4 mb-10">
             <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Meet Engagera.</h2>
             <a href="https://engagera.afuchat.com" target="_blank" rel="noopener noreferrer"
@@ -348,9 +346,6 @@ export default function AfuAIPage() {
 
             {/* Product highlights */}
             <div>
-              <div className="flex items-center gap-2 mb-4">
-                <p className="text-white/20 text-[10px] uppercase tracking-widest font-semibold">Built for modern AI</p>
-              </div>
               <div className="flex flex-col gap-5">
                 <div>
                   <p className="text-[2.6rem] font-extrabold tracking-tight text-white leading-none">Live web</p>
@@ -377,7 +372,6 @@ export default function AfuAIPage() {
       ══════════════════════════════════════ */}
       <section className="max-container container-pad pb-14 sm:pb-20">
         <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-8">
-          <p className="text-white/25 text-[10px] font-semibold uppercase tracking-widest mb-3">Developer SDK</p>
           <div className="flex flex-wrap items-baseline gap-5 mb-3">
             <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Build with Engagera.</h2>
             <div className="flex items-center gap-4">
@@ -472,7 +466,6 @@ export default function AfuAIPage() {
       ══════════════════════════════════════ */}
       <section className="max-container container-pad pb-14 sm:pb-16">
         <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <p className="text-white/25 text-[10px] font-semibold uppercase tracking-widest mb-3">Ecosystem</p>
           <h2 className="text-xl font-bold text-white tracking-tight mb-7">Works even better together.</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-4">
             {others.map((p, i) => (

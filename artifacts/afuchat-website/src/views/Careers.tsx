@@ -146,9 +146,6 @@ export default function Careers() {
   return (
     <div className="min-h-screen text-white">
       <section className="max-container container-pad pb-14 pt-12 sm:pb-20 sm:pt-20">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
-          Build with ATL Uganda
-        </p>
         <h1 className="mb-6 max-w-4xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
           Build products. Shape the company. Grow together.
         </h1>
@@ -175,7 +172,6 @@ export default function Careers() {
       </section>
 
       <section className="max-container container-pad py-12 sm:py-16">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/45">Why join</p>
         <h2 className="mb-5 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl">
           A chance to help build from the ground up.
         </h2>
@@ -185,7 +181,6 @@ export default function Careers() {
       </section>
 
       <section id="departments" className="max-container container-pad py-12 sm:py-16">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/45">Areas of contribution</p>
         <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">Find your department.</h2>
         <p className="mb-10 max-w-3xl text-sm leading-relaxed text-white/50">
           Choose the area closest to your skills. These are contribution areas, not a promise that every role is currently staffed or formally open.
@@ -210,7 +205,6 @@ export default function Careers() {
       </section>
 
       <section className="max-container container-pad py-12 sm:py-16">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/45">What happens next?</p>
         <h2 className="mb-8 text-3xl font-bold tracking-tight sm:text-4xl">A clear conversation, before any commitment.</h2>
         <ol className="grid gap-6 sm:grid-cols-3">
           <li>
@@ -230,7 +224,6 @@ export default function Careers() {
 
       <section id="apply" className="max-container container-pad py-12 sm:py-16">
         <div className="mb-9 max-w-3xl">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/45">Make an introduction</p>
           <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">Tell us what you can build.</h2>
           <p className="text-sm leading-relaxed text-white/55">
             Share your skills, work samples, and the contribution you are interested in. Your email app will open with a prepared message addressed to hello@afuchat.com so you can review and send it.

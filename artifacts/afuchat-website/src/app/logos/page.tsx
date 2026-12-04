@@ -28,9 +28,6 @@ export default function LogosPage() {
   return (
     <div className="min-h-screen text-white">
       <section className="max-container container-pad pt-20 pb-12 sm:pt-28 sm:pb-16">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
-          Official asset
-        </p>
         <h1 className="mb-5 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">
           ATL Uganda logos
         </h1>

@@ -129,7 +129,6 @@ export default function GenericPage({ title, type }: GenericPageProps) {
       <div className="max-container container-pad pt-20 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
-            <p className="font-semibold text-xs uppercase tracking-widest mb-3 text-white/50">AfuChat</p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-5 tracking-tight leading-tight">{title}</h1>
             <p className="text-lg text-white/50 max-w-xl leading-relaxed">{content.sections[0]?.body}</p>
           </motion.div>
@@ -157,7 +156,6 @@ export default function GenericPage({ title, type }: GenericPageProps) {
       {!['privacy', 'terms'].includes(type) && (
         <div className="max-container container-pad py-16">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10">
-            <p className="font-semibold text-xs uppercase tracking-widest mb-3 text-white/50">Our Products</p>
             <h2 className="text-2xl font-bold text-white tracking-tight">Explore our products</h2>
           </motion.div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-6">
