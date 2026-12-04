@@ -44,7 +44,7 @@ export default function Partners() {
           {[
             { icon: Users,       color: '#1F95FF', title: 'Millions of users',    desc: 'Tap into our growing user base across eight standalone products.' },
             { icon: ShieldCheck, color: '#16C784', title: 'Trusted platform',     desc: 'Our products are built with security and privacy at the core.' },
-            { icon: Rocket,      color: '#F59E0B', title: 'Fast go-to-market',    desc: 'Integration APIs and SDKs let you ship in days, not months.' },
+            { icon: Rocket,      color: '#F59E0B', title: 'Fast launch to market', desc: 'Integration APIs and SDKs let you ship in days, not months.' },
             { icon: Target,      color: '#EC4899', title: 'Dedicated support',    desc: 'A dedicated partner success manager for every approved partner.' },
           ].map((item, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}>

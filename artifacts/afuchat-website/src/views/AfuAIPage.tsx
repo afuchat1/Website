@@ -335,11 +335,11 @@ export default function AfuAIPage() {
               <p className="text-white/20 text-[10px] uppercase tracking-widest font-semibold mb-3">Models</p>
               <div className="flex flex-col gap-2 text-[13px]">
                 {[
-                  { model: 'engagera-pro',  detail: 'Flagship · Full web search · Highest accuracy' },
-                  { model: 'engagera-auto', detail: 'Fast · Efficient · Everyday tasks' },
+                  { model: 'engagera-pro', label: 'Engagera Pro', detail: 'Flagship · Full web search · Highest accuracy' },
+                  { model: 'engagera-auto', label: 'Engagera Auto', detail: 'Fast · Efficient · Everyday tasks' },
                 ].map(r => (
                   <div key={r.model} className="flex items-baseline gap-3">
-                    <span className="text-white/55 font-mono font-medium text-xs shrink-0">{r.model}</span>
+                    <span className="text-white/55 font-mono font-medium text-xs shrink-0">{r.label}</span>
                     <span className="text-white/30">{r.detail}</span>
                   </div>
                 ))}
@@ -359,7 +359,7 @@ export default function AfuAIPage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <p className="text-xl font-bold text-white/70">AI chat</p>
-                    <p className="text-white/30 text-xs mt-0.5">multi-turn conversations</p>
+                    <p className="text-white/30 text-xs mt-0.5">conversations with multiple turns</p>
                   </div>
                   <div>
                     <p className="text-xl font-bold text-white/70">Streaming</p>

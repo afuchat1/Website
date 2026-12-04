@@ -28,7 +28,7 @@ const PAGE_CONTENT: Record<string, {
     accent: '#6C63FF', illustration: illSecLeadership,
     sections: [
       { heading: 'Our philosophy', body: 'We structure our teams like independent startups. Each product has its own leadership, engineering, and design resources, giving them the autonomy to move fast and make the best decisions for their specific users.' },
-      { heading: 'Leadership team', body: 'Our leadership team brings together decades of experience in consumer internet, enterprise software, and applied AI. We are united by a shared vision: that people deserve digital tools as seamless and well-designed as the physical world they inhabit.' },
+      { heading: 'Leadership team', body: 'Our leadership team brings together decades of experience in consumer internet, enterprise software, and applied AI. We are united by a shared vision: that people deserve digital tools as seamless and well designed as the physical world they inhabit.' },
       { heading: 'Our values', body: "Privacy is a right. Speed is respect for the user's time. Security is the floor, not the ceiling. We hold these values in every product decision, every API design, and every hire we make." },
     ],
   },
@@ -43,7 +43,7 @@ const PAGE_CONTENT: Record<string, {
   security: {
     accent: '#16C784', illustration: illSecSecurity,
     sections: [
-      { heading: 'Security by design', body: 'Security is not an extra at AfuChat. It is the foundation every product is built on. We use AES-256 encryption for data at rest, TLS 1.3 for data in transit, and zero knowledge architecture where applicable.' },
+      { heading: 'Security by design', body: 'Security is not an extra at AfuChat. It is the foundation every product is built on. We use AES encryption with 256 bit keys for data at rest, TLS 1.3 for data in transit, and zero knowledge architecture where applicable.' },
       { heading: 'Responsible disclosure', body: 'We maintain a public responsible disclosure program. If you discover a security vulnerability in any AfuChat product, please report it to security@afuchat.com. We respond within 24 hours and provide a full resolution timeline.' },
       { heading: 'Certifications', body: 'AfuChat maintains SOC 2 Type II certification across all products. Enterprise customers can request our full compliance documentation through their account administrator.' },
     ],
@@ -77,7 +77,7 @@ const PAGE_CONTENT: Record<string, {
     sections: [
       { heading: 'How can we help?', body: 'Our Help Center covers account setup, billing, security, and troubleshooting for all AfuChat products. Most answers are available instantly through search.' },
       { heading: 'Still stuck?', body: 'If you cannot find what you need, contact our support team from within any AfuChat product, or email support@afuchat.com. We respond within 4 hours on business days.' },
-      { heading: 'Enterprise support', body: 'Enterprise customers have access to a dedicated support channel with a guaranteed 1-hour response SLA, available through your account administrator.' },
+      { heading: 'Enterprise support', body: 'Enterprise customers have access to a dedicated support channel with a guaranteed response within one hour, available through your account administrator.' },
     ],
   },
   sitemap: {
