@@ -11,17 +11,8 @@ import DeveloperSection from '@/components/home/DeveloperSection';
 import CtaSection from '@/components/home/CtaSection';
 import BrandLogo from '@/components/layout/BrandLogo';
 import AfuChatStoreBadges from '@/components/layout/AfuChatStoreBadges';
+import { PRODUCT_DATA } from '@/data/products';
 
-const _FP = [
-  { n: 'AfuMail',   p: '/products/afumail',   i: '/illustrations/icon3d-afumail.webp' },
-  { n: 'AfuChat',   p: '/products/afuchat',   i: '/illustrations/icon3d-afuchat.webp' },
-  { n: 'AfuAI',     p: '/products/afuai',     i: '/illustrations/icon3d-afuai.webp' },
-  { n: 'AfuCloud',  p: '/products/afucloud',  i: '/illustrations/icon3d-afucloud.webp' },
-  { n: 'AfuMovies', p: '/products/afumovies', i: '/illustrations/icon3d-afumovies.webp' },
-  { n: 'AfuMall',   p: '/products/afumall',   i: '/illustrations/icon3d-afumall.webp' },
-  { n: 'AfuNews',   p: '/products/afunews',   i: '/illustrations/icon3d-afunews.webp' },
-  { n: 'AfuBlog',   p: '/products/afublog',   i: '/illustrations/icon3d-afublog.webp' },
-];
 function PageFooter() {
   const yr = new Date().getFullYear();
   return (
@@ -38,11 +29,29 @@ function PageFooter() {
           </div>
           <div>
             <h4 className="text-white/50 font-semibold text-xs uppercase tracking-widest mb-5">Products</h4>
-            <ul className="flex flex-col gap-3.5">{_FP.slice(0,4).map(p=><li key={p.n}><Link href={p.p} className="flex items-center gap-2.5 text-white/38 hover:text-white text-sm transition-colors"><img src={p.i} alt="" className="w-5 h-5 object-contain" loading="lazy"/>{p.n}</Link></li>)}</ul>
+            <ul className="flex flex-col gap-3.5">
+              {PRODUCT_DATA.slice(0, 4).map(p => (
+                <li key={p.id}>
+                  <Link href={p.path} className="group flex items-center gap-2.5 text-sm text-white/38 transition-colors hover:text-white">
+                    <p.icon aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-white/50 transition-colors group-hover:text-white" />
+                    {p.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
           <div>
             <h4 className="text-white/50 font-semibold text-xs uppercase tracking-widest mb-5">More</h4>
-            <ul className="flex flex-col gap-3.5">{_FP.slice(4).map(p=><li key={p.n}><Link href={p.p} className="flex items-center gap-2.5 text-white/38 hover:text-white text-sm transition-colors"><img src={p.i} alt="" className="w-5 h-5 object-contain" loading="lazy"/>{p.n}</Link></li>)}</ul>
+            <ul className="flex flex-col gap-3.5">
+              {PRODUCT_DATA.slice(4, 8).map(p => (
+                <li key={p.id}>
+                  <Link href={p.path} className="group flex items-center gap-2.5 text-sm text-white/38 transition-colors hover:text-white">
+                    <p.icon aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-white/50 transition-colors group-hover:text-white" />
+                    {p.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
           <div>
             <h4 className="text-white/50 font-semibold text-xs uppercase tracking-widest mb-5">Company</h4>

@@ -41,7 +41,7 @@ export default function Footer() {
               {PRODUCT_DATA.slice(0, 4).map(p => (
                 <li key={p.id}>
                   <Link href={p.path} className="flex items-center gap-2.5 text-white/38 hover:text-white text-sm transition-colors group">
-                    <img src={p.icon3d} alt="" className="w-5 h-5 object-contain flex-shrink-0" loading="lazy" decoding="async" />
+                    <p.icon aria-hidden="true" className="w-4 h-4 flex-shrink-0 text-white/50 transition-colors group-hover:text-white" />
                     {p.name}
                   </Link>
                 </li>
@@ -56,7 +56,7 @@ export default function Footer() {
               {PRODUCT_DATA.slice(4, 8).map(p => (
                 <li key={p.id}>
                   <Link href={p.path} className="flex items-center gap-2.5 text-white/38 hover:text-white text-sm transition-colors group">
-                    <img src={p.icon3d} alt="" className="w-5 h-5 object-contain flex-shrink-0" loading="lazy" decoding="async" />
+                    <p.icon aria-hidden="true" className="w-4 h-4 flex-shrink-0 text-white/50 transition-colors group-hover:text-white" />
                     {p.name}
                   </Link>
                 </li>
