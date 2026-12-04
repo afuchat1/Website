@@ -16,15 +16,10 @@
       "static/chunks/main-app.js",
       "static/chunks/app/page.js"
     ],
-    "/products/afuai/page": [
+    "/about/careers/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/products/afuai/page.js"
-    ],
-    "/api/npm-version/route": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/api/npm-version/route.js"
+      "static/chunks/app/about/careers/page.js"
     ]
   }
 }

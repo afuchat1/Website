@@ -1,5 +1,4 @@
 {
-  "/api/npm-version/route": "app/api/npm-version/route.js",
   "/page": "app/page.js",
-  "/products/afuai/page": "app/products/afuai/page.js"
+  "/about/careers/page": "app/about/careers/page.js"
 }

@@ -87,11 +87,42 @@ const AVAILABILITY_OPTIONS = [
 ];
 
 const SKILLS = [
-  'JavaScript', 'TypeScript', 'React', 'Next.js', 'Node.js', 'NestJS', 'Python',
-  'Java', 'Kotlin', 'Swift', 'React Native', 'Flutter', 'Dart', 'Go', 'Rust',
-  'PHP', 'HTML5', 'CSS3', 'Tailwind CSS', 'PostgreSQL', 'Supabase', 'MongoDB',
-  'Redis', 'GraphQL', 'Cloudflare', 'Vercel', 'AWS', 'Docker', 'Git', 'GitHub',
-  'Linux', 'Figma', 'Firebase', 'OpenAI / AI',
+  { name: 'JavaScript', icon: 'javascript' },
+  { name: 'TypeScript', icon: 'typescript' },
+  { name: 'React', icon: 'react' },
+  { name: 'Next.js', icon: 'nextdotjs' },
+  { name: 'Node.js', icon: 'nodedotjs' },
+  { name: 'NestJS', icon: 'nestjs' },
+  { name: 'Python', icon: 'python' },
+  { name: 'Java', icon: 'java' },
+  { name: 'Kotlin', icon: 'kotlin' },
+  { name: 'Swift', icon: 'swift' },
+  { name: 'Android', icon: 'android' },
+  { name: 'Apple / iOS', icon: 'apple' },
+  { name: 'React Native', icon: 'react' },
+  { name: 'Flutter', icon: 'flutter' },
+  { name: 'Dart', icon: 'dart' },
+  { name: 'Go', icon: 'go' },
+  { name: 'Rust', icon: 'rust' },
+  { name: 'PHP', icon: 'php' },
+  { name: 'HTML5', icon: 'html5' },
+  { name: 'CSS3', icon: 'css' },
+  { name: 'Tailwind CSS', icon: 'tailwindcss' },
+  { name: 'PostgreSQL', icon: 'postgresql' },
+  { name: 'Supabase', icon: 'supabase' },
+  { name: 'MongoDB', icon: 'mongodb' },
+  { name: 'Redis', icon: 'redis' },
+  { name: 'GraphQL', icon: 'graphql' },
+  { name: 'Cloudflare', icon: 'cloudflare' },
+  { name: 'Vercel', icon: 'vercel' },
+  { name: 'AWS', icon: 'amazonaws' },
+  { name: 'Docker', icon: 'docker' },
+  { name: 'Git', icon: 'git' },
+  { name: 'GitHub', icon: 'github' },
+  { name: 'Linux', icon: 'linux' },
+  { name: 'Figma', icon: 'figma' },
+  { name: 'Firebase', icon: 'firebase' },
+  { name: 'OpenAI / AI', icon: 'openai' },
 ];
 
 const fieldClass =
@@ -309,15 +340,25 @@ export default function Careers() {
             </summary>
             <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {SKILLS.map((skill, index) => (
-                <label key={skill} htmlFor={`skill-${index}`} className="flex items-center gap-2 text-xs text-white/65">
+                <label key={skill.name} htmlFor={`skill-${index}`} className="flex items-center gap-2 text-xs text-white/65">
                   <input
                     id={`skill-${index}`}
                     type="checkbox"
-                    checked={selectedSkills.includes(skill)}
-                    onChange={() => toggleSkill(skill)}
+                    checked={selectedSkills.includes(skill.name)}
+                    onChange={() => toggleSkill(skill.name)}
                     className="h-4 w-4 accent-[#1F95FF]"
                   />
-                  {skill}
+                  <img
+                    src={`https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/${skill.icon}.svg`}
+                    alt=""
+                    aria-hidden="true"
+                    width={16}
+                    height={16}
+                    className="h-4 w-4 shrink-0 object-contain"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span>{skill.name}</span>
                 </label>
               ))}
             </div>
