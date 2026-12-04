@@ -2,61 +2,126 @@
 
 import { useState, type FormEvent } from 'react';
 import Footer from '@/components/layout/Footer';
+import { PRODUCT_DATA } from '@/data/products';
+import {
+  siAndroid,
+  siApple,
+  siCloudflare,
+  siCss,
+  siDart,
+  siDocker,
+  siFirebase,
+  siFigma,
+  siFlutter,
+  siGit,
+  siGithub,
+  siGo,
+  siGraphql,
+  siHtml5,
+  siJavascript,
+  siKotlin,
+  siLinux,
+  siMongodb,
+  siNestjs,
+  siNextdotjs,
+  siNodedotjs,
+  siPhp,
+  siPostgresql,
+  siPython,
+  siReact,
+  siRedis,
+  siRust,
+  siSupabase,
+  siSwift,
+  siTailwindcss,
+  siTypescript,
+  siVercel,
+} from 'simple-icons';
+
+type CareerSkill = {
+  name: string;
+  icon?: typeof siReact;
+  iconSrc?: string;
+};
+
+const CAREER_PRODUCTS = [
+  ...PRODUCT_DATA.map((product) => ({
+    id: product.id,
+    name: product.name,
+    icon: product.icon3d,
+  })),
+  {
+    id: 'engagera',
+    name: 'Engagera',
+    icon: '/assets/engagera-favicon.png',
+  },
+];
+const ALL_PRODUCT_NAMES = CAREER_PRODUCTS.map((product) => product.name);
+const CAREER_PRODUCT_BY_NAME = new Map(CAREER_PRODUCTS.map((product) => [product.name, product]));
 
 const DEPARTMENTS = [
   {
     name: 'Frontend Engineering',
     description: 'Build accessible, responsive interfaces and shared design systems across our products.',
     focus: 'React · Next.js · TypeScript · Accessibility',
-    products: 'AfuChat · AfuMail · AfuMall · AfuBlog',
+    skills: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
+    products: ['AfuChat', 'AfuMail', 'AfuMall', 'AfuBlog'],
   },
   {
     name: 'Backend Engineering',
     description: 'Develop APIs, data models, identity services, and reliable product integrations.',
     focus: 'APIs · Databases · Identity · Integrations',
-    products: 'AfuChat · AfuCloud · AfuMail · Platform services',
+    skills: ['Node.js', 'NestJS', 'PostgreSQL', 'MongoDB', 'Supabase', 'GraphQL'],
+    products: ['AfuChat', 'AfuCloud', 'AfuMail', 'AfuAI'],
   },
   {
     name: 'Mobile Development',
     description: 'Deliver dependable mobile apps and maintain quality across iOS and Android releases.',
     focus: 'Android · iOS · React Native · Flutter',
-    products: 'AfuChat · Engagera',
+    skills: ['Android', 'Apple / iOS', 'React Native', 'Flutter', 'Kotlin', 'Swift'],
+    products: ['AfuChat', 'Engagera'],
   },
   {
     name: 'AI & Intelligent Search',
     description: 'Improve discovery with search, retrieval, ranking, and carefully evaluated AI features.',
     focus: 'Search · Retrieval · Ranking · AI evaluation',
-    products: 'AfuAI · Engagera · AfuNews',
+    skills: ['Python', 'OpenAI / AI', 'PostgreSQL', 'GraphQL'],
+    products: ['AfuAI', 'Engagera', 'AfuNews'],
   },
   {
     name: 'Cloud & DevOps',
     description: 'Build reliable delivery pipelines and operate secure, observable infrastructure.',
     focus: 'CI/CD · Cloud infrastructure · Monitoring · Reliability',
-    products: 'AfuCloud · Shared platform',
+    skills: ['AWS', 'Cloudflare', 'Docker', 'Linux', 'GitHub'],
+    products: ['AfuCloud', 'AfuChat', 'AfuMail'],
   },
   {
     name: 'Product Design (UI/UX)',
     description: 'Turn user needs into clear journeys, usable interfaces, and tested prototypes.',
     focus: 'Research · Interaction design · Prototyping · Design systems',
-    products: 'All ATL Uganda products',
+    skills: ['Figma', 'React', 'CSS3', 'Tailwind CSS'],
+    products: ALL_PRODUCT_NAMES,
   },
   {
     name: 'Quality & Application Security',
     description: 'Improve release confidence through systematic testing and secure engineering.',
     focus: 'Automation · QA · Threat review · Accessibility',
-    products: 'All ATL Uganda products',
+    skills: ['GitHub', 'Docker', 'Linux', 'TypeScript'],
+    products: ALL_PRODUCT_NAMES,
   },
   {
     name: 'Technical Leadership & Architecture',
     description: 'Guide system design, engineering standards, technical planning, and mentoring.',
     focus: 'System design · Reviews · Standards · Mentoring',
-    products: 'Engineering across products',
+    skills: ['AWS', 'PostgreSQL', 'GitHub', 'Docker'],
+    products: ALL_PRODUCT_NAMES,
   },
   {
     name: 'Product, Data & Growth',
     description: 'Use product strategy and evidence to prioritize work and improve adoption.',
     focus: 'Discovery · Analytics · Documentation · Adoption',
-    products: 'All ATL Uganda products',
+    skills: ['Figma', 'PostgreSQL', 'OpenAI / AI', 'GitHub'],
+    products: ALL_PRODUCT_NAMES,
   },
 ];
 
@@ -86,44 +151,75 @@ const AVAILABILITY_OPTIONS = [
   'Mentoring / occasional',
 ];
 
-const SKILLS = [
-  { name: 'JavaScript', icon: 'javascript' },
-  { name: 'TypeScript', icon: 'typescript' },
-  { name: 'React', icon: 'react' },
-  { name: 'Next.js', icon: 'nextdotjs' },
-  { name: 'Node.js', icon: 'nodedotjs' },
-  { name: 'NestJS', icon: 'nestjs' },
-  { name: 'Python', icon: 'python' },
-  { name: 'Java', icon: 'java' },
-  { name: 'Kotlin', icon: 'kotlin' },
-  { name: 'Swift', icon: 'swift' },
-  { name: 'Android', icon: 'android' },
-  { name: 'Apple / iOS', icon: 'apple' },
-  { name: 'React Native', icon: 'react' },
-  { name: 'Flutter', icon: 'flutter' },
-  { name: 'Dart', icon: 'dart' },
-  { name: 'Go', icon: 'go' },
-  { name: 'Rust', icon: 'rust' },
-  { name: 'PHP', icon: 'php' },
-  { name: 'HTML5', icon: 'html5' },
-  { name: 'CSS3', icon: 'css' },
-  { name: 'Tailwind CSS', icon: 'tailwindcss' },
-  { name: 'PostgreSQL', icon: 'postgresql' },
-  { name: 'Supabase', icon: 'supabase' },
-  { name: 'MongoDB', icon: 'mongodb' },
-  { name: 'Redis', icon: 'redis' },
-  { name: 'GraphQL', icon: 'graphql' },
-  { name: 'Cloudflare', icon: 'cloudflare' },
-  { name: 'Vercel', icon: 'vercel' },
-  { name: 'AWS', icon: 'amazonaws' },
-  { name: 'Docker', icon: 'docker' },
-  { name: 'Git', icon: 'git' },
-  { name: 'GitHub', icon: 'github' },
-  { name: 'Linux', icon: 'linux' },
-  { name: 'Figma', icon: 'figma' },
-  { name: 'Firebase', icon: 'firebase' },
-  { name: 'OpenAI / AI', icon: 'openai' },
+const SKILLS: CareerSkill[] = [
+  { name: 'JavaScript', icon: siJavascript },
+  { name: 'TypeScript', icon: siTypescript },
+  { name: 'React', icon: siReact },
+  { name: 'Next.js', icon: siNextdotjs },
+  { name: 'Node.js', icon: siNodedotjs },
+  { name: 'NestJS', icon: siNestjs },
+  { name: 'Python', icon: siPython },
+  { name: 'Java', iconSrc: '/assets/career-skill-icons/java.svg' },
+  { name: 'Kotlin', icon: siKotlin },
+  { name: 'Swift', icon: siSwift },
+  { name: 'Android', icon: siAndroid },
+  { name: 'Apple / iOS', icon: siApple },
+  { name: 'React Native', icon: siReact },
+  { name: 'Flutter', icon: siFlutter },
+  { name: 'Dart', icon: siDart },
+  { name: 'Go', icon: siGo },
+  { name: 'Rust', icon: siRust },
+  { name: 'PHP', icon: siPhp },
+  { name: 'HTML5', icon: siHtml5 },
+  { name: 'CSS3', icon: siCss },
+  { name: 'Tailwind CSS', icon: siTailwindcss },
+  { name: 'PostgreSQL', icon: siPostgresql },
+  { name: 'Supabase', icon: siSupabase },
+  { name: 'MongoDB', icon: siMongodb },
+  { name: 'Redis', icon: siRedis },
+  { name: 'GraphQL', icon: siGraphql },
+  { name: 'Cloudflare', icon: siCloudflare },
+  { name: 'Vercel', icon: siVercel },
+  { name: 'AWS', iconSrc: '/assets/career-skill-icons/aws.svg' },
+  { name: 'Docker', icon: siDocker },
+  { name: 'Git', icon: siGit },
+  { name: 'GitHub', icon: siGithub },
+  { name: 'Linux', icon: siLinux },
+  { name: 'Figma', icon: siFigma },
+  { name: 'Firebase', icon: siFirebase },
+  { name: 'OpenAI / AI', iconSrc: '/assets/career-skill-icons/openai.svg' },
 ];
+const SKILL_BY_NAME = new Map(SKILLS.map((skill) => [skill.name, skill]));
+
+function SkillIconMark({ skill, size = 16 }: { skill: CareerSkill; size?: number }) {
+  return (
+    <span
+      className="grid shrink-0 place-items-center rounded bg-white p-0.5"
+      style={{ width: size + 6, height: size + 6 }}
+    >
+      {skill.icon ? (
+        <svg
+          width={size}
+          height={size}
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d={skill.icon.path} fill={`#${skill.icon.hex}`} />
+        </svg>
+      ) : (
+        <img
+          src={skill.iconSrc}
+          alt=""
+          aria-hidden="true"
+          width={size}
+          height={size}
+          className="object-contain"
+        />
+      )}
+    </span>
+  );
+}
 
 const fieldClass =
   'w-full rounded-xl bg-white/[0.06] px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:ring-2 focus:ring-[#1F95FF]/70';
@@ -221,8 +317,52 @@ export default function Careers() {
             <article key={item.name} className="flex flex-col rounded-2xl bg-white/[0.045] p-6">
               <h3 className="mb-3 text-lg font-semibold text-white">{item.name}</h3>
               <p className="mb-5 flex-1 text-sm leading-relaxed text-white/55">{item.description}</p>
-              <p className="mb-2 text-xs leading-relaxed text-white/75">{item.focus}</p>
-              <p className="mb-5 text-xs leading-relaxed text-white/40">{item.products}</p>
+              <div className="mb-3">
+                <p className="mb-2 text-[10px] font-medium uppercase tracking-wider text-white/40">Skills</p>
+                <ul className="flex flex-wrap gap-1.5">
+                  {item.skills.map((skillName) => {
+                    const skill = SKILL_BY_NAME.get(skillName);
+                    if (!skill) return null;
+                    return (
+                      <li
+                        key={skill.name}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] px-2 py-1 text-[11px] text-white/80"
+                      >
+                        <SkillIconMark skill={skill} size={13} />
+                        <span>{skill.name}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+              <p className="mb-4 text-xs leading-relaxed text-white/55">{item.focus}</p>
+              <div className="mb-5">
+                <p className="mb-2 text-[10px] font-medium uppercase tracking-wider text-white/40">Products</p>
+                <ul className="flex flex-wrap gap-1.5">
+                  {item.products.map((productName) => {
+                    const product = CAREER_PRODUCT_BY_NAME.get(productName);
+                    if (!product) return null;
+                    return (
+                      <li
+                        key={product.id}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] py-1 pl-1 pr-2 text-[11px] text-white/80"
+                      >
+                        <img
+                          src={product.icon}
+                          alt=""
+                          aria-hidden="true"
+                          width={22}
+                          height={22}
+                          className="h-[22px] w-[22px] shrink-0 object-contain"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span>{product.name}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
               <a
                 href="#apply"
                 onClick={() => setDepartment(item.name)}
@@ -348,17 +488,7 @@ export default function Careers() {
                     onChange={() => toggleSkill(skill.name)}
                     className="h-4 w-4 accent-[#1F95FF]"
                   />
-                  <img
-                    src={`https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/${skill.icon}.svg`}
-                    alt=""
-                    aria-hidden="true"
-                    width={16}
-                    height={16}
-                    className="h-4 w-4 shrink-0 object-contain opacity-80"
-                    style={{ filter: 'brightness(0) invert(1)' }}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <SkillIconMark skill={skill} size={16} />
                   <span>{skill.name}</span>
                 </label>
               ))}
