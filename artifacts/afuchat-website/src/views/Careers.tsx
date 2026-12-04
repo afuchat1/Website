@@ -334,7 +334,7 @@ export default function Careers() {
             />
           </div>
 
-          <details className="rounded-2xl bg-white/[0.035] p-5">
+          <details id="skills" open className="scroll-mt-24 rounded-2xl bg-white/[0.035] p-5">
             <summary className="cursor-pointer text-sm font-medium text-white/80">
               Skills and technologies (optional), select any
             </summary>
@@ -354,7 +354,8 @@ export default function Careers() {
                     aria-hidden="true"
                     width={16}
                     height={16}
-                    className="h-4 w-4 shrink-0 object-contain"
+                    className="h-4 w-4 shrink-0 object-contain opacity-80"
+                    style={{ filter: 'brightness(0) invert(1)' }}
                     loading="lazy"
                     decoding="async"
                   />
