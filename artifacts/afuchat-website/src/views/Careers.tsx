@@ -63,63 +63,54 @@ const DEPARTMENTS = [
   {
     name: 'Frontend Engineering',
     description: 'Build accessible, responsive interfaces and shared design systems across our products.',
-    focus: 'React · Next.js · TypeScript · Accessibility',
     skills: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
     products: ['AfuChat', 'AfuMail', 'AfuMall', 'AfuBlog'],
   },
   {
     name: 'Backend Engineering',
     description: 'Develop APIs, data models, identity services, and reliable product integrations.',
-    focus: 'APIs · Databases · Identity · Integrations',
     skills: ['Node.js', 'NestJS', 'PostgreSQL', 'MongoDB', 'Supabase', 'GraphQL'],
     products: ['AfuChat', 'AfuCloud', 'AfuMail', 'AfuAI'],
   },
   {
     name: 'Mobile Development',
     description: 'Deliver dependable mobile apps and maintain quality across iOS and Android releases.',
-    focus: 'Android · iOS · React Native · Flutter',
     skills: ['Android', 'Apple / iOS', 'React Native', 'Flutter', 'Kotlin', 'Swift'],
     products: ['AfuChat', 'Engagera'],
   },
   {
     name: 'AI & Intelligent Search',
     description: 'Improve discovery with search, retrieval, ranking, and carefully evaluated AI features.',
-    focus: 'Search · Retrieval · Ranking · AI evaluation',
     skills: ['Python', 'OpenAI / AI', 'PostgreSQL', 'GraphQL'],
     products: ['AfuAI', 'Engagera', 'AfuNews'],
   },
   {
     name: 'Cloud & DevOps',
     description: 'Build reliable delivery pipelines and operate secure, observable infrastructure.',
-    focus: 'CI/CD · Cloud infrastructure · Monitoring · Reliability',
     skills: ['AWS', 'Cloudflare', 'Docker', 'Linux', 'GitHub'],
     products: ['AfuCloud', 'AfuChat', 'AfuMail'],
   },
   {
     name: 'Product Design (UI/UX)',
     description: 'Turn user needs into clear journeys, usable interfaces, and tested prototypes.',
-    focus: 'Research · Interaction design · Prototyping · Design systems',
     skills: ['Figma', 'React', 'CSS3', 'Tailwind CSS'],
     products: ALL_PRODUCT_NAMES,
   },
   {
     name: 'Quality & Application Security',
     description: 'Improve release confidence through systematic testing and secure engineering.',
-    focus: 'Automation · QA · Threat review · Accessibility',
     skills: ['GitHub', 'Docker', 'Linux', 'TypeScript'],
     products: ALL_PRODUCT_NAMES,
   },
   {
     name: 'Technical Leadership & Architecture',
     description: 'Guide system design, engineering standards, technical planning, and mentoring.',
-    focus: 'System design · Reviews · Standards · Mentoring',
     skills: ['AWS', 'PostgreSQL', 'GitHub', 'Docker'],
     products: ALL_PRODUCT_NAMES,
   },
   {
     name: 'Product, Data & Growth',
     description: 'Use product strategy and evidence to prioritize work and improve adoption.',
-    focus: 'Discovery · Analytics · Documentation · Adoption',
     skills: ['Figma', 'PostgreSQL', 'OpenAI / AI', 'GitHub'],
     products: ALL_PRODUCT_NAMES,
   },
@@ -194,8 +185,8 @@ const SKILL_BY_NAME = new Map(SKILLS.map((skill) => [skill.name, skill]));
 function SkillIconMark({ skill, size = 16 }: { skill: CareerSkill; size?: number }) {
   return (
     <span
-      className="grid shrink-0 place-items-center rounded bg-white p-0.5"
-      style={{ width: size + 6, height: size + 6 }}
+      className="grid shrink-0 place-items-center"
+      style={{ width: size, height: size }}
     >
       {skill.icon ? (
         <svg
@@ -319,33 +310,32 @@ export default function Careers() {
               <p className="mb-5 flex-1 text-sm leading-relaxed text-white/55">{item.description}</p>
               <div className="mb-3">
                 <p className="mb-2 text-[10px] font-medium uppercase tracking-wider text-white/40">Skills</p>
-                <ul className="flex flex-wrap gap-1.5">
+                <ul className="flex flex-wrap gap-x-3 gap-y-2">
                   {item.skills.map((skillName) => {
                     const skill = SKILL_BY_NAME.get(skillName);
                     if (!skill) return null;
                     return (
                       <li
                         key={skill.name}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] px-2 py-1 text-[11px] text-white/80"
+                        className="inline-flex items-center gap-1.5 text-[11px] text-white/80"
                       >
-                        <SkillIconMark skill={skill} size={13} />
+                        <SkillIconMark skill={skill} size={16} />
                         <span>{skill.name}</span>
                       </li>
                     );
                   })}
                 </ul>
               </div>
-              <p className="mb-4 text-xs leading-relaxed text-white/55">{item.focus}</p>
-              <div className="mb-5">
+              <div className="mb-5 mt-1">
                 <p className="mb-2 text-[10px] font-medium uppercase tracking-wider text-white/40">Products</p>
-                <ul className="flex flex-wrap gap-1.5">
+                <ul className="flex flex-wrap gap-x-3 gap-y-2">
                   {item.products.map((productName) => {
                     const product = CAREER_PRODUCT_BY_NAME.get(productName);
                     if (!product) return null;
                     return (
                       <li
                         key={product.id}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] py-1 pl-1 pr-2 text-[11px] text-white/80"
+                        className="inline-flex items-center gap-1.5 text-[11px] text-white/80"
                       >
                         <img
                           src={product.icon}
