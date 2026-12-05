@@ -1,18 +1,13 @@
-import type { Metadata } from 'next';
 import GenericPageView from '@/views/GenericPage';
+import { createSeoMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy at ATL Uganda',
-  description:
-    'AfuChat Technologies Limited privacy policy. How we collect, use, store, and protect your personal data across all AfuChat products.',
-  alternates: { canonical: 'https://afuchat.com/legal/privacy' },
-  robots: { index: true, follow: true },
-  openGraph: {
-    title: 'Privacy Policy at ATL Uganda',
-    description: 'How we collect, use, store, and protect your personal data.',
-    url: 'https://afuchat.com/legal/privacy',
-  },
-};
+export const metadata = createSeoMetadata({
+  title: 'AfuChat Privacy Policy and Data Practices',
+  description: 'Read the AfuChat privacy policy to learn how personal information is collected, used, stored and protected across its products, website and support services.',
+  path: '/legal/privacy',
+  keywords: ['AfuChat privacy policy', 'data protection', 'personal information'],
+  imageAlt: 'AfuChat privacy policy and data practices',
+});
 
 export default function PrivacyPage() {
   return <GenericPageView title="Privacy Policy" type="privacy" />;

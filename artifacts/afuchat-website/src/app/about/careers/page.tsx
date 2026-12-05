@@ -1,20 +1,13 @@
-import type { Metadata } from 'next';
 import Careers from '@/views/Careers';
+import { createSeoMetadata } from '@/lib/seo';
 
-const BASE_URL = 'https://afuchat.com';
-
-export const metadata: Metadata = {
-  title: 'Careers: Join ATL Uganda',
-  description:
-    'Explore contribution paths across the ATL Uganda product teams. Introduce your skills, preferred department, availability, and the products you want to help build.',
-  alternates: { canonical: `${BASE_URL}/about/careers` },
-  openGraph: {
-    title: 'Careers and Contributor Paths at ATL Uganda',
-    description: 'Share your experience and find a department across the ATL Uganda product teams.',
-    url: `${BASE_URL}/about/careers`,
-    images: [{ url: '/assets/atl-uganda-og.png', width: 1200, height: 630, alt: 'ATL Uganda careers and contributor paths' }],
-  },
-};
+export const metadata = createSeoMetadata({
+  title: 'Careers in Technology and Product Development',
+  description: 'Explore contributor opportunities across engineering, design, product and growth at ATL Uganda. Share your experience and help shape digital products.',
+  path: '/about/careers',
+  keywords: ['ATL Uganda careers', 'technology careers', 'product development', 'engineering roles'],
+  imageAlt: 'Careers at ATL Uganda',
+});
 
 export default function CareersPage() {
   return <Careers />;

@@ -1,28 +1,15 @@
-import type { Metadata } from 'next';
 import Footer from '@/components/layout/Footer';
+import { createSeoMetadata } from '@/lib/seo';
 
-const BASE_URL = 'https://afuchat.com';
 const LOGO_PATH = '/assets/atl-uganda-logo.svg';
 
-export const metadata: Metadata = {
-  title: 'ATL Uganda Logos: Official Logo Download',
-  description:
-    'Download the official ATL Uganda logo as a transparent, scalable SVG for websites, media, and partner materials.',
-  alternates: { canonical: `${BASE_URL}/logos` },
-  openGraph: {
-    title: 'ATL Uganda Logos: Official Logo Download',
-    description: 'Download the official ATL Uganda logo as a transparent, scalable SVG.',
-    url: `${BASE_URL}/logos`,
-    images: [
-      {
-        url: '/assets/atl-uganda-og.png',
-        width: 1200,
-        height: 630,
-        alt: 'ATL Uganda logo and official brand name',
-      },
-    ],
-  },
-};
+export const metadata = createSeoMetadata({
+  title: 'Official Brand Asset and Logo Downloads',
+  description: 'Download the official ATL Uganda logo and brand assets for websites, media and partner materials. Find guidance for using the logo across digital channels.',
+  path: '/logos',
+  keywords: ['ATL Uganda logo', 'AfuChat brand assets', 'logo download', 'brand guidelines'],
+  imageAlt: 'ATL Uganda official brand and digital products',
+});
 
 export default function LogosPage() {
   return (

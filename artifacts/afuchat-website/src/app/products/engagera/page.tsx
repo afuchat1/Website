@@ -1,31 +1,17 @@
-import type { Metadata } from 'next';
 import AfuAIView from '@/views/AfuAIPage';
+import { createSeoMetadata } from '@/lib/seo';
 
 const BASE_URL = 'https://afuchat.com';
 const ENGAGERA_URL = `${BASE_URL}/products/engagera`;
 const ENGAGERA_LOGO = `${BASE_URL}/assets/engagera-favicon.png`;
 
-export const metadata: Metadata = {
-  title: 'Engagera: Intelligence Built In',
-  description:
-    'Engagera is your personal smart assistant, aware of context, deeply integrated, and powered by live web search. Automated workflows, voice recognition, and real time AI are at your fingertips.',
-  keywords: ['Engagera', 'AfuAI', 'AI assistant', 'artificial intelligence', 'AfuChat AI', 'smart assistant', 'voice recognition'],
-  alternates: { canonical: ENGAGERA_URL },
-  openGraph: {
-    title: 'Engagera: Intelligence Built In | ATL Uganda',
-    description:
-      'Your personal smart assistant. Aware of context, deeply integrated, and powered by live web search.',
-    url: ENGAGERA_URL,
-    images: [
-      {
-        url: ENGAGERA_LOGO,
-        width: 1024,
-        height: 1024,
-        alt: 'Official Engagera logo',
-      },
-    ],
-  },
-};
+export const metadata = createSeoMetadata({
+  title: 'Engagera: AI Assistant with Live Web Search',
+  description: 'Engagera combines AI chat, live web search, image generation and code execution for research, writing and everyday tasks in one platform for people and teams.',
+  path: '/products/engagera',
+  keywords: ['Engagera', 'AfuAI', 'AI assistant', 'live web search', 'image generation', 'code execution'],
+  imageAlt: 'Engagera AI assistant by ATL Uganda',
+});
 
 const productJsonLd = {
   '@context': 'https://schema.org',

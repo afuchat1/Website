@@ -1,21 +1,15 @@
-import type { Metadata } from 'next';
 import GenericPageView from '@/views/GenericPage';
+import { createSeoMetadata } from '@/lib/seo';
 
 const BASE_URL = 'https://afuchat.com';
 
-export const metadata: Metadata = {
-  title: 'About ATL Uganda: Who We Are',
-  description:
-    'AfuChat Technologies Limited builds eight independent digital products that empower people everywhere. Learn about our mission, values, and how we build software that respects users.',
-  alternates: { canonical: `${BASE_URL}/about` },
-  openGraph: {
-    title: 'About ATL Uganda: Who We Are',
-    description:
-      'AfuChat Technologies builds eight independent digital products. Learn about our mission and values.',
-    url: `${BASE_URL}/about`,
-    images: [{ url: '/illustrations/ill-sec-about.webp', width: 1200, height: 630, alt: 'About AfuChat Technologies' }],
-  },
-};
+export const metadata = createSeoMetadata({
+  title: 'About Our Digital Products and Company',
+  description: 'Learn about AfuChat Technologies Limited, the team behind ATL Uganda, and the principles shaping its independent messaging, AI and productivity products.',
+  path: '/about',
+  keywords: ['AfuChat Technologies', 'ATL Uganda', 'digital products', 'technology company'],
+  imageAlt: 'AfuChat Technologies and ATL Uganda digital products',
+});
 
 const aboutJsonLd = {
   '@context': 'https://schema.org',

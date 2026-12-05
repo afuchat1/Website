@@ -1,18 +1,13 @@
-import type { Metadata } from 'next';
 import GenericPageView from '@/views/GenericPage';
+import { createSeoMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Site Map at ATL Uganda',
-  description:
-    'Browse all pages on the AfuChat website. Find products, company information, developer resources, legal documents, and more.',
-  alternates: { canonical: 'https://afuchat.com/sitemap' },
-  openGraph: {
-    title: 'Site Map at ATL Uganda',
-    description: 'Find every page on the AfuChat website.',
-    url: 'https://afuchat.com/sitemap',
-    images: [{ url: '/illustrations/ill-sec-sitemap.webp', width: 1200, height: 630, alt: 'AfuChat site map' }],
-  },
-};
+export const metadata = createSeoMetadata({
+  title: 'Explore Products and Key Website Pages',
+  description: 'Browse the ATL Uganda website directory to find product pages, company information, developer resources, support, contact details and legal information.',
+  path: '/sitemap',
+  keywords: ['ATL Uganda site map', 'AfuChat pages', 'product directory'],
+  imageAlt: 'ATL Uganda website and product directory',
+});
 
 export default function SitemapPage() {
   return <GenericPageView title="Sitemap" type="sitemap" />;

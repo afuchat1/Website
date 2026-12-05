@@ -1,20 +1,15 @@
-import type { Metadata } from 'next';
 import GenericPageView from '@/views/GenericPage';
+import { createSeoMetadata } from '@/lib/seo';
 
 const BASE_URL = 'https://afuchat.com';
 
-export const metadata: Metadata = {
-  title: 'Contact ATL Uganda',
-  description:
-    "Get in touch with the AfuChat team. We're here to help with product questions, partnerships, press inquiries, and enterprise sales.",
-  alternates: { canonical: `${BASE_URL}/contact` },
-  openGraph: {
-    title: 'Contact ATL Uganda',
-    description: "We're here to help with product questions, partnerships, and enterprise sales.",
-    url: `${BASE_URL}/contact`,
-    images: [{ url: '/illustrations/ill-sec-contact.webp', width: 1200, height: 630, alt: 'Contact AfuChat' }],
-  },
-};
+export const metadata = createSeoMetadata({
+  title: 'Contact Us for Product and Partner Support',
+  description: 'Contact ATL Uganda about product questions, technical support, partnerships, press and enterprise services. Choose the right team and send a clear inquiry.',
+  path: '/contact',
+  keywords: ['contact ATL Uganda', 'AfuChat support', 'product support', 'partnership inquiries'],
+  imageAlt: 'Contact ATL Uganda',
+});
 
 const contactJsonLd = {
   '@context': 'https://schema.org',

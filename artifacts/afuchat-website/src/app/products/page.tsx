@@ -1,33 +1,16 @@
-import type { Metadata } from 'next';
 import ProductsView from '@/views/Products';
 import { PRODUCT_DATA } from '@/data/products';
+import { createSeoMetadata } from '@/lib/seo';
 
 const BASE_URL = 'https://afuchat.com';
 
-export const metadata: Metadata = {
-  title: 'ATL Uganda Products: Eight Independent Digital Tools',
-  description:
-    'Explore eight standalone digital products: AfuMail, AfuChat, Engagera, AfuCloud, AfuMovies, AfuMall, AfuNews, and AfuBlog. Each built to excel independently, better together.',
-  keywords: [
-    'AfuMail', 'AfuChat', 'Engagera', 'AfuCloud', 'AfuMovies', 'AfuMall', 'AfuNews', 'AfuBlog',
-    'digital products', 'software suite', 'AfuChat products',
-  ],
-  alternates: { canonical: `${BASE_URL}/products` },
-  openGraph: {
-    title: 'ATL Uganda Products: Eight Independent Digital Tools',
-    description:
-      'Explore eight standalone digital products. Each built to excel independently, better together.',
-    url: `${BASE_URL}/products`,
-    images: [
-      {
-        url: '/illustrations/ill-sec-products.webp',
-        width: 1200,
-        height: 630,
-        alt: 'ATL Uganda product suite with eight independent digital tools',
-      },
-    ],
-  },
-};
+export const metadata = createSeoMetadata({
+  title: 'Explore Independent Digital Tools and Services',
+  description: 'Compare AfuMail, AfuChat, Engagera, AfuCloud and more. Explore tools for communication, AI, storage, entertainment and everyday tasks from ATL Uganda.',
+  path: '/products',
+  keywords: ['AfuMail', 'AfuChat', 'Engagera', 'AfuCloud', 'AfuMovies', 'AfuMall', 'AfuNews', 'AfuBlog'],
+  imageAlt: 'ATL Uganda product suite with independent digital tools',
+});
 
 const itemListJsonLd = {
   '@context': 'https://schema.org',

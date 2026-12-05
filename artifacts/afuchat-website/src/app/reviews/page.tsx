@@ -1,21 +1,16 @@
-import type { Metadata } from 'next';
 import ReviewsView from '@/views/Reviews';
 import { TRUSTPILOT_SUMMARY, TRUSTPILOT_DISPLAY_REVIEWS } from '@/data/trustpilot';
+import { createSeoMetadata } from '@/lib/seo';
 
 const BASE_URL = 'https://afuchat.com';
 
-export const metadata: Metadata = {
-  title: 'Reviews Loved by Real Users',
-  description: `AfuChat has a ${TRUSTPILOT_SUMMARY.rating} star TrustScore on Trustpilot from ${TRUSTPILOT_SUMMARY.reviewCount} public reviews. See what users say about AfuMail, AfuChat, Engagera, AfuCloud, and more.`,
-  keywords: ['AfuChat reviews', 'AfuChat Trustpilot', 'AfuChat rating', 'user reviews'],
-  alternates: { canonical: `${BASE_URL}/reviews` },
-  openGraph: {
-    title: `ATL Uganda Reviews: ${TRUSTPILOT_SUMMARY.rating} Stars on Trustpilot`,
-    description: `${TRUSTPILOT_SUMMARY.reviewCount} public Trustpilot reviews. Real users share their experiences with AfuChat products.`,
-    url: `${BASE_URL}/reviews`,
-    images: [{ url: '/assets/trustpilot_logo.png', width: 1200, height: 630, alt: 'AfuChat Trustpilot reviews' }],
-  },
-};
+export const metadata = createSeoMetadata({
+  title: 'AfuChat Product Reviews and Trustpilot Ratings',
+  description: `Read ${TRUSTPILOT_SUMMARY.reviewCount} public Trustpilot reviews for AfuChat Technologies, with a ${TRUSTPILOT_SUMMARY.rating.toFixed(1)} star score. Explore customer feedback on AfuMail, AfuChat, Engagera and AfuCloud products.`,
+  path: '/reviews',
+  keywords: ['AfuChat reviews', 'AfuChat Trustpilot', 'AfuChat rating', 'customer reviews'],
+  imageAlt: 'ATL Uganda product reviews and ratings',
+});
 
 const reviewsJsonLd = {
   '@context': 'https://schema.org',

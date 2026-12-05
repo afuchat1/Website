@@ -1,26 +1,13 @@
-import type { Metadata } from 'next';
 import HomeView from '@/views/Home';
+import { createSeoMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'ATL Uganda: Independent Digital Products & Technology',
-  description:
-    'Explore ATL Uganda’s technology platform, with independent products for AI, messaging, cloud storage, email, streaming, shopping, news, and publishing.',
-  alternates: { canonical: 'https://afuchat.com/' },
-  openGraph: {
-    title: 'ATL Uganda: Independent Digital Products & Technology',
-    description:
-      'Explore independent digital products from ATL Uganda.',
-    url: 'https://afuchat.com/',
-    images: [
-      {
-        url: '/assets/atl-uganda-og.png',
-        width: 1200,
-        height: 630,
-        alt: 'ATL Uganda independent digital products',
-      },
-    ],
-  },
-};
+export const metadata = createSeoMetadata({
+  title: 'Independent Digital Products for Everyday Use',
+  description: 'Discover ATL Uganda’s independent products for messaging, AI, cloud storage, email, entertainment, shopping, news and publishing, built for people and teams.',
+  path: '/',
+  keywords: ['ATL Uganda', 'independent digital products', 'AfuChat Technologies'],
+  imageAlt: 'ATL Uganda independent digital products and technology',
+});
 
 export default function HomePage() {
   return <HomeView />;

@@ -1,18 +1,13 @@
-import type { Metadata } from 'next';
 import GenericPageView from '@/views/GenericPage';
+import { createSeoMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Press at ATL Uganda',
-  description:
-    'Press resources, media kit, and news about AfuChat Technologies Limited. Download logos, brand guidelines, and get in touch with our communications team.',
-  alternates: { canonical: 'https://afuchat.com/about/press' },
-  openGraph: {
-    title: 'Press Resources at ATL Uganda',
-    description: 'Media kit, logos, brand guidelines, and press contact for AfuChat Technologies.',
-    url: 'https://afuchat.com/about/press',
-    images: [{ url: '/illustrations/ill-sec-press.webp', width: 1200, height: 630, alt: 'AfuChat press resources' }],
-  },
-};
+export const metadata = createSeoMetadata({
+  title: 'Press Kit, Media Resources and Company News',
+  description: 'Find ATL Uganda brand assets, product information and media resources. Contact the communications team for interviews, press questions or background details.',
+  path: '/about/press',
+  keywords: ['ATL Uganda press kit', 'AfuChat Technologies media', 'brand assets', 'press contact'],
+  imageAlt: 'ATL Uganda press and media resources',
+});
 
 export default function PressPage() {
   return <GenericPageView title="Press" type="press" />;

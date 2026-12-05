@@ -1,18 +1,13 @@
-import type { Metadata } from 'next';
 import GenericPageView from '@/views/GenericPage';
+import { createSeoMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Terms of Service at ATL Uganda',
-  description:
-    'AfuChat Technologies Limited terms of service. Your rights, responsibilities, and our obligations when you use any of our eight products.',
-  alternates: { canonical: 'https://afuchat.com/legal/terms' },
-  robots: { index: true, follow: true },
-  openGraph: {
-    title: 'Terms of Service at ATL Uganda',
-    description: 'Your rights and responsibilities when using AfuChat products.',
-    url: 'https://afuchat.com/legal/terms',
-  },
-};
+export const metadata = createSeoMetadata({
+  title: 'AfuChat Terms of Service and User Guidelines',
+  description: 'Review the terms for using AfuChat products, including account responsibilities, acceptable use, service availability and the rules that apply to your use.',
+  path: '/legal/terms',
+  keywords: ['AfuChat terms of service', 'product terms', 'user responsibilities'],
+  imageAlt: 'AfuChat terms of service',
+});
 
 export default function TermsPage() {
   return <GenericPageView title="Terms of Service" type="terms" />;
