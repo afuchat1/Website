@@ -3,9 +3,9 @@ import {
   LucideIcon
 } from 'lucide-react';
 import {
-  icon3dAfumail, icon3dAfuchat, icon3dAfuai, icon3dAfucloud,
+  icon3dAfumail, icon3dAfuai, icon3dAfucloud,
   icon3dAfumovies, icon3dAfumall, icon3dAfunews, icon3dAfublog,
-  illSvcAfumail, illSvcAfuchat, illSvcAfuai, illSvcAfucloud,
+  illSvcAfumail, illSvcAfuai, illSvcAfucloud,
   illSvcAfumovies, illSvcAfumall, illSvcAfunews, illSvcAfublog,
 } from './illustrations';
 
@@ -46,14 +46,14 @@ export const PRODUCT_DATA: ProductData[] = [
     name: "AfuChat",
     tagline: "Connect. Share. Belong.",
     category: "Social",
-    description: "Lightning fast messaging with end to end encryption and rich media sharing.",
-    features: ["HD Video Calls", "Group Channels", "Instant Translation"],
+    description: "AfuChat brings direct and group messaging, social updates, stories, communities, and useful in app services together in one mobile experience.",
+    features: ["Direct and group chats", "Stories, feed and short videos", "Voice calls", "AI chat and mini programs"],
     color: "#6C63FF",
     bgColor: "#F0EFFF",
     path: "/products/afuchat",
     icon: MessageCircle,
-    illustration: illSvcAfuchat,
-    icon3d: icon3dAfuchat,
+    illustration: "/assets/afuchat-app-icon.png",
+    icon3d: "/assets/afuchat-app-icon.png",
   },
   {
     id: "afuai",

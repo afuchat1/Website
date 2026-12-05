@@ -17,6 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const product = PRODUCT_DATA.find(p => p.id === id);
   if (!product) return { title: 'Product Not Found' };
+  const socialImage = product.id === 'afuchat' ? product.icon3d : product.illustration;
 
   return {
     title: `${product.name}: ${product.tagline}`,
@@ -29,10 +30,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `${BASE_URL}${product.path}`,
       images: [
         {
-          url: product.illustration,
-          width: 1200,
-          height: 630,
-          alt: `${product.name} by AfuChat, ${product.tagline}`,
+          url: socialImage,
+          width: product.id === 'afuchat' ? 1024 : 1200,
+          height: product.id === 'afuchat' ? 1024 : 630,
+          alt: product.id === 'afuchat' ? 'Official AfuChat app logo' : `${product.name} by AfuChat, ${product.tagline}`,
         },
       ],
     },
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: 'summary_large_image',
       title: `${product.name}: ${product.tagline}`,
       description: product.description,
-      images: [product.illustration],
+      images: [socialImage],
     },
   };
 }
