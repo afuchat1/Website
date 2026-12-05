@@ -16,20 +16,10 @@
       "static/chunks/main-app.js",
       "static/chunks/app/page.js"
     ],
-    "/products/page": [
+    "/products/engagera/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/products/page.js"
-    ],
-    "/about/careers/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/about/careers/page.js"
-    ],
-    "/products/afuai/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/products/afuai/page.js"
+      "static/chunks/app/products/engagera/page.js"
     ],
     "/api/npm-version/route": [
       "static/chunks/webpack.js",

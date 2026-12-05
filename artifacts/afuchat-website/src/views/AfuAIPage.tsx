@@ -188,8 +188,8 @@ function PageFooter() {
 export default function AfuAIPage() {
   const [tab, setTab] = useState('search');
   const npmVersion = useNpmVersion();
-  const product = PRODUCT_DATA.find(p => p.id === 'afuai')!;
-  const others  = PRODUCT_DATA.filter(p => p.id !== 'afuai').slice(0, 6);
+  const product = PRODUCT_DATA.find(p => p.id === 'engagera')!;
+  const others  = PRODUCT_DATA.filter(p => p.id !== 'engagera').slice(0, 6);
 
   return (
     <div className="w-full min-h-screen">

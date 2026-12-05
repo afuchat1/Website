@@ -56,7 +56,7 @@ export const PRODUCT_DATA: ProductData[] = [
     icon3d: "/assets/afuchat-app-icon.png",
   },
   {
-    id: "afuai",
+    id: "engagera",
     name: "Engagera",
     tagline: "Intelligence, built in.",
     category: "AI",
@@ -64,7 +64,7 @@ export const PRODUCT_DATA: ProductData[] = [
     features: ["Contextual Help", "Automated Workflows", "Voice Recognition"],
     color: "#FF3C00",
     bgColor: "#FFF0E9",
-    path: "/products/afuai",
+    path: "/products/engagera",
     icon: Sparkles,
     illustration: illSvcAfuai,
     icon3d: "/assets/engagera-favicon.png",

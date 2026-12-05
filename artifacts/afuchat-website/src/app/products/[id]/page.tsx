@@ -7,7 +7,7 @@ const BASE_URL = 'https://afuchat.com';
 
 export function generateStaticParams() {
   return PRODUCT_DATA
-    .filter(p => p.id !== 'afuai') // afuai has its own dedicated page
+    .filter(p => p.id !== 'engagera') // Engagera has its own dedicated page
     .map(p => ({ id: p.id }));
 }
 

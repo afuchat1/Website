@@ -11,7 +11,7 @@ type ProductLogoProps = {
 };
 
 export default function ProductLogo({ product, className, alt = '' }: ProductLogoProps) {
-  const isEngagera = product.id === 'afuai';
+  const isEngagera = product.id === 'engagera';
 
   return (
     <span

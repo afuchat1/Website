@@ -200,10 +200,10 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
-// Validate ../../src/app/products/afuai/page.tsx
+// Validate ../../src/app/products/engagera/page.tsx
 {
-  type __IsExpected<Specific extends AppPageConfig<"/products/afuai">> = Specific
-  const handler = {} as typeof import("../../src/app/products/afuai/page.js")
+  type __IsExpected<Specific extends AppPageConfig<"/products/engagera">> = Specific
+  const handler = {} as typeof import("../../src/app/products/engagera/page.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check
