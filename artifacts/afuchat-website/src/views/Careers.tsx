@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import Footer from '@/components/layout/Footer';
+import ProductLogo from '@/components/products/ProductLogo';
 import { PRODUCT_DATA } from '@/data/products';
 import {
   siAndroid,
@@ -48,13 +49,8 @@ const CAREER_PRODUCTS = [
   ...PRODUCT_DATA.map((product) => ({
     id: product.id,
     name: product.name,
-    icon: product.icon3d,
+    icon3d: product.icon3d,
   })),
-  {
-    id: 'engagera',
-    name: 'Engagera',
-    icon: '/assets/engagera-favicon.png',
-  },
 ];
 const ALL_PRODUCT_NAMES = CAREER_PRODUCTS.map((product) => product.name);
 const CAREER_PRODUCT_BY_NAME = new Map(CAREER_PRODUCTS.map((product) => [product.name, product]));
@@ -70,7 +66,7 @@ const DEPARTMENTS = [
     name: 'Backend Engineering',
     description: 'Develop APIs, data models, identity services, and reliable product integrations.',
     skills: ['Node.js', 'NestJS', 'PostgreSQL', 'MongoDB', 'Supabase', 'GraphQL'],
-    products: ['AfuChat', 'AfuCloud', 'AfuMail', 'AfuAI'],
+    products: ['AfuChat', 'AfuCloud', 'AfuMail', 'Engagera'],
   },
   {
     name: 'Mobile Development',
@@ -82,7 +78,7 @@ const DEPARTMENTS = [
     name: 'AI & Intelligent Search',
     description: 'Improve discovery with search, retrieval, ranking, and carefully evaluated AI features.',
     skills: ['Python', 'OpenAI / AI', 'PostgreSQL', 'GraphQL'],
-    products: ['AfuAI', 'Engagera', 'AfuNews'],
+    products: ['Engagera', 'AfuNews'],
   },
   {
     name: 'Cloud & DevOps',
@@ -119,7 +115,7 @@ const DEPARTMENTS = [
 const PRODUCTS = [
   'AfuChat',
   'AfuMail',
-  'AfuAI / Engagera',
+  'Engagera',
   'AfuCloud',
   'AfuMovies',
   'AfuMall',
@@ -353,16 +349,7 @@ export default function Careers() {
                         key={product.id}
                         className="inline-flex items-center gap-1.5 text-[11px] text-white/80"
                       >
-                        <img
-                          src={product.icon}
-                          alt=""
-                          aria-hidden="true"
-                          width={22}
-                          height={22}
-                          className="h-[22px] w-[22px] shrink-0 object-contain"
-                          loading="lazy"
-                          decoding="async"
-                        />
+                        <ProductLogo product={product} className="h-[22px] w-[22px]" />
                         <span>{product.name}</span>
                       </li>
                     );

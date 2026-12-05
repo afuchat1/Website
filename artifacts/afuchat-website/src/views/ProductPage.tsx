@@ -5,6 +5,7 @@ import { Images, LayoutGrid, MessageCircle, Phone, Users } from 'lucide-react';
 import { PRODUCT_DATA } from '@/data/products';
 import { illSecEcosystem } from '@/data/illustrations';
 import Footer from '@/components/layout/Footer';
+import ProductLogo from '@/components/products/ProductLogo';
 import NotFoundPage from '@/views/not-found';
 
 const AFUCHAT_FEATURES = [
@@ -127,7 +128,7 @@ export default function ProductPage({ id }: { id: string }) {
             <motion.div key={p.id} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}>
               <Link href={p.path}>
                 <div className="flex items-center gap-3 group">
-                  <img src={p.icon3d} alt={`${p.name} icon`} className="w-9 h-9 object-contain flex-shrink-0" loading="lazy" decoding="async" />
+                  <ProductLogo product={p} alt={`${p.name} logo`} className="w-9 h-9" />
                   <span className="text-sm text-white/50 group-hover:text-white transition-colors">{p.name}</span>
                 </div>
               </Link>

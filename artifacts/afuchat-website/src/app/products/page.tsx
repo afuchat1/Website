@@ -7,9 +7,9 @@ const BASE_URL = 'https://afuchat.com';
 export const metadata: Metadata = {
   title: 'ATL Uganda Products: Eight Independent Digital Tools',
   description:
-    'Explore eight standalone digital products: AfuMail, AfuChat, AfuAI, AfuCloud, AfuMovies, AfuMall, AfuNews, and AfuBlog. Each built to excel independently, better together.',
+    'Explore eight standalone digital products: AfuMail, AfuChat, Engagera, AfuCloud, AfuMovies, AfuMall, AfuNews, and AfuBlog. Each built to excel independently, better together.',
   keywords: [
-    'AfuMail', 'AfuChat', 'AfuAI', 'AfuCloud', 'AfuMovies', 'AfuMall', 'AfuNews', 'AfuBlog',
+    'AfuMail', 'AfuChat', 'Engagera', 'AfuCloud', 'AfuMovies', 'AfuMall', 'AfuNews', 'AfuBlog',
     'digital products', 'software suite', 'AfuChat products',
   ],
   alternates: { canonical: `${BASE_URL}/products` },

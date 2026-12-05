@@ -6,7 +6,7 @@ const BASE_URL = 'https://afuchat.com';
 
 export const metadata: Metadata = {
   title: 'Reviews Loved by Real Users',
-  description: `AfuChat has a ${TRUSTPILOT_SUMMARY.rating} star TrustScore on Trustpilot from ${TRUSTPILOT_SUMMARY.reviewCount} public reviews. See what users say about AfuMail, AfuChat, AfuAI, AfuCloud, and more.`,
+  description: `AfuChat has a ${TRUSTPILOT_SUMMARY.rating} star TrustScore on Trustpilot from ${TRUSTPILOT_SUMMARY.reviewCount} public reviews. See what users say about AfuMail, AfuChat, Engagera, AfuCloud, and more.`,
   keywords: ['AfuChat reviews', 'AfuChat Trustpilot', 'AfuChat rating', 'user reviews'],
   alternates: { canonical: `${BASE_URL}/reviews` },
   openGraph: {

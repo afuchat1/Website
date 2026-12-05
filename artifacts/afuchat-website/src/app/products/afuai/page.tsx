@@ -4,22 +4,22 @@ import AfuAIView from '@/views/AfuAIPage';
 const BASE_URL = 'https://afuchat.com';
 
 export const metadata: Metadata = {
-  title: 'AfuAI: Intelligence Built In',
+  title: 'Engagera: Intelligence Built In',
   description:
-    'AfuAI is your personal smart assistant, aware of context, deeply integrated, and powered by live web search. Automated workflows, voice recognition, and real time AI are at your fingertips.',
-  keywords: ['AfuAI', 'AI assistant', 'artificial intelligence', 'AfuChat AI', 'smart assistant', 'voice recognition'],
+    'Engagera is your personal smart assistant, aware of context, deeply integrated, and powered by live web search. Automated workflows, voice recognition, and real time AI are at your fingertips.',
+  keywords: ['Engagera', 'AfuAI', 'AI assistant', 'artificial intelligence', 'AfuChat AI', 'smart assistant', 'voice recognition'],
   alternates: { canonical: `${BASE_URL}/products/afuai` },
   openGraph: {
-    title: 'AfuAI: Intelligence Built In | ATL Uganda',
+    title: 'Engagera: Intelligence Built In | ATL Uganda',
     description:
       'Your personal smart assistant. Aware of context, deeply integrated, and powered by live web search.',
     url: `${BASE_URL}/products/afuai`,
     images: [
       {
-        url: '/illustrations/ill-svc-afuai.webp',
-        width: 1200,
-        height: 630,
-        alt: 'AfuAI, your personal intelligent assistant',
+        url: '/assets/engagera-favicon.png',
+        width: 1024,
+        height: 1024,
+        alt: 'Official Engagera logo',
       },
     ],
   },
@@ -28,13 +28,13 @@ export const metadata: Metadata = {
 const productJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'AfuAI',
+  name: 'Engagera',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web, Android, iOS',
   description:
     'Your personal smart assistant, aware of context and deeply integrated with live web search, automated workflows, and voice recognition.',
   url: `${BASE_URL}/products/afuai`,
-  image: `${BASE_URL}/illustrations/icon3d-afuai.webp`,
+  image: `${BASE_URL}/assets/engagera-favicon.png`,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   provider: { '@type': 'Organization', name: 'AfuChat Technologies Limited', url: BASE_URL },
   featureList: ['Contextual Help', 'Automated Workflows', 'Voice Recognition', 'Live Web Search'],

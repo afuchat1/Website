@@ -3,6 +3,7 @@ import { illSecProducts } from '@/data/illustrations';
 import { motion } from 'framer-motion';
 import { PRODUCT_DATA } from '@/data/products';
 import Link from 'next/link';
+import ProductLogo from '@/components/products/ProductLogo';
 
 export default function ProductsSection() {
   return (
@@ -53,7 +54,7 @@ export default function ProductsSection() {
                 >
                   <Link href={p.path}>
                     <div className="flex items-center gap-3 group">
-                      <img src={p.icon3d} alt={`${p.name} icon`} className="w-9 h-9 sm:w-10 sm:h-10 object-contain flex-shrink-0" loading="lazy" decoding="async" />
+                      <ProductLogo product={p} alt={`${p.name} logo`} className="w-9 h-9 sm:w-10 sm:h-10" />
                       <div>
                         <p className="text-sm font-semibold text-white/70 group-hover:text-white transition-colors leading-none mb-0.5">{p.name}</p>
                         <p className="text-xs text-white/30 leading-none">{p.category}</p>

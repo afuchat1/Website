@@ -510,6 +510,9 @@
   .inline-flex {
     display: inline-flex;
   }
+  .inline-grid {
+    display: inline-grid;
+  }
   .aspect-square {
     aspect-ratio: 1 / 1;
   }

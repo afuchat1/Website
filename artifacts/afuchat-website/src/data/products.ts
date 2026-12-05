@@ -3,7 +3,7 @@ import {
   LucideIcon
 } from 'lucide-react';
 import {
-  icon3dAfumail, icon3dAfuai, icon3dAfucloud,
+  icon3dAfumail, icon3dAfucloud,
   icon3dAfumovies, icon3dAfumall, icon3dAfunews, icon3dAfublog,
   illSvcAfumail, illSvcAfuai, illSvcAfucloud,
   illSvcAfumovies, illSvcAfumall, illSvcAfunews, illSvcAfublog,
@@ -57,17 +57,17 @@ export const PRODUCT_DATA: ProductData[] = [
   },
   {
     id: "afuai",
-    name: "AfuAI",
+    name: "Engagera",
     tagline: "Intelligence, built in.",
     category: "AI",
     description: "Your personal smart assistant, aware of context and deeply integrated.",
     features: ["Contextual Help", "Automated Workflows", "Voice Recognition"],
-    color: "#F59E0B",
-    bgColor: "#FEF3C7",
+    color: "#FF3C00",
+    bgColor: "#FFF0E9",
     path: "/products/afuai",
     icon: Sparkles,
     illustration: illSvcAfuai,
-    icon3d: icon3dAfuai,
+    icon3d: "/assets/engagera-favicon.png",
   },
   {
     id: "afucloud",

@@ -6,7 +6,7 @@ const BASE_URL = 'https://afuchat.com';
 export const metadata: Metadata = {
   title: 'Help Center at ATL Uganda',
   description:
-    'Get help with AfuChat products. Browse documentation, FAQs, and support resources for AfuMail, AfuChat, AfuAI, AfuCloud, AfuMovies, AfuMall, AfuNews, and AfuBlog.',
+    'Get help with AfuChat products. Browse documentation, FAQs, and support resources for AfuMail, AfuChat, Engagera, AfuCloud, AfuMovies, AfuMall, AfuNews, and AfuBlog.',
   keywords: ['AfuChat help', 'support', 'documentation', 'FAQ', 'AfuChat guide', 'customer support'],
   alternates: { canonical: `${BASE_URL}/help` },
   openGraph: {
@@ -36,7 +36,7 @@ const faqJsonLd = {
       name: 'Can I use AfuChat products independently?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Every AfuChat product, including AfuMail, AfuChat, AfuAI, AfuCloud, AfuMovies, AfuMall, AfuNews, and AfuBlog, is designed to work perfectly on its own.',
+        text: 'Yes. Every AfuChat product, including AfuMail, AfuChat, Engagera, AfuCloud, AfuMovies, AfuMall, AfuNews, and AfuBlog, is designed to work perfectly on its own.',
       },
     },
     {

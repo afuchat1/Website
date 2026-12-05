@@ -6,7 +6,7 @@ import { Mail, ShieldCheck, LayoutGrid } from 'lucide-react';
 const steps = [
   { icon: Mail,        label: 'A connected ecosystem',   desc: 'AfuMail is part of a growing family of independent AfuChat products.' },
   { icon: ShieldCheck, label: 'End to end encrypted',    desc: 'Zero knowledge security, so even we cannot read your data.' },
-  { icon: LayoutGrid,  label: 'Explore everything',      desc: 'Discover AfuChat, AfuAI, AfuCloud and more, each built for a different need.' },
+  { icon: LayoutGrid,  label: 'Explore everything',      desc: 'Discover AfuChat, Engagera, AfuCloud and more, each built for a different need.' },
 ];
 
 export default function IdentitySection() {

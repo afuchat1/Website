@@ -1,1 +1,11 @@
-{"version":4,"routes":{"/products/afumail":{},"/products/afuchat":{},"/products/afucloud":{},"/products/afumovies":{},"/products/afumall":{},"/products/afunews":{},"/products/afublog":{}},"dynamicRoutes":{"/products/[id]":{"dataRoute":null,"dataRouteRegex":null,"fallback":null,"fallbackRevalidate":false,"fallbackSourceRoute":"/products/[id]","routeRegex":"^\\/products\\/([^/]+?)(?:\\/)?$","allowHeader":[]}},"notFoundRoutes":[],"preview":{"previewModeId":"b2df912ac50465a925d52df8244ae1f2","previewModeSigningKey":"4626abc3183ae2e331a5ae435fb418e1a54134927885650a20366ae080b30b7e","previewModeEncryptionKey":"b0241f4b4de283fa9f2730247ff30427fe9a18aed37f860d2b03a7e094d27141"}}
+{
+  "version": 4,
+  "routes": {},
+  "dynamicRoutes": {},
+  "notFoundRoutes": [],
+  "preview": {
+    "previewModeId": "261674432f081164e1808ca30ce2bb2d",
+    "previewModeSigningKey": "b7cd1047f6165597c6f79afd54eb2d230cd1d301cfe35e396a1f8c8a2acc15da",
+    "previewModeEncryptionKey": "59e2e3cf25b4680dd4098f77d038919db6babde827ecb67f983a35c3ae552bce"
+  }
+}

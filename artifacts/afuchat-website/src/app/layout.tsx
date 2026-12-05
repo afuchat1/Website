@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     'ATL Uganda is a technology platform for independent AI, messaging, cloud, email, streaming, shopping, news, and publishing products for people and teams.',
   keywords: [
     'ATL Uganda', 'Uganda technology company', 'AfuChat Technologies Limited',
-    'AfuChat', 'AfuMail', 'AfuAI', 'AfuCloud', 'AfuMovies', 'AfuMall', 'AfuNews', 'AfuBlog',
+    'AfuChat', 'AfuMail', 'Engagera', 'AfuCloud', 'AfuMovies', 'AfuMall', 'AfuNews', 'AfuBlog',
     'messaging', 'cloud storage', 'AI assistant', 'email', 'streaming', 'shopping',
   ],
   authors: [{ name: 'AfuChat Technologies Limited', url: BASE_URL }],
