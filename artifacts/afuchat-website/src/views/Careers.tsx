@@ -182,16 +182,32 @@ const SKILLS: CareerSkill[] = [
 ];
 const SKILL_BY_NAME = new Map(SKILLS.map((skill) => [skill.name, skill]));
 
+function needsLightIconBackground(skill: CareerSkill) {
+  if (!skill.icon) return true;
+
+  const hex = Number.parseInt(skill.icon.hex, 16);
+  const red = (hex >> 16) & 255;
+  const green = (hex >> 8) & 255;
+  const blue = hex & 255;
+  const brightness = 0.299 * red + 0.587 * green + 0.114 * blue;
+
+  return brightness < 85;
+}
+
 function SkillIconMark({ skill, size = 16 }: { skill: CareerSkill; size?: number }) {
+  const hasLightBackground = needsLightIconBackground(skill);
+  const iconSize = hasLightBackground ? size - 4 : size;
+  const boxSize = hasLightBackground ? size + 4 : size;
+
   return (
     <span
-      className="grid shrink-0 place-items-center"
-      style={{ width: size, height: size }}
+      className={`grid shrink-0 place-items-center ${hasLightBackground ? 'rounded-md bg-white p-0.5' : ''}`}
+      style={{ width: boxSize, height: boxSize }}
     >
       {skill.icon ? (
         <svg
-          width={size}
-          height={size}
+          width={iconSize}
+          height={iconSize}
           viewBox="0 0 24 24"
           aria-hidden="true"
           focusable="false"
@@ -203,8 +219,8 @@ function SkillIconMark({ skill, size = 16 }: { skill: CareerSkill; size?: number
           src={skill.iconSrc}
           alt=""
           aria-hidden="true"
-          width={size}
-          height={size}
+          width={iconSize}
+          height={iconSize}
           className="object-contain"
         />
       )}

@@ -68,9 +68,11 @@ export default function ProductPage({ id }: { id: string }) {
                 className="flex w-full justify-center"
               >
                 {isAfuChat ? (
-                  <div className="w-full max-w-[300px] rounded-[2rem] border border-white/10 bg-white/[0.035] p-4 shadow-2xl">
-                    <img src={product.icon3d} alt="Official AfuChat app logo" className="h-auto w-full object-contain" />
-                  </div>
+                  <img
+                    src={product.icon3d}
+                    alt="Official AfuChat app logo"
+                    className="h-auto w-full max-w-[300px] object-contain"
+                  />
                 ) : (
                   <img src={product.illustration} alt={product.name} className="w-full max-w-sm drop-shadow-2xl" />
                 )}

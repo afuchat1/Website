@@ -1,5 +1,5 @@
 {
+  "/products/[id]/page": "app/products/[id]/page.js",
   "/page": "app/page.js",
-  "/about/careers/page": "app/about/careers/page.js",
-  "/products/[id]/page": "app/products/[id]/page.js"
+  "/about/careers/page": "app/about/careers/page.js"
 }
