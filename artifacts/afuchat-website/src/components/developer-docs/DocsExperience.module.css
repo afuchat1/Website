@@ -292,6 +292,7 @@
   .article { margin-top: 33px; }
   .articleHeader h1 { font-size: clamp(38px, 10vw, 48px); }
   .articleDescription { font-size: 16px; }
+  .productIllustration { margin-top: 0; margin-bottom: -24px; }
   .articleSection { padding-top: 28px; }
   .articleSection h2 { font-size: 23px; }
   .articleSection p, .articleBullets { font-size: 15px; }

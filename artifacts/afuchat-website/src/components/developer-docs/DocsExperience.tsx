@@ -89,12 +89,12 @@ function createExpandedNavigation(
   };
 }
 
-function ImageWithFallback({ src, alt }: { src: string; alt: string }) {
+function ImageWithFallback({ src, alt, className }: { src: string; alt: string; className?: string }) {
   const [available, setAvailable] = useState(true);
   if (!available) return null;
   return (
     <img
-      className={styles.illustration}
+      className={`${styles.illustration}${className ? ` ${className}` : ''}`}
       src={src}
       alt={alt}
       onError={() => setAvailable(false)}
@@ -497,7 +497,13 @@ export default function DocsExperience({
                 )}
                 <p className={styles.articleDescription}>{current.description}</p>
               </header>
-              {current.illustration && <ImageWithFallback src={current.illustration} alt={current.illustrationAlt ?? ''} />}
+              {current.illustration && (
+                <ImageWithFallback
+                  src={current.illustration}
+                  alt={current.illustrationAlt ?? ''}
+                  className={current.href.startsWith(`${homeHref}/products/`) ? styles.productIllustration : undefined}
+                />
+              )}
               <div className={styles.articleBody}>
                 {current.sections.map((section) => (
                   <section key={section.id} id={section.id} className={styles.articleSection}>
