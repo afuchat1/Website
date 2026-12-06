@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug = [] } = await params;
   const doc = getDeveloperDoc(slug);
   const path = doc?.href ?? DEVELOPER_DOCS_HOME;
-  const title = doc?.title ?? 'AfuChat Developer Documentation';
+  const title = doc?.pageTitle ?? doc?.title ?? 'AfuChat Developer Documentation';
   const description =
     doc?.description ??
     'Product documentation, API references, SDK plans, and practical integration guides for developers exploring AfuChat.';
@@ -91,11 +91,13 @@ export default async function DeveloperDocsPage({ params }: PageProps) {
   const current: DocsArticle | undefined = doc
     ? {
         title: doc.title,
+        pageTitle: doc.pageTitle,
         href: doc.href,
         description: doc.description,
         breadcrumbs: doc.breadcrumbs,
         sections: doc.sections,
         illustration: doc.illustration,
+        illustrationAlt: doc.illustrationAlt,
         status: doc.status,
       }
     : undefined;
@@ -104,7 +106,7 @@ export default async function DeveloperDocsPage({ params }: PageProps) {
     ? {
         '@context': 'https://schema.org',
         '@type': 'TechArticle',
-        headline: doc.title,
+        headline: doc.pageTitle ?? doc.title,
         description: doc.description,
         url: `${DOCS_ORIGIN}${doc.href}`,
         publisher: {

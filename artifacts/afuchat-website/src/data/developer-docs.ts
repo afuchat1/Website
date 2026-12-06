@@ -1,3 +1,5 @@
+import { illSvcAfucloud } from '@/data/illustrations';
+
 export type DocsSection = {
   id: string;
   title: string;
@@ -7,6 +9,7 @@ export type DocsSection = {
 
 export type DeveloperDoc = {
   title: string;
+  pageTitle?: string;
   href: string;
   description: string;
   group: string;
@@ -14,6 +17,7 @@ export type DeveloperDoc = {
   breadcrumbs: string[];
   sections: DocsSection[];
   illustration?: string;
+  illustrationAlt?: string;
 };
 
 type CatalogItem = {
@@ -34,37 +38,61 @@ function section(id: string, title: string, body: string, bullets?: string[]): D
 function createProductDoc(item: CatalogItem): DeveloperDoc {
   const name = item.title;
   const isPayments = item.slug === 'payments';
+  const isCloud = item.slug === 'cloud';
   const title = isPayments ? 'Payments' : name;
   const capabilities = item.capabilities ?? [];
 
   return {
     title,
+    ...(isCloud ? { pageTitle: 'AfuCloud' } : {}),
     href: toHref('products', item.slug),
-    description: item.description,
+    description: isCloud
+      ? 'Your files, everywhere. Secure, reliable, and blazingly fast cloud storage for all your devices.'
+      : item.description,
     group: 'Products',
     status: 'Coming soon',
     breadcrumbs: ['Products', title],
-    illustration: item.slug === 'afuchat' ? '/assets/developer-docs/platform-map-clean.png' : undefined,
+    illustration: item.slug === 'afuchat'
+      ? '/assets/developer-docs/platform-map-clean.png'
+      : isCloud ? illSvcAfucloud : undefined,
+    ...(isCloud ? { illustrationAlt: 'AfuCloud product illustration' } : {}),
     sections: [
       section(
         'overview',
         'Overview',
-        `${item.description} This page describes the product direction and integration concepts; it does not represent a production API contract.`,
-        ['Intended users: developers, product teams, and organizations evaluating the AfuChat ecosystem.', `Owning product: ${isPayments ? 'Payments' : name}.`],
+        isCloud
+          ? 'AfuCloud is AfuChat’s cloud-storage product for keeping files available across devices. Its product description emphasizes secure, reliable storage and the promise “Your files, everywhere.” Developer integrations remain conceptual; no production API contract is published.'
+          : `${item.description} This page describes the product direction and integration concepts; it does not represent a production API contract.`,
+        isCloud
+          ? ['Product features: Auto Sync, Zero Knowledge Encryption, and Smart Organization.', 'Intended users include people managing files across devices and developers evaluating future integrations.']
+          : ['Intended users: developers, product teams, and organizations evaluating the AfuChat ecosystem.', `Owning product: ${isPayments ? 'Payments' : name}.`],
       ),
       section(
         'capabilities',
         'Capabilities',
-        `The following areas describe the intended scope of ${title}. Availability and exact behavior must be confirmed before implementation.`,
-        capabilities,
+        isCloud
+          ? 'AfuCloud lists the features below. Their exact behavior, supported clients, limits, and technical contracts have not been published.'
+          : `The following areas describe the intended scope of ${title}. Availability and exact behavior must be confirmed before implementation.`,
+        isCloud
+          ? [
+              'Auto Sync — automatic file syncing is a named product feature; sync timing and supported clients are not specified.',
+              'Zero Knowledge Encryption — listed as a product feature; key handling, recovery, and sharing behavior are not specified.',
+              'Smart Organization — listed as a product feature; organization rules and metadata are not specified.',
+              'File storage, sharing, and access controls are part of the documented Cloud scope; no production data model is published.',
+            ]
+          : capabilities,
       ),
       section(
         'workflows',
         'Workflows and architecture',
-        isPayments
+        isCloud
+          ? 'AfuCloud is positioned around keeping files accessible across devices. Auto Sync and Smart Organization are listed product capabilities; exact file-selection, sharing, synchronization, and organization behavior is not documented.'
+          : isPayments
           ? 'Payments is one unified product. Balance funding, payment processing, transfers, commerce, utilities, and travel booking are documented as capabilities within Payments—not as separate products or API families.'
           : `A typical ${title} integration is expected to connect an application to the relevant AfuChat capability, handle authorization and user intent, then present a clear result. The detailed flow, supported clients, and service boundaries are not yet published.`,
-        isPayments
+        isCloud
+          ? ['Treat any developer workflow as conceptual until a verified Cloud reference is published.', 'Do not infer sync timing, selective-sync behavior, upload steps, or sharing permission rules.']
+          : isPayments
           ? [
               'External providers may fund a user’s existing AfuChat payment balance.',
               'Travel bookings must be paid from that existing balance at the point of booking; an external provider must not replace it as the booking payment source.',
@@ -75,19 +103,29 @@ function createProductDoc(item: CatalogItem): DeveloperDoc {
       section(
         'resources-and-events',
         'Resources and events',
-        'Resource names, data fields, event payloads, delivery guarantees, and retention rules have not been published. Do not build against assumed schemas.',
-        ['No production resource model is specified here.', 'Event and notification behavior is subject to a future technical reference.'],
+        isCloud
+          ? 'No file identifiers, object schemas, upload or download contracts, event names, size limits, retention rules, or versioning behavior have been published.'
+          : 'Resource names, data fields, event payloads, delivery guarantees, and retention rules have not been published. Do not build against assumed schemas.',
+        isCloud
+          ? ['Cloud API and Storage API entries are conceptual references only.', 'Do not build against assumed file metadata or event payloads.']
+          : ['No production resource model is specified here.', 'Event and notification behavior is subject to a future technical reference.'],
       ),
       section(
         'security',
         'Security and permissions',
-        'Integrations should follow least-privilege access, secure credential handling, and clear user consent. Exact scopes, authorization flows, and compliance details will be documented when available.',
-        ['Do not place credentials in client-side code.', 'Treat conceptual examples as planning guidance, not security certification.'],
+        isCloud
+          ? 'The public product listing names Zero Knowledge Encryption. This developer documentation does not specify algorithms, key ownership, recovery, access scopes, or sharing permissions.'
+          : 'Integrations should follow least-privilege access, secure credential handling, and clear user consent. Exact scopes, authorization flows, and compliance details will be documented when available.',
+        isCloud
+          ? ['Do not infer encryption or key-management implementation details.', 'Protect credentials and user files in any future integration.']
+          : ['Do not place credentials in client-side code.', 'Treat conceptual examples as planning guidance, not security certification.'],
       ),
       section(
         'availability',
         'Availability',
-        'This product documentation is a forward-looking overview. It does not confirm production availability, launch dates, pricing, country coverage, or provider agreements.',
+        isCloud
+          ? 'AfuCloud has a product listing, but this developer page does not confirm public API or SDK availability. No launch date, pricing, country coverage, endpoint, package, or credential is published here.'
+          : 'This product documentation is a forward-looking overview. It does not confirm production availability, launch dates, pricing, country coverage, or provider agreements.',
         ['Status: Coming soon.', 'No production endpoints, package names, or credentials are provided.'],
       ),
     ],
@@ -110,8 +148,13 @@ const productCatalog: CatalogItem[] = [
   {
     slug: 'cloud',
     title: 'Cloud',
-    description: 'Cloud is the product area for file storage, sharing, and cloud infrastructure concepts.',
-    capabilities: ['File and object storage concepts', 'Sharing and access controls', 'Cloud infrastructure concepts', 'Storage and media integrations'],
+    description: 'AfuCloud provides secure cloud storage for files across your devices.',
+    capabilities: [
+      'Auto Sync',
+      'Zero Knowledge Encryption',
+      'Smart Organization',
+      'File storage, sharing, and access controls',
+    ],
   },
   {
     slug: 'mail',

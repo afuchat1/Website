@@ -26,11 +26,13 @@ export type DocsNavItem = {
 export type DocsSectionGroup = { title: string; items: DocsNavItem[] };
 export type DocsArticle = {
   title: string;
+  pageTitle?: string;
   href: string;
   description: string;
   breadcrumbs: string[];
   sections: Array<{ id: string; title: string; body: string; bullets?: string[] }>;
   illustration?: string;
+  illustrationAlt?: string;
   status?: string;
 };
 export type DocsFeaturedItem = {
@@ -487,13 +489,13 @@ export default function DocsExperience({
                     <TechStackMark slug={sdkSlug} size={38} />
                     <h1>{current.title}</h1>
                   </div>
-                ) : <h1>{current.title}</h1>}
+                ) : <h1>{current.pageTitle ?? current.title}</h1>}
                 {showProductAvailability && (
                   <p className={styles.productStatus}><span aria-hidden="true" />Coming soon</p>
                 )}
                 <p className={styles.articleDescription}>{current.description}</p>
               </header>
-              {current.illustration && <ImageWithFallback src={current.illustration} alt="" />}
+              {current.illustration && <ImageWithFallback src={current.illustration} alt={current.illustrationAlt ?? ''} />}
               <div className={styles.articleBody}>
                 {current.sections.map((section) => (
                   <section key={section.id} id={section.id} className={styles.articleSection}>
