@@ -106,7 +106,7 @@ const websiteJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning style={{ background: '#040c1e' }}>
+    <html lang="en" suppressHydrationWarning>
       <body suppressHydrationWarning>
         {/* JSON-LD structured data is intentionally in <body> so that
             Replit's devtools <script> injection into <head> cannot cause

@@ -16,7 +16,6 @@ function slug(value: string) {
 
 export default function DeveloperPortalNavbar() {
   const pathname = usePathname() ?? '';
-  const isDocsRoute = pathname === docsHref || pathname.startsWith(`${docsHref}/`);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
@@ -49,12 +48,8 @@ export default function DeveloperPortalNavbar() {
     };
   }, []);
 
-  const activeLinkClass = isDocsRoute
-    ? 'text-[#0B5CAD] dark:text-[#1F95FF]'
-    : 'text-[#1F95FF]';
-  const inactiveLinkClass = isDocsRoute
-    ? 'text-slate-600 hover:text-slate-950 dark:text-white/70 dark:hover:text-white'
-    : 'text-white/70 hover:text-white';
+  const activeLinkClass = 'text-[#873F29] dark:text-[#1F95FF]';
+  const inactiveLinkClass = 'text-[#6B5B4F] hover:text-[#30251F] dark:text-white/70 dark:hover:text-white';
 
   const linkClass = (href: string) => {
     const active = pathname === href || (href !== overviewHref && pathname.startsWith(href));
@@ -70,9 +65,7 @@ export default function DeveloperPortalNavbar() {
   return (
     <header
       ref={headerRef}
-      className={`fixed left-0 right-0 top-0 z-[60] backdrop-blur-xl ${
-        isDocsRoute ? 'bg-white/95 dark:bg-[#040c1e]/95' : 'bg-[#040c1e]/95'
-      }`}
+      className="fixed left-0 right-0 top-0 z-[60] bg-[#F4EBDD]/95 backdrop-blur-xl dark:bg-[#040c1e]/95"
     >
       <div className="max-container container-pad flex h-16 items-center justify-between gap-5">
         <Link
@@ -87,16 +80,10 @@ export default function DeveloperPortalNavbar() {
             aria-hidden="true"
             width={34}
             height={34}
-            className={`h-[34px] w-[34px] object-contain ${
-              isDocsRoute ? 'brightness-0 dark:invert' : 'brightness-0 invert'
-            }`}
+            className="h-[34px] w-[34px] object-contain brightness-0 dark:invert"
           />
-          <span className={`text-sm font-bold tracking-tight sm:text-base ${
-            isDocsRoute ? 'text-slate-900 dark:text-white' : 'text-white'
-          }`}>
-            AfuChat <span className={`font-medium ${
-              isDocsRoute ? 'text-slate-500 dark:text-white/55' : 'text-white/55'
-            }`}>Developers</span>
+          <span className="text-sm font-bold tracking-tight text-[#30251F] sm:text-base dark:text-white">
+            AfuChat <span className="font-medium text-[#6B5B4F] dark:text-white/55">Developers</span>
           </span>
         </Link>
 
@@ -144,21 +131,15 @@ export default function DeveloperPortalNavbar() {
                     id={menuId}
                     role="region"
                     aria-label={`${group.title} documentation`}
-                    className={`absolute right-0 top-full overflow-hidden rounded-b-xl py-3 shadow-2xl shadow-black/20 dark:shadow-black/50 ${
-                      isDocsRoute ? 'bg-white text-slate-900 dark:bg-[#071329] dark:text-white' : 'bg-[#071329] text-white'
-                    } ${
+                    className={`absolute right-0 top-full overflow-hidden rounded-b-xl bg-[#FBF6EC] py-3 text-[#30251F] shadow-2xl shadow-black/20 dark:bg-[#071329] dark:text-white dark:shadow-black/50 ${
                       group.title === 'Products' ? 'w-[min(38rem,calc(100vw-2rem))]' : 'w-[min(25rem,calc(100vw-2rem))]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-4 px-5 pb-3">
-                      <span className={`text-sm font-semibold ${isDocsRoute ? 'text-slate-900 dark:text-white' : 'text-white'}`}>{group.title}</span>
+                      <span className="text-sm font-semibold text-[#30251F] dark:text-white">{group.title}</span>
                       <Link
                         href={group.href}
-                        className={`text-xs font-semibold ${
-                          isDocsRoute
-                            ? 'text-[#0B5CAD] hover:text-[#5B4FCE] dark:text-[#1F95FF] dark:hover:text-[#6C63FF]'
-                            : 'text-[#1F95FF] hover:text-[#6C63FF]'
-                        }`}
+                        className="text-xs font-semibold text-[#A95032] hover:text-[#873F29] dark:text-[#1F95FF] dark:hover:text-[#6C63FF]"
                         onClick={closeMenus}
                       >
                         Browse all
@@ -169,11 +150,7 @@ export default function DeveloperPortalNavbar() {
                         <Link
                           key={item.href}
                           href={item.href}
-                          className={`px-5 py-2.5 text-sm transition-colors ${
-                            isDocsRoute
-                              ? 'text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-white/70 dark:hover:bg-white/5 dark:hover:text-white'
-                              : 'text-white/70 hover:bg-white/5 hover:text-white'
-                          }`}
+                          className="px-5 py-2.5 text-sm text-[#59483C] transition-colors hover:bg-[#EFE3D1] hover:text-[#30251F] dark:text-white/70 dark:hover:bg-white/5 dark:hover:text-white"
                           onClick={closeMenus}
                         >
                           {item.title}
@@ -192,9 +169,7 @@ export default function DeveloperPortalNavbar() {
 
         <button
           type="button"
-          className={`grid h-10 w-10 place-items-center transition-colors hover:text-[#1F95FF] lg:hidden ${
-            isDocsRoute ? 'text-slate-700 dark:text-white/75' : 'text-white/75'
-          }`}
+          className="grid h-10 w-10 place-items-center text-[#59483C] transition-colors hover:text-[#A95032] lg:hidden dark:text-white/75 dark:hover:text-[#1F95FF]"
           aria-label={mobileOpen ? 'Close developer navigation' : 'Open developer navigation'}
           aria-expanded={mobileOpen}
           aria-controls="developer-mobile-navigation"
@@ -207,15 +182,13 @@ export default function DeveloperPortalNavbar() {
       {mobileOpen && (
         <nav
           id="developer-mobile-navigation"
-          className={`max-h-[calc(100dvh-64px)] overflow-y-auto px-5 pb-6 pt-2 lg:hidden ${
-            isDocsRoute ? 'bg-white dark:bg-[#040c1e]' : 'bg-[#040c1e]'
-          }`}
+          className="max-h-[calc(100dvh-64px)] overflow-y-auto bg-[#F4EBDD] px-5 pb-6 pt-2 lg:hidden dark:bg-[#040c1e]"
           aria-label="Developer navigation"
         >
-          <Link href={overviewHref} className={`block py-3.5 text-base font-medium hover:text-[#1F95FF] ${isDocsRoute ? 'text-slate-700 dark:text-white/80' : 'text-white/80'}`} onClick={closeMenus}>
+          <Link href={overviewHref} className="block py-3.5 text-base font-medium text-[#59483C] hover:text-[#A95032] dark:text-white/80 dark:hover:text-[#1F95FF]" onClick={closeMenus}>
             Overview
           </Link>
-          <Link href={docsHref} className={`block py-3.5 text-base font-medium hover:text-[#1F95FF] ${isDocsRoute ? 'text-slate-700 dark:text-white/80' : 'text-white/80'}`} onClick={closeMenus}>
+          <Link href={docsHref} className="block py-3.5 text-base font-medium text-[#59483C] hover:text-[#A95032] dark:text-white/80 dark:hover:text-[#1F95FF]" onClick={closeMenus}>
             Documentation
           </Link>
           {DEVELOPER_DOC_MENU_GROUPS.map((group) => {
@@ -225,9 +198,7 @@ export default function DeveloperPortalNavbar() {
               <section key={group.title}>
                 <button
                   type="button"
-                  className={`flex w-full items-center justify-between py-3.5 text-base font-medium transition-colors hover:text-[#1F95FF] ${
-                    isDocsRoute ? 'text-slate-700 dark:text-white/80' : 'text-white/80'
-                  }`}
+                  className="flex w-full items-center justify-between py-3.5 text-base font-medium text-[#59483C] transition-colors hover:text-[#A95032] dark:text-white/80 dark:hover:text-[#1F95FF]"
                   aria-expanded={expanded}
                   aria-controls={menuId}
                   onClick={() => setMobileGroup((current) => current === group.title ? null : group.title)}
@@ -237,16 +208,14 @@ export default function DeveloperPortalNavbar() {
                 </button>
                 {expanded && (
                   <div id={menuId} className="grid grid-cols-2 gap-x-4 pb-2 pl-3">
-                    <Link href={group.href} className="col-span-2 py-2.5 text-sm font-semibold text-[#0B5CAD] dark:text-[#1F95FF]" onClick={closeMenus}>
+                    <Link href={group.href} className="col-span-2 py-2.5 text-sm font-semibold text-[#A95032] dark:text-[#1F95FF]" onClick={closeMenus}>
                       Browse all {group.title}
                     </Link>
                     {group.items.map((item) => (
                       <Link
                         key={item.href}
                         href={item.href}
-                        className={`py-2.5 text-sm transition-colors hover:text-white ${
-                          isDocsRoute ? 'text-slate-600 hover:text-slate-950 dark:text-white/65 dark:hover:text-white' : 'text-white/65'
-                        }`}
+                        className="py-2.5 text-sm text-[#59483C] transition-colors hover:text-[#30251F] dark:text-white/65 dark:hover:text-white"
                         onClick={closeMenus}
                       >
                         {item.title}
@@ -257,7 +226,7 @@ export default function DeveloperPortalNavbar() {
               </section>
             );
           })}
-          <Link href={updatesHref} className={`block py-3.5 text-base font-medium hover:text-[#1F95FF] ${isDocsRoute ? 'text-slate-700 dark:text-white/80' : 'text-white/80'}`} onClick={closeMenus}>
+          <Link href={updatesHref} className="block py-3.5 text-base font-medium text-[#59483C] hover:text-[#A95032] dark:text-white/80 dark:hover:text-[#1F95FF]" onClick={closeMenus}>
             Updates
           </Link>
         </nav>

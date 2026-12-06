@@ -50,10 +50,10 @@
 }
 
 @media (prefers-color-scheme: light) {
-  .caption { color: #0f172a; }
-  .caption span:last-child, .note { color: #64748b; }
-  .canvas { scrollbar-color: #cbd5e1 transparent; }
-  .canvas svg rect { fill: #ffffff !important; stroke: #cbd5e1 !important; }
-  .canvas svg > g:first-of-type rect { fill: #eff6ff !important; stroke: #0b6dcc !important; }
-  .canvas svg text { fill: #334155 !important; }
+  .caption { color: #30251f; }
+  .caption span:last-child, .note { color: #6b5b4f; }
+  .canvas { scrollbar-color: #d7c2a7 transparent; }
+  .canvas svg rect { fill: #fbf6ec !important; stroke: #e4d4be !important; }
+  .canvas svg > g:first-of-type rect { fill: #efe3d1 !important; stroke: #a95032 !important; }
+  .canvas svg text { fill: #4e4238 !important; }
 }

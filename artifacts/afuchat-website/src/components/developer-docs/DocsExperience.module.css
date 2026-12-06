@@ -325,69 +325,68 @@
 
 @media (prefers-color-scheme: light) {
   .docs {
-    --docs-bg: #f8fafc;
-    --docs-panel: #ffffff;
-    --docs-text: #0f172a;
-    --docs-soft: #334155;
-    --docs-muted: #64748b;
-    --docs-accent: #0b6dcc;
-    --docs-accent-secondary: #5b4fce;
+    --docs-bg: #f4ebdd;
+    --docs-panel: #fbf6ec;
+    --docs-text: #30251f;
+    --docs-soft: #4e4238;
+    --docs-muted: #6b5b4f;
+    --docs-accent: #a95032;
+    --docs-accent-secondary: #c67854;
     color-scheme: light;
   }
 
-  .searchField { border-color: #cbd5e1; background: #ffffff; }
-  .searchField:focus-within { border-color: #0b6dcc; background: #ffffff; }
-  .searchField input::placeholder { color: #64748b; }
-  .searchShortcut { background: #f1f5f9; color: #475569; }
-  .clearSearch { color: #64748b; }
-  .clearSearch:hover { color: #0f172a; background: #f1f5f9; }
-  .searchSuggestions { border: 1px solid #e2e8f0; background: #ffffff; box-shadow: 0 18px 44px rgba(15, 23, 42, .14); }
-  .suggestionHeading, .searchResultCopy > span { color: #64748b; }
-  .searchResult { color: #475569; }
-  .searchResult > svg, .searchResultGroup { color: #64748b; }
-  .searchResult:hover, .searchResultActive { background: #f1f5f9; }
-  .noResults { color: #475569; }
+  .searchField { border-color: #e4d4be; background: #fbf6ec; }
+  .searchField:focus-within { border-color: #a95032; background: #fbf6ec; box-shadow: 0 0 0 3px rgba(169, 80, 50, .12); }
+  .searchField input::placeholder { color: #6b5b4f; }
+  .searchShortcut { background: #efe3d1; color: #59483c; }
+  .clearSearch { color: #6b5b4f; }
+  .clearSearch:hover { color: #30251f; background: #efe3d1; }
+  .searchSuggestions { border: 1px solid #e4d4be; background: #fbf6ec; box-shadow: 0 18px 44px rgba(48, 37, 31, .14); }
+  .suggestionHeading, .searchResultCopy > span { color: #6b5b4f; }
+  .searchResult { color: #59483c; }
+  .searchResult > svg, .searchResultGroup { color: #746354; }
+  .searchResult:hover, .searchResultActive { background: #efe3d1; }
+  .noResults { color: #59483c; }
 
-  .sidebar { scrollbar-color: #cbd5e1 transparent; }
-  .backHome { color: #475569; }
-  .navCategoryToggle { color: #1e293b; }
-  .navCategoryToggle:hover, .navCategoryToggleExpanded { color: #0f172a; background: #f1f5f9; }
-  .navCategoryToggle svg, .navSubgroupToggle svg { color: #64748b; }
-  .navSubgroupToggle { color: #475569; }
-  .navSubgroupToggle:hover, .navSubgroupToggleExpanded { color: #0f172a; }
-  .navLink { color: #475569; }
-  .navLink:hover { color: #0f172a; }
-  .navLinkActive { color: #0b5cad; }
+  .sidebar { scrollbar-color: #d7c2a7 transparent; }
+  .backHome { color: #59483c; }
+  .navCategoryToggle { color: #3b2e25; }
+  .navCategoryToggle:hover, .navCategoryToggleExpanded { color: #30251f; background: #efe3d1; }
+  .navCategoryToggle svg, .navSubgroupToggle svg { color: #746354; }
+  .navSubgroupToggle { color: #59483c; }
+  .navSubgroupToggle:hover, .navSubgroupToggleExpanded { color: #30251f; }
+  .navLink { color: #59483c; }
+  .navLink:hover { color: #30251f; }
+  .navLinkActive { color: #873f29; }
 
-  .breadcrumbs { color: #64748b; }
-  .breadcrumbs > span { color: #334155; }
-  .crumbSlash { color: #94a3b8; }
-  .productTagline { color: #334155; }
-  .articleDescription { color: #475569; }
-  .articleSection h2 { color: #0f172a; }
-  .articleSection p, .articleBullets { color: #334155; }
-  .pageNavLink { color: #475569; }
-  .pageNavLink > span { color: #64748b; }
-  .pageNavLink strong { color: #0f172a; }
-  .toc > p { color: #334155; }
-  .toc a { color: #64748b; }
-  .toc a:hover, .toc a.tocLinkActive { color: #0f172a; }
+  .breadcrumbs { color: #6b5b4f; }
+  .breadcrumbs > span { color: #4e4238; }
+  .crumbSlash { color: #a18d78; }
+  .productTagline { color: #4e4238; }
+  .articleDescription { color: #59483c; }
+  .articleSection h2 { color: #30251f; }
+  .articleSection p, .articleBullets { color: #4e4238; }
+  .pageNavLink { color: #59483c; }
+  .pageNavLink > span { color: #746354; }
+  .pageNavLink strong { color: #30251f; }
+  .toc > p { color: #4e4238; }
+  .toc a { color: #6b5b4f; }
+  .toc a:hover, .toc a.tocLinkActive { color: #30251f; }
 
-  .homeDescription { color: #475569; }
-  .searchHint { color: #64748b; }
-  .searchHint kbd { color: #475569; }
-  .entryPoints h2, .featured h2 { color: #0f172a; }
-  .entryPointList strong, .featuredText strong { color: #1e293b; }
-  .entryPointList span, .featuredText > span { color: #475569; }
-  .entryPointList svg, .featuredArrow { color: #64748b; }
-  .entryPointList > a:hover strong, .featuredItem:hover .featuredText strong { color: #0f172a; }
+  .homeDescription { color: #59483c; }
+  .searchHint { color: #6b5b4f; }
+  .searchHint kbd { color: #59483c; }
+  .entryPoints h2, .featured h2 { color: #30251f; }
+  .entryPointList strong, .featuredText strong { color: #3b2e25; }
+  .entryPointList span, .featuredText > span { color: #59483c; }
+  .entryPointList svg, .featuredArrow { color: #746354; }
+  .entryPointList > a:hover strong, .featuredItem:hover .featuredText strong { color: #30251f; }
 
   @media (max-width: 760px) {
-    .sidebar { background: #ffffff; }
+    .sidebar { background: #fbf6ec; }
     .mobileScrim { background: rgba(15, 23, 42, .34); }
-    .mobileNavToggle { border-color: #cbd5e1; color: #334155; }
+    .mobileNavToggle { border-color: #e4d4be; color: #4e4238; }
   }
 
-  /* Keep the shared company footer legible and on-brand in the light docs view. */
-  .docs :global(footer) { background: #040c1e; }
+  .docs :global(footer) { background: transparent; }
 }

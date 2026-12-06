@@ -83,7 +83,7 @@ export default function Partners() {
             <form className="flex flex-col gap-4">
               <input type="text" placeholder="Company Name" className="bg-black/20 border border-white/10 rounded-2xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-[#F59E0B]" />
               <input type="email" placeholder="Work Email" className="bg-black/20 border border-white/10 rounded-2xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-[#F59E0B]" />
-              <select defaultValue="" style={{ colorScheme: 'dark' }} className="bg-black/20 border border-white/10 rounded-2xl px-4 py-3 text-white focus:outline-none focus:border-[#F59E0B] appearance-none">
+              <select defaultValue="" className="bg-black/20 border border-white/10 rounded-2xl px-4 py-3 text-white focus:outline-none focus:border-[#F59E0B] appearance-none">
                 <option value="" disabled>Partnership Type</option>
                 <option value="tech">Technology Partner</option>
                 <option value="reseller">Reseller Partner</option>
