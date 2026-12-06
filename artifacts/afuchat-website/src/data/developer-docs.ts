@@ -732,6 +732,7 @@ function createCategoryDoc(
   entries: CatalogItem[],
   status: DeveloperDoc['status'] = 'Conceptual',
 ): DeveloperDoc {
+  const isProductCategory = slug === 'products';
   return {
     title,
     href: `${DOCS_ROOT}/${slug}`,
@@ -740,17 +741,27 @@ function createCategoryDoc(
     status,
     breadcrumbs: [title],
     sections: [
-      section('overview', `About ${title}`, description),
+      section(
+        'overview',
+        `About ${title}`,
+        isProductCategory
+          ? 'Explore the AfuChat product family. Each product brief summarizes its purpose, listed capabilities, integration direction, and current documentation status.'
+          : description,
+      ),
       section(
         'directory',
         `${title} directory`,
-        `Browse the ${entries.length} documentation pages in this collection. Each entry describes an intended capability and its current documentation status.`,
+        isProductCategory
+          ? `Browse all ${entries.length} products. Open a brief for the product’s purpose, key capabilities, and developer-documentation status.`
+          : `Browse the ${entries.length} documentation pages in this collection. Each entry describes an intended capability and its current documentation status.`,
         entries.map((entry) => entry.title),
       ),
       section(
         'availability',
         'Availability and accuracy',
-        'A category page is an index, not a production commitment. Follow the status on each page and use only verified technical contracts when they are published.',
+        isProductCategory
+          ? 'Product pages are planning references, not production commitments. Follow each page’s status and use only verified technical contracts when published.'
+          : 'A category page is an index, not a production commitment. Follow the status on each page and use only verified technical contracts when they are published.',
         ['No production endpoint, package, credential, launch date, pricing, coverage, or provider agreement is implied.'],
       ),
     ],

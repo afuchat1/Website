@@ -322,6 +322,9 @@ export default function DocsExperience({
   const next = currentIndex >= 0 ? allNavItems[currentIndex + 1] : undefined;
   const showProductAvailability =
     current?.href.startsWith(`${homeHref}/products/`) && current.status === 'Coming soon';
+  const isProductsIndex = current?.href === `${homeHref}/products`;
+  const productItems = sections.find((group) => group.title === 'Products')?.items
+    .filter((item) => item.href !== current?.href) ?? [];
   const sdkSlug = current?.breadcrumbs[0] === 'SDKs' && current.breadcrumbs.length > 1
     ? current.href.split('/').at(-1)
     : undefined;
@@ -508,18 +511,52 @@ export default function DocsExperience({
                 {current.sections.map((section) => (
                   <section key={section.id} id={section.id} className={styles.articleSection}>
                     <h2>{section.title}</h2>
-                    <p>{section.body}</p>
+                    {isProductsIndex && section.id === 'availability' ? (
+                      <p>
+                        <strong className={styles.articleLead}>
+                          {section.body.slice(0, section.body.indexOf('. ') + 1)}
+                        </strong>
+                        {section.body.slice(section.body.indexOf('. ') + 1)}
+                      </p>
+                    ) : <p>{section.body}</p>}
                     {section.id === 'diagram' && section.bullets && (
                       <ConceptDiagram title={current.title} steps={section.bullets} />
                     )}
-                    {current.href === `${homeHref}/sdks` && section.id === 'directory' ? (
+                    {isProductsIndex && section.id === 'directory' ? (
+                      <div className={styles.productDirectory} aria-label="AfuChat products">
+                        {productItems.map((item) => (
+                          <Link key={item.href} href={item.href} className={styles.productDirectoryLink}>
+                            <ArrowRight className={styles.productDirectoryArrow} size={17} aria-hidden="true" />
+                            <span className={styles.productDirectoryCopy}>
+                              <span className={styles.productDirectoryMeta}>
+                                <strong className={styles.productDirectoryTitle}>{item.title}</strong>
+                                {item.status && (
+                                  <span className={styles.productDirectoryStatus}>
+                                    <span aria-hidden="true" />Docs {item.status.toLowerCase()}
+                                  </span>
+                                )}
+                              </span>
+                              <span className={styles.productDirectoryDescription}>
+                                {item.description ?? `Explore ${item.title} and its place in the AfuChat product family.`}
+                              </span>
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    ) : current.href === `${homeHref}/sdks` && section.id === 'directory' ? (
                       <SDKLogoDirectory
                         items={sections.find((group) => group.title === 'SDKs')?.items
                           .filter((item) => item.href !== current.href) ?? []}
                       />
                     ) : section.bullets && section.bullets.length > 0 && (
                       <ul className={styles.articleBullets}>
-                        {section.bullets.map((bullet, index) => <li key={`${section.id}-${index}`}>{bullet}</li>)}
+                        {section.bullets.map((bullet, index) => (
+                          <li key={`${section.id}-${index}`}>
+                            {isProductsIndex && section.id === 'availability'
+                              ? <strong className={styles.productAvailabilityBullet}>{bullet}</strong>
+                              : bullet}
+                          </li>
+                        ))}
                       </ul>
                     )}
                   </section>
