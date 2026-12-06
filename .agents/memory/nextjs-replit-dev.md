@@ -51,3 +51,9 @@ In `output: 'export'` mode, route handlers that return `MetadataRoute` objects n
 ## `src/pages/_error.tsx` stub required for static export + App Router
 
 When `output: 'export'` is active alongside the App Router, the internal `/_error` page attempts to use `<Html>` from `next/document` which is incompatible. Creating a minimal stub at `src/pages/_error.tsx` returning `null` prevents the export crash.
+
+When the app uses a server build (`next start`) without `output: 'export'`, remove that stub. With Next.js 16, a lone Pages Router `_error.tsx` causes production build page-data collection to fail because `/_document` cannot be found.
+
+**Why:** The workaround is only valid for static export; retaining it after switching to server output breaks the production build.
+
+**How to apply:** Check `next.config.ts` before retaining or removing `src/pages/_error.tsx`; use the stub only for the static-export configuration.

@@ -1,17 +1,18 @@
 'use client';
 import { motion } from 'framer-motion';
 import { Terminal, Book, Code2, Globe, Zap, ShieldCheck } from 'lucide-react';
+import Link from 'next/link';
 import DeveloperSection from '@/components/home/DeveloperSection';
 import { illSecDeveloper } from '@/data/illustrations';
 import Footer from '@/components/layout/Footer';
 
 const resources = [
-  { icon: Terminal, label: 'REST API',      desc: 'Full CRUD access to every AfuChat product. JSON responses, predictable error handling.',         color: '#16C784' },
-  { icon: Code2,    label: 'GraphQL',       desc: 'Flexible queries for complex data needs. Subscriptions for real time feeds.',                     color: '#6C63FF' },
-  { icon: Globe,    label: 'WebSockets',    desc: 'Real time event streaming for chat, notifications, and live data.',                               color: '#1F95FF' },
-  { icon: Book,     label: 'SDKs',          desc: 'Official client libraries for React, Node.js, Python, iOS, and Android.',                        color: '#F59E0B' },
-  { icon: ShieldCheck, label: 'Security',   desc: 'Build with clear security practices and dependable controls across your integrations.',           color: '#EF4444' },
-  { icon: Zap,      label: 'Webhooks',      desc: 'Push notifications to your server when events occur. Reliable delivery with retry logic.',        color: '#EC4899' },
+  { icon: Terminal, label: 'REST architecture', desc: 'Explore planned resource patterns. Production endpoints and schemas are not published yet.', color: '#16C784' },
+  { icon: Code2,    label: 'API families',       desc: 'Browse future API categories with clear ownership and availability status.',                  color: '#6C63FF' },
+  { icon: Globe,    label: 'Real-time concepts', desc: 'Read about WebSockets and event streams without assuming a live service contract.',             color: '#1F95FF' },
+  { icon: Book,     label: 'SDK plans',          desc: 'Review supported language plans. Package names and versions are not confirmed yet.',            color: '#F59E0B' },
+  { icon: ShieldCheck, label: 'Security',        desc: 'Plan secure integrations and review future authentication and permission guidance.',             color: '#EF4444' },
+  { icon: Zap,      label: 'Webhooks',           desc: 'Understand event delivery concepts. Delivery guarantees are not published yet.',                 color: '#EC4899' },
 ];
 
 export default function Developers() {
@@ -25,12 +26,12 @@ export default function Developers() {
               Build for millions.<br />Ship in hours.
             </h1>
             <p className="text-white/55 text-base sm:text-lg leading-relaxed mb-8 max-w-md">
-              The AfuChat developer platform gives you flexible APIs to build on top of our independent services, whether you need cloud storage, real time messaging, or AI processing.
+              Explore product documentation, API families, integration concepts, and future SDK plans. Availability is clearly labeled throughout the docs.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <a href="https://developers.afuchat.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-7 py-3.5 bg-gradient-to-r from-green-500 to-teal-500 text-white font-bold text-sm rounded-full hover:opacity-90 transition-opacity">
+              <Link href="/developers/docs" className="inline-flex items-center justify-center px-7 py-3.5 bg-gradient-to-r from-green-500 to-teal-500 text-white font-bold text-sm rounded-full hover:opacity-90 transition-opacity">
                 Read documentation
-              </a>
+              </Link>
               <a href="https://github.com/afuchat1/website" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-7 py-3.5 text-white/60 font-medium text-sm border border-white/10 rounded-full hover:text-white transition-colors">
                 View on GitHub
               </a>

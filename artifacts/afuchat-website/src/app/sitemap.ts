@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { PRODUCT_DATA } from '@/data/products';
+import { DEVELOPER_DOCS } from '@/data/developer-docs';
 
 export const dynamic = 'force-static';
 
@@ -35,5 +36,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...staticRoutes, ...productRoutes];
+  const documentationRoutes: MetadataRoute.Sitemap = DEVELOPER_DOCS.map(doc => ({
+    url: `${BASE_URL}${doc.href}`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: doc.group === 'Start here' ? 0.75 : 0.55,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...productRoutes,
+    {
+      url: `${BASE_URL}/developers/docs`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    ...documentationRoutes,
+  ];
 }
