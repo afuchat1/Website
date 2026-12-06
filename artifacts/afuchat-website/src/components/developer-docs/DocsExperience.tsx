@@ -494,7 +494,7 @@ export default function DocsExperience({
                     <h1>{current.title}</h1>
                   </div>
                 ) : <h1>{current.pageTitle ?? current.title}</h1>}
-                {current.tagline && <p className={styles.productTagline}><q>{current.tagline}</q></p>}
+                {current.tagline && <p className={styles.productTagline}>{current.tagline}</p>}
                 {showProductAvailability && (
                   <p className={styles.productStatus}>
                     <ArrowRight className={styles.productStatusArrow} size={16} aria-hidden="true" />

@@ -44,8 +44,8 @@ function ReviewCard({ review }: { review: TrustpilotReview }) {
         <Stars rating={review.rating} />
       </div>
       {review.quote && (
-        <blockquote className="text-white/55 text-sm leading-relaxed">
-          <q>{review.quote}</q>
+        <blockquote className="border-l-2 border-[#1F95FF] pl-3 text-white/70 text-sm leading-relaxed">
+          {review.quote}
         </blockquote>
       )}
     </div>
