@@ -27,6 +27,7 @@ export type DocsSectionGroup = { title: string; items: DocsNavItem[] };
 export type DocsArticle = {
   title: string;
   pageTitle?: string;
+  tagline?: string;
   href: string;
   description: string;
   breadcrumbs: string[];
@@ -490,6 +491,7 @@ export default function DocsExperience({
                     <h1>{current.title}</h1>
                   </div>
                 ) : <h1>{current.pageTitle ?? current.title}</h1>}
+                {current.tagline && <p className={styles.productTagline}>{current.tagline}</p>}
                 {showProductAvailability && (
                   <p className={styles.productStatus}><span aria-hidden="true" />Coming soon</p>
                 )}

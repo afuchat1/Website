@@ -1,4 +1,4 @@
-import { illSvcAfucloud } from '@/data/illustrations';
+import { PRODUCT_DATA } from '@/data/products';
 
 export type DocsSection = {
   id: string;
@@ -10,6 +10,7 @@ export type DocsSection = {
 export type DeveloperDoc = {
   title: string;
   pageTitle?: string;
+  tagline?: string;
   href: string;
   description: string;
   group: string;
@@ -23,9 +24,26 @@ export type DeveloperDoc = {
 type CatalogItem = {
   slug: string;
   title: string;
+  pageTitle?: string;
   description: string;
   owner?: string;
   capabilities?: string[];
+  marketingProductId?: string;
+  details?: ProductDocDetails;
+};
+
+type ProductDocDetails = {
+  overview?: string;
+  overviewBullets?: string[];
+  capabilities?: string[];
+  capabilitiesDescription?: string;
+  workflows?: string;
+  workflowBullets?: string[];
+  resources?: string;
+  resourceBullets?: string[];
+  security?: string;
+  securityBullets?: string[];
+  availability?: string;
 };
 
 const DOCS_ROOT = '/developers/docs';
@@ -36,96 +54,85 @@ function section(id: string, title: string, body: string, bullets?: string[]): D
 }
 
 function createProductDoc(item: CatalogItem): DeveloperDoc {
-  const name = item.title;
+  const marketingProduct = item.marketingProductId
+    ? PRODUCT_DATA.find((product) => product.id === item.marketingProductId)
+    : undefined;
+  const details = item.details ?? {};
   const isPayments = item.slug === 'payments';
-  const isCloud = item.slug === 'cloud';
-  const title = isPayments ? 'Payments' : name;
-  const capabilities = item.capabilities ?? [];
+  const title = isPayments ? 'Payments' : item.title;
+  const pageTitle = item.pageTitle ?? marketingProduct?.name ?? title;
+  const tagline = marketingProduct?.tagline;
+  const description = marketingProduct?.description ?? item.description;
+  const capabilities = details.capabilities ?? marketingProduct?.features ?? item.capabilities ?? [];
+  const illustration = item.slug === 'afuchat'
+    ? '/assets/developer-docs/platform-map-clean.png'
+    : marketingProduct?.illustration;
+  const illustrationAlt = item.slug === 'afuchat'
+    ? 'AfuChat ecosystem and infrastructure diagram'
+    : marketingProduct ? `${marketingProduct.name} product illustration` : undefined;
 
   return {
     title,
-    ...(isCloud ? { pageTitle: 'AfuCloud' } : {}),
+    ...(pageTitle !== title ? { pageTitle } : {}),
+    ...(tagline ? { tagline } : {}),
     href: toHref('products', item.slug),
-    description: isCloud
-      ? 'Your files, everywhere. Secure, reliable, and blazingly fast cloud storage for all your devices.'
-      : item.description,
+    description,
     group: 'Products',
     status: 'Coming soon',
     breadcrumbs: ['Products', title],
-    illustration: item.slug === 'afuchat'
-      ? '/assets/developer-docs/platform-map-clean.png'
-      : isCloud ? illSvcAfucloud : undefined,
-    ...(isCloud ? { illustrationAlt: 'AfuCloud product illustration' } : {}),
+    ...(illustration ? { illustration } : {}),
+    ...(illustrationAlt ? { illustrationAlt } : {}),
     sections: [
       section(
         'overview',
         'Overview',
-        isCloud
-          ? 'AfuCloud is AfuChat’s cloud-storage product for keeping files available across devices. Its product description emphasizes secure, reliable storage and the promise “Your files, everywhere.” Developer integrations remain conceptual; no production API contract is published.'
-          : `${item.description} This page describes the product direction and integration concepts; it does not represent a production API contract.`,
-        isCloud
-          ? ['Product features: Auto Sync, Zero Knowledge Encryption, and Smart Organization.', 'Intended users include people managing files across devices and developers evaluating future integrations.']
-          : ['Intended users: developers, product teams, and organizations evaluating the AfuChat ecosystem.', `Owning product: ${isPayments ? 'Payments' : name}.`],
+        details.overview ??
+          `${description} This page describes the product direction and integration concepts; it does not represent a production API contract.`,
+        details.overviewBullets ??
+          ['Intended users: developers, product teams, and organizations evaluating the AfuChat ecosystem.', `Owning product: ${title}.`],
       ),
       section(
         'capabilities',
         'Capabilities',
-        isCloud
-          ? 'AfuCloud lists the features below. Their exact behavior, supported clients, limits, and technical contracts have not been published.'
-          : `The following areas describe the intended scope of ${title}. Availability and exact behavior must be confirmed before implementation.`,
-        isCloud
-          ? [
-              'Auto Sync — automatic file syncing is a named product feature; sync timing and supported clients are not specified.',
-              'Zero Knowledge Encryption — listed as a product feature; key handling, recovery, and sharing behavior are not specified.',
-              'Smart Organization — listed as a product feature; organization rules and metadata are not specified.',
-              'File storage, sharing, and access controls are part of the documented Cloud scope; no production data model is published.',
-            ]
-          : capabilities,
+        details.capabilitiesDescription ??
+          (marketingProduct
+            ? `${pageTitle} lists the product features below. Exact behavior, supported clients, and developer contracts are not published here.`
+            : `The following areas describe the intended scope of ${title}. Availability and exact behavior must be confirmed before implementation.`),
+        capabilities,
       ),
       section(
         'workflows',
         'Workflows and architecture',
-        isCloud
-          ? 'AfuCloud is positioned around keeping files accessible across devices. Auto Sync and Smart Organization are listed product capabilities; exact file-selection, sharing, synchronization, and organization behavior is not documented.'
-          : isPayments
+        details.workflows ?? (isPayments
           ? 'Payments is one unified product. Balance funding, payment processing, transfers, commerce, utilities, and travel booking are documented as capabilities within Payments—not as separate products or API families.'
-          : `A typical ${title} integration is expected to connect an application to the relevant AfuChat capability, handle authorization and user intent, then present a clear result. The detailed flow, supported clients, and service boundaries are not yet published.`,
-        isCloud
-          ? ['Treat any developer workflow as conceptual until a verified Cloud reference is published.', 'Do not infer sync timing, selective-sync behavior, upload steps, or sharing permission rules.']
-          : isPayments
+          : `A typical ${pageTitle} integration is expected to connect an application to the relevant AfuChat capability, handle authorization and user intent, then present a clear result. The detailed flow, supported clients, and service boundaries are not yet published.`),
+        details.workflowBullets ?? (isPayments
           ? [
               'External providers may fund a user’s existing AfuChat payment balance.',
               'Travel bookings must be paid from that existing balance at the point of booking; an external provider must not replace it as the booking payment source.',
               'Collections, transfers, bills, commerce, and booking records remain within the unified Payments product.',
             ]
-          : ['Conceptual architecture only; service boundaries are not yet a published contract.', 'Use the related guides and APIs as planning material until an availability notice changes.'],
+          : ['Conceptual architecture only; service boundaries are not yet a published contract.', 'Use the related guides and APIs as planning material until an availability notice changes.']),
       ),
       section(
         'resources-and-events',
         'Resources and events',
-        isCloud
-          ? 'No file identifiers, object schemas, upload or download contracts, event names, size limits, retention rules, or versioning behavior have been published.'
-          : 'Resource names, data fields, event payloads, delivery guarantees, and retention rules have not been published. Do not build against assumed schemas.',
-        isCloud
-          ? ['Cloud API and Storage API entries are conceptual references only.', 'Do not build against assumed file metadata or event payloads.']
-          : ['No production resource model is specified here.', 'Event and notification behavior is subject to a future technical reference.'],
+        details.resources ??
+          'Resource names, data fields, event payloads, delivery guarantees, and retention rules have not been published. Do not build against assumed schemas.',
+        details.resourceBullets ?? ['No production resource model is specified here.', 'Event and notification behavior is subject to a future technical reference.'],
       ),
       section(
         'security',
         'Security and permissions',
-        isCloud
-          ? 'The public product listing names Zero Knowledge Encryption. This developer documentation does not specify algorithms, key ownership, recovery, access scopes, or sharing permissions.'
-          : 'Integrations should follow least-privilege access, secure credential handling, and clear user consent. Exact scopes, authorization flows, and compliance details will be documented when available.',
-        isCloud
-          ? ['Do not infer encryption or key-management implementation details.', 'Protect credentials and user files in any future integration.']
-          : ['Do not place credentials in client-side code.', 'Treat conceptual examples as planning guidance, not security certification.'],
+        details.security ??
+          'Integrations should follow least-privilege access, secure credential handling, and clear user consent. Exact scopes, authorization flows, and compliance details will be documented when available.',
+        details.securityBullets ?? ['Do not place credentials in client-side code.', 'Treat conceptual examples as planning guidance, not security certification.'],
       ),
       section(
         'availability',
         'Availability',
-        isCloud
-          ? 'AfuCloud has a product listing, but this developer page does not confirm public API or SDK availability. No launch date, pricing, country coverage, endpoint, package, or credential is published here.'
-          : 'This product documentation is a forward-looking overview. It does not confirm production availability, launch dates, pricing, country coverage, or provider agreements.',
+        details.availability ??
+          'This product documentation is a forward-looking overview. It does not confirm production availability, launch dates, pricing, country coverage, or provider agreements.',
         ['Status: Coming soon.', 'No production endpoints, package names, or credentials are provided.'],
       ),
     ],
@@ -138,12 +145,39 @@ const productCatalog: CatalogItem[] = [
     title: 'AfuChat',
     description: 'A social and messaging experience bringing conversations, communities, updates, and connected services together.',
     capabilities: ['Direct and group conversations', 'Community and social experiences', 'Real-time communication concepts', 'Connected product experiences'],
+    marketingProductId: 'afuchat',
+    details: {
+      overview: 'AfuChat brings messaging, social sharing, communities, and practical in-app services together in one mobile experience. Its developer documentation describes future integration concepts; no public API contract is published.',
+      overviewBullets: ['Product features include direct and group chats, stories, a feed, short videos, voice calls, AI chat, and mini programs.', 'Example in-app services include airtime, bills, transfers, and ticket bookings.'],
+      capabilities: ['Direct and group chats with photo, video, voice-message, and file sharing.', 'Stories, social posts, a feed, and short videos.', 'Voice calling, AI chat, and mini programs for connected services.'],
+      capabilitiesDescription: 'These are product-level capabilities. API methods, client support, and exact behavior are not published.',
+      workflows: 'AfuChat is organized around conversations and social content, with calls and in-app services available in the same mobile experience. Exact developer workflows and product boundaries are not yet documented.',
+      workflowBullets: ['Use the listed features as product context, not as a published API contract.', 'Do not infer message delivery guarantees, call signaling, or mini-program permissions.'],
+      resources: 'No production message, conversation, story, media, call, or mini-program schemas are published.',
+      resourceBullets: ['Identifiers, pagination rules, event payloads, and retention periods are not specified.', 'No production endpoints or request examples are provided.'],
+      security: 'Account, conversation, community, and media access require documented permissions before integration. The developer reference does not publish authorization scopes or data-retention rules.',
+      securityBullets: ['Do not infer encryption, privacy, or moderation behavior from the product overview.', 'Protect user data and follow consent requirements in any future integration.'],
+    },
   },
   {
     slug: 'engagera',
     title: 'Engagera',
+    pageTitle: 'Engagera by AfuChat',
     description: 'Engagera by AfuChat is the ecosystem’s AI product and assistant experience.',
     capabilities: ['AI-assisted experiences', 'Context-aware interactions', 'Agent and automation concepts', 'Responsible integration patterns'],
+    marketingProductId: 'engagera',
+    details: {
+      overview: 'Engagera by AfuChat is the ecosystem’s AI assistant experience. The product listing highlights contextual help, automated workflows, and voice recognition; developer integrations remain conceptual.',
+      overviewBullets: ['Public product features: Contextual Help, Automated Workflows, and Voice Recognition.', 'No model, agent runtime, or production API contract is specified.'],
+      capabilities: ['Contextual assistance.', 'Automated workflow concepts.', 'Voice recognition.'],
+      capabilitiesDescription: 'These are product-level features; supported models, tools, languages, and limits are not published.',
+      workflows: 'Engagera is positioned as a context-aware assistant that can support people and workflows. The exact conversation, tool-use, and automation lifecycle is not documented.',
+      workflowBullets: ['No prompt format, tool schema, or execution guarantee is published.', 'Do not assume an agent can access a product or external service without explicit authorization.'],
+      resources: 'No prompt, conversation, agent, tool, audio, or workflow schemas are published.',
+      resourceBullets: ['Model identifiers, limits, events, and retention rules are not specified.', 'No production endpoint or SDK package is provided.'],
+      security: 'AI and voice integrations need clear consent and data-handling boundaries. The developer documentation does not specify data retention, model training, or permission scopes.',
+      securityBullets: ['Do not send sensitive content to an unverified endpoint.', 'Do not infer access to user data or external tools.'],
+    },
   },
   {
     slug: 'cloud',
@@ -155,60 +189,177 @@ const productCatalog: CatalogItem[] = [
       'Smart Organization',
       'File storage, sharing, and access controls',
     ],
+    marketingProductId: 'afucloud',
+    details: {
+      overview: 'AfuCloud is AfuChat’s cloud-storage product for keeping files available across devices. Its product description emphasizes secure, reliable storage and the promise “Your files, everywhere.” Developer integrations remain conceptual; no production API contract is published.',
+      overviewBullets: ['Product features: Auto Sync, Zero Knowledge Encryption, and Smart Organization.', 'Intended for people managing files across devices and developers evaluating future integrations.'],
+      capabilities: [
+        'Auto Sync — automatic file syncing is a named product feature; sync timing and supported clients are not specified.',
+        'Zero Knowledge Encryption — listed as a product feature; key handling, recovery, and sharing behavior are not specified.',
+        'Smart Organization — listed as a product feature; organization rules and metadata are not specified.',
+        'File storage, sharing, and access controls are part of the documented Cloud scope; no production data model is published.',
+      ],
+      capabilitiesDescription: 'AfuCloud lists the features below. Their exact behavior, supported clients, limits, and technical contracts have not been published.',
+      workflows: 'AfuCloud is positioned around keeping files accessible across devices. Auto Sync and Smart Organization are listed product capabilities; exact file-selection, sharing, synchronization, and organization behavior is not documented.',
+      workflowBullets: ['Treat any developer workflow as conceptual until a verified Cloud reference is published.', 'Do not infer sync timing, selective-sync behavior, upload steps, or sharing permission rules.'],
+      resources: 'No file identifiers, object schemas, upload or download contracts, event names, size limits, retention rules, or versioning behavior have been published.',
+      resourceBullets: ['Cloud API and Storage API entries are conceptual references only.', 'Do not build against assumed file metadata or event payloads.'],
+      security: 'The product listing names Zero Knowledge Encryption. This developer documentation does not specify algorithms, key ownership, recovery, access scopes, or sharing permissions.',
+      securityBullets: ['Do not infer encryption or key-management implementation details.', 'Protect credentials and user files in any future integration.'],
+      availability: 'AfuCloud has a product listing, but this developer page does not confirm public API or SDK availability. No launch date, pricing, country coverage, endpoint, package, or credential is published here.',
+    },
   },
   {
     slug: 'mail',
     title: 'Mail',
     description: 'Mail covers email experiences and the related developer communication concepts.',
     capabilities: ['Email workflows', 'SMTP concepts', 'Message delivery and notifications', 'Identity-aware communication'],
+    marketingProductId: 'afumail',
+    details: {
+      overview: 'AfuMail is a secure email service that can also serve as an optional single sign-on identity across AfuChat products. Its product listing highlights anti-spam protection and custom domains.',
+      overviewBullets: ['Product features: Single Sign On, Advanced Anti Spam, and Custom Domains.', 'Single sign-on is optional across other AfuChat products.'],
+      capabilities: ['Email service and custom-domain concepts.', 'Optional single sign-on across AfuChat products.', 'Anti-spam and message-delivery concepts.'],
+      capabilitiesDescription: 'The product listing describes the features above. SMTP configuration, supported clients, and identity-linking behavior are not published.',
+      workflows: 'AfuMail combines email use with an optional identity gateway for other AfuChat products. The exact account-linking and message-delivery workflows are not documented for developers.',
+      workflowBullets: ['Do not infer SMTP hosts, ports, credentials, or sending limits.', 'Single sign-on remains optional; its protocol and consent flow are not specified.'],
+      resources: 'No message, mailbox, attachment, domain-verification, or SMTP request schemas are published.',
+      resourceBullets: ['Delivery events, spam scores, and retention rules are not specified.', 'No production email or identity endpoints are provided.'],
+      security: 'The public product description identifies AfuMail as a secure email service. Authentication, anti-spam behavior, domain ownership checks, and data-retention controls are not specified in the developer contract.',
+      securityBullets: ['Do not treat the overview as a security certification.', 'Keep any future mail credentials out of client-side code.'],
+    },
   },
   {
     slug: 'identity',
     title: 'Identity',
     description: 'Identity covers account identity, authentication concepts, and access across connected products.',
     capabilities: ['Account and identity concepts', 'Authentication standards', 'Authorization and permissions', 'Organization identity'],
+    details: {
+      overview: 'Identity is the conceptual home for account identity, authentication, and access decisions shared across AfuChat products.',
+      overviewBullets: ['Intended to clarify how a user or organization is recognized across connected products.', 'No public identity service or developer API is confirmed.'],
+      capabilities: ['Account identity and authentication.', 'Authorization, permissions, and organization membership.', 'Identity standards and lifecycle concepts.'],
+      workflows: 'A future integration would need to identify the user, establish an authorized session, and check permissions before accessing a product resource. Exact flows and token behavior are not published.',
+      workflowBullets: ['No login, token-refresh, recovery, or organization-invitation flow is specified.', 'Use the Authentication and Identity API pages as conceptual references only.'],
+      resources: 'No account identifiers, session objects, token formats, organization schemas, or membership events are published.',
+      security: 'Authentication and authorization details are not confirmed. Do not infer identity verification, session duration, multifactor options, or permission inheritance.',
+      securityBullets: ['Use least privilege and explicit user consent in future integrations.', 'Never expose credentials or tokens in browser code.'],
+    },
   },
   {
     slug: 'search',
     title: 'Search',
     description: 'Search describes discovery across content and services in the AfuChat ecosystem.',
     capabilities: ['Search and discovery concepts', 'Query and result modeling', 'Content discovery', 'Relevance and safety considerations'],
+    details: {
+      overview: 'Search is the conceptual discovery layer for finding content and services across the AfuChat ecosystem.',
+      overviewBullets: ['The documentation covers query, result, relevance, and safety concepts.', 'No public search API or index coverage is confirmed.'],
+      capabilities: ['Content and service discovery.', 'Query and result modeling.', 'Relevance and safety considerations.'],
+      workflows: 'A future search flow would accept a user query and return relevant results within the caller’s authorized context. Ranking, filters, and supported content sources are not published.',
+      workflowBullets: ['Do not assume a query syntax, ranking formula, or freshness guarantee.', 'Respect access controls when presenting any future result.'],
+      resources: 'No query schema, result fields, index model, pagination contract, or search events are published.',
+      security: 'Searchable content and result visibility must respect user and organization permissions. Exact filtering and privacy rules are not documented.',
+      securityBullets: ['Do not infer which products or data sources are indexed.', 'Do not expose private content through search results.'],
+    },
   },
   {
     slug: 'mini',
     title: 'Mini',
     description: 'Mini documents the concept of lightweight program experiences connected to AfuChat.',
     capabilities: ['Mini program concepts', 'Embedded experiences', 'Capability boundaries', 'Application lifecycle concepts'],
+    details: {
+      overview: 'Mini describes lightweight program experiences connected to AfuChat. The product concept brings selected services into the main app without defining a public developer runtime.',
+      overviewBullets: ['AfuChat product materials list mini programs among its in-app services.', 'Examples named in product materials include airtime, bills, transfers, and ticket bookings.'],
+      capabilities: ['Embedded service experiences.', 'Capability and permission boundaries.', 'Application lifecycle concepts.'],
+      capabilitiesDescription: 'These are conceptual product areas; no published mini-program runtime, catalog, or publishing flow is confirmed.',
+      workflows: 'A user may open a mini experience from AfuChat and complete a service task. The launch, navigation, authorization, and return-to-app behavior are not specified.',
+      workflowBullets: ['Do not assume a manifest format, runtime, or review process.', 'Payment flows remain within the unified Payments product.'],
+      resources: 'No mini-program manifest, app identifier, lifecycle event, permission schema, or runtime API is published.',
+      security: 'Embedded experiences require clear capability boundaries and user consent. Sandboxing, permission prompts, and review requirements are not documented.',
+      securityBullets: ['Do not assume mini programs can access host-app data.', 'Do not request or store credentials outside a future verified contract.'],
+    },
   },
   {
     slug: 'movies',
     title: 'Movies',
     description: 'Movies documents media discovery and viewing concepts within the AfuChat ecosystem.',
     capabilities: ['Media discovery concepts', 'Catalog and metadata concepts', 'Playback integrations', 'User preference concepts'],
+    marketingProductId: 'afumovies',
+    details: {
+      overview: 'AfuMovies is the AfuChat entertainment product for discovering and watching movies. The product listing highlights 4K HDR streaming, offline viewing, and personalized recommendations.',
+      overviewBullets: ['Tagline: “Watch anything, anywhere.”', 'The product listing mentions blockbusters and independent films; catalog rights and regional availability are not specified.'],
+      capabilities: ['4K HDR streaming.', 'Offline viewing.', 'Personalized recommendations.'],
+      capabilitiesDescription: 'These are product-page features. Supported devices, media formats, and viewing limits are not published.',
+      workflows: 'AfuMovies is organized around discovering a title and watching it through the product experience. Playback APIs, download lifecycle, and recommendation controls are not documented for developers.',
+      workflowBullets: ['Do not infer catalog availability, DRM behavior, or playback protocols.', 'Offline viewing behavior and device limits are not specified.'],
+      resources: 'No catalog, title, license, playback-session, download, or recommendation schemas are published.',
+      security: 'Account access, viewing history, parental controls, and offline-file protection are not specified in the developer reference.',
+      securityBullets: ['Do not infer content rights or regional availability.', 'Protect user viewing data in any future integration.'],
+    },
   },
   {
     slug: 'desk',
     title: 'Desk',
     description: 'Desk covers support and service workflow concepts for people and organizations.',
     capabilities: ['Service workflow concepts', 'Customer communication', 'Case and request handling', 'Operational notifications'],
+    details: {
+      overview: 'Desk is the conceptual product area for customer support and service operations across people and organizations.',
+      overviewBullets: ['Organizes service requests, customer communication, and operational notifications.', 'No public service-desk API or support workflow is confirmed.'],
+      capabilities: ['Service workflows and request handling.', 'Customer communication.', 'Operational notifications.'],
+      workflows: 'A future Desk workflow could organize a request from intake through response and resolution. Assignment, escalation, and service-level behavior are not published.',
+      workflowBullets: ['Do not assume ticket states, assignment rules, or notification timing.', 'Use the Desk and BOS architecture references as conceptual context only.'],
+      resources: 'No case, requester, assignment, status, or notification schema is published.',
+      security: 'Support records may contain user or business information. Access roles, retention, audit, and redaction policies are not documented.',
+      securityBullets: ['Apply data minimization and least privilege in any future workflow.', 'Do not infer access to customer records.'],
+    },
   },
   {
     slug: 'bos',
     title: 'BOS',
     description: 'BOS describes business operating and organization workflow concepts.',
     capabilities: ['Organization workflows', 'Business operations concepts', 'Roles and permissions', 'Operational reporting concepts'],
+    details: {
+      overview: 'BOS is the business-operations product area for organization workflows, roles, and operational reporting concepts.',
+      overviewBullets: ['The documentation treats BOS as a product boundary, not as a confirmed production service.', 'Its relationship with Desk is conceptual and does not establish a shared API.'],
+      capabilities: ['Organization and business operations workflows.', 'Roles and permissions.', 'Operational reporting concepts.'],
+      workflows: 'BOS is intended to organize business activity across teams and roles. Exact setup, approval, and reporting workflows are not documented.',
+      workflowBullets: ['Do not infer organization hierarchies or role inheritance.', 'No reporting schedule or export behavior is specified.'],
+      resources: 'No organization, role, operation, report, or audit-event schema is published.',
+      security: 'Organization-level access needs explicit roles and permissions. The product documentation does not specify role names, administration boundaries, or audit requirements.',
+      securityBullets: ['Use least privilege and explicit organization consent.', 'Do not treat conceptual roles as production authorization scopes.'],
+    },
   },
   {
     slug: 'mall',
     title: 'Mall',
     description: 'Mall documents marketplace and commerce concepts across sellers, products, and orders.',
     capabilities: ['Marketplace concepts', 'Seller and catalog workflows', 'Order and commerce concepts', 'Payments integration'],
+    marketingProductId: 'afumall',
+    details: {
+      overview: 'AfuMall is the AfuChat marketplace for discovering products from sellers and completing a checkout. Its product listing highlights verified sellers, one-click checkout, and global shipping.',
+      overviewBullets: ['Tagline: “Shop smarter.”', 'Seller, catalog, order, and payment details remain conceptual until published.'],
+      capabilities: ['Curated marketplace and product discovery.', 'Verified seller and catalog concepts.', 'One-click checkout and shipping are listed product features; availability and regions are not confirmed.'],
+      workflows: 'AfuMall is organized around discovering an item, reviewing seller and product information, and completing an order. Payment processing belongs to the unified Payments product.',
+      workflowBullets: ['Do not create a separate Mall payments product or API.', 'Seller onboarding, order state, fulfillment, and returns are not specified.'],
+      resources: 'No seller, catalog, product, cart, order, fulfillment, or marketplace event schemas are published.',
+      security: 'Seller verification and checkout are product claims; verification criteria, fraud controls, refunds, and access permissions are not documented.',
+      securityBullets: ['Do not infer seller vetting or buyer-protection guarantees.', 'Payment data and transactions belong to the unified Payments scope.'],
+      availability: 'AfuMall has a product listing, but this developer page does not confirm API or SDK availability. Shipping regions, launch dates, pricing, endpoints, packages, and credentials are not published here.',
+    },
   },
   {
     slug: 'ads',
     title: 'Ads',
     description: 'Ads describes advertising and campaign concepts across the AfuChat ecosystem.',
     capabilities: ['Campaign and placement concepts', 'Audience and consent considerations', 'Measurement concepts', 'Brand safety'],
+    details: {
+      overview: 'Ads describes the conceptual advertising layer across the AfuChat ecosystem, including campaign planning, placements, measurement, and brand safety.',
+      overviewBullets: ['Audience use must account for consent and applicable privacy requirements.', 'No public advertising inventory or campaign API is confirmed.'],
+      capabilities: ['Campaign and placement concepts.', 'Audience and consent considerations.', 'Measurement and brand-safety concepts.'],
+      workflows: 'A future campaign workflow would need to define an advertiser, approved creative, placement, audience criteria, and measurement. No campaign lifecycle or targeting controls are published.',
+      workflowBullets: ['Do not infer audience attributes, ad targeting, or delivery guarantees.', 'No bid, budget, or billing behavior is specified.'],
+      resources: 'No campaign, creative, placement, audience, impression, click, or reporting schema is published.',
+      security: 'Advertising requires transparent consent and careful use of user data. The developer reference does not specify consent signals, retention, targeting restrictions, or review controls.',
+      securityBullets: ['Do not infer access to personal data or targeting segments.', 'Treat brand safety and measurement as conceptual areas only.'],
+    },
   },
   {
     slug: 'payments',
@@ -222,6 +373,21 @@ const productCatalog: CatalogItem[] = [
       'Travel discovery and booking workflows with payment from the existing AfuChat balance',
       'Payment status, confirmations, reconciliation, refunds, recurring payments, and notifications',
     ],
+    details: {
+      overview: 'Payments is the single product home for payment processing, balances, funding, transfers, commerce, utilities, and travel booking. Wallet, ACoin, merchant payments, and QR payments are capabilities within Payments, not separate product identities.',
+      overviewBullets: ['Users fund their existing AfuChat payment balance before travel booking.', 'External providers may fund that balance; they do not replace it as the payment source during booking.'],
+      capabilitiesDescription: 'Payments groups the ecosystem’s payment capabilities under one product. The list below is conceptual and does not publish a production contract.',
+      workflows: 'The unified Payments product covers funding, balance use, collections, transfers, commerce, bills, and booking payments. Travel bookings must be paid from the user’s existing AfuChat balance at booking time.',
+      workflowBullets: [
+        'External providers may be used to fund an AfuChat balance before booking.',
+        'Do not create separate Wallet, ACoin, Merchant, or QR Payments product or API identities.',
+        'Payment confirmations, reconciliation, refunds, and notifications remain within Payments.',
+      ],
+      resources: 'No payment, balance, transfer, merchant, bill, booking, or transaction schemas are published.',
+      resourceBullets: ['No production endpoints, request methods, or payloads are available.', 'Provider connections, event guarantees, currency behavior, and retention are not specified.'],
+      security: 'Payment integrations need verified authorization, secure handling of financial data, and clear user consent. Scopes, regulatory status, provider agreements, and compliance controls are not published.',
+      securityBullets: ['Never store or expose payment credentials in client code.', 'Do not claim a payment method or provider is supported without a published reference.'],
+    },
   },
 ];
 

@@ -92,6 +92,7 @@ export default async function DeveloperDocsPage({ params }: PageProps) {
     ? {
         title: doc.title,
         pageTitle: doc.pageTitle,
+        tagline: doc.tagline,
         href: doc.href,
         description: doc.description,
         breadcrumbs: doc.breadcrumbs,

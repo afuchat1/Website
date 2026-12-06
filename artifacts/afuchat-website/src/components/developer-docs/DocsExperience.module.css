@@ -204,6 +204,7 @@
 .articleHeader h1 { margin: 0; color: var(--docs-text); font-size: clamp(40px, 4.5vw, 54px); font-weight: 800; letter-spacing: -.045em; line-height: 1.08; }
 .articleTitleWithLogo { display: flex; align-items: center; gap: 14px; }
 .articleTitleWithLogo > svg { flex: 0 0 auto; }
+.productTagline { margin: 11px 0 0; color: rgba(255, 255, 255, .86); font-size: 18px; font-weight: 600; line-height: 1.45; }
 .productStatus { display: flex; align-items: center; gap: 8px; margin: 13px 0 0; color: var(--docs-accent); font-size: 14px; font-weight: 500; }
 .productStatus span { width: 6px; height: 6px; border-radius: 50%; background: var(--docs-accent); }
 .articleDescription { max-width: 680px; margin: 16px 0 0; color: rgba(255, 255, 255, .62); font-size: 18px; line-height: 1.7; }
