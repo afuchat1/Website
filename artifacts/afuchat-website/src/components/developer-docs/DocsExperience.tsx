@@ -13,6 +13,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Footer from '@/components/layout/Footer';
 import { illSecDeveloper } from '@/data/illustrations';
 import ConceptDiagram from './ConceptDiagram';
+import { SDKLogoDirectory, TechStackMark } from './TechStackMark';
 import styles from './DocsExperience.module.css';
 
 export type DocsNavItem = {
@@ -54,6 +55,36 @@ type SearchRecord = {
   searchText?: string;
   group: string;
 };
+
+type DocsNavigationCategory = {
+  title: string;
+  sectionTitles: string[];
+  sections: DocsSectionGroup[];
+};
+
+const DOCS_NAVIGATION_CATEGORIES: Omit<DocsNavigationCategory, 'sections'>[] = [
+  { title: 'Start here', sectionTitles: ['Start here'] },
+  { title: 'Products', sectionTitles: ['Products'] },
+  { title: 'Build', sectionTitles: ['APIs', 'SDKs', 'Integrations', 'Guides'] },
+  { title: 'Platform', sectionTitles: ['Architecture', 'Infrastructure', 'Technologies'] },
+  { title: 'Updates', sectionTitles: ['Updates'] },
+];
+
+function createExpandedNavigation(
+  categories: DocsNavigationCategory[],
+  currentHref?: string,
+): Record<string, boolean> {
+  const activeCategory = categories.find((category) =>
+    category.sections.some((section) => section.items.some((item) => item.href === currentHref)),
+  );
+  const activeSection = activeCategory?.sections.find((section) =>
+    section.items.some((item) => item.href === currentHref),
+  );
+  return {
+    ...(activeCategory ? { [`category:${activeCategory.title}`]: true } : {}),
+    ...(activeSection ? { [`section:${activeSection.title}`]: true } : {}),
+  };
+}
 
 function ImageWithFallback({ src, alt }: { src: string; alt: string }) {
   const [available, setAvailable] = useState(true);
@@ -245,11 +276,14 @@ export default function DocsExperience({
   homeHref,
 }: DocsExperienceProps) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>(() =>
-    Object.fromEntries(sections.map((group) => [
-      group.title,
-      !group.items.some((item) => item.href === current?.href),
-    ])),
+  const navigationCategories = useMemo(() => DOCS_NAVIGATION_CATEGORIES
+    .map((category) => ({
+      ...category,
+      sections: category.sectionTitles.flatMap((title) => sections.filter((section) => section.title === title)),
+    }))
+    .filter((category) => category.sections.length > 0), [sections]);
+  const [expandedNavigation, setExpandedNavigation] = useState<Record<string, boolean>>(() =>
+    createExpandedNavigation(navigationCategories, current?.href),
   );
   const [activeTocId, setActiveTocId] = useState(current?.sections[0]?.id ?? '');
 
@@ -285,13 +319,13 @@ export default function DocsExperience({
   const next = currentIndex >= 0 ? allNavItems[currentIndex + 1] : undefined;
   const showProductAvailability =
     current?.href.startsWith(`${homeHref}/products/`) && current.status === 'Coming soon';
+  const sdkSlug = current?.breadcrumbs[0] === 'SDKs' && current.breadcrumbs.length > 1
+    ? current.href.split('/').at(-1)
+    : undefined;
 
   useEffect(() => {
-    setCollapsedGroups(Object.fromEntries(sections.map((group) => [
-      group.title,
-      !group.items.some((item) => item.href === current?.href),
-    ])));
-  }, [current?.href, sections]);
+    setExpandedNavigation(createExpandedNavigation(navigationCategories, current?.href));
+  }, [current?.href, navigationCategories]);
 
   useEffect(() => {
     if (!current) {
@@ -339,43 +373,74 @@ export default function DocsExperience({
   }, [current?.href, current?.sections]);
 
   function renderNavigation() {
+    const renderLinks = (items: DocsNavItem[], listId: string, sectionTitle: string) => (
+      <ul id={listId}>
+        {items.map((item) => (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              aria-current={current?.href === item.href ? 'page' : undefined}
+              className={`${styles.navLink} ${current?.href === item.href ? styles.navLinkActive : ''}`}
+              onClick={() => setMobileNavOpen(false)}
+            >
+              {item.title === sectionTitle ? `Browse all ${sectionTitle}` : item.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    );
+
     return (
       <nav className={styles.sidebarNav} aria-label="Documentation navigation">
-        {sections.map((group, groupIndex) => {
-          const groupId = `docs-nav-group-${groupIndex}`;
-          const isExpanded = collapsedGroups[group.title] !== true;
-          const activeItem = group.items.find((item) => item.href === current?.href);
-          const visibleItems = isExpanded ? group.items : activeItem ? [activeItem] : [];
+        {navigationCategories.map((category, categoryIndex) => {
+          const categoryKey = `category:${category.title}`;
+          const categoryId = `docs-nav-category-${categoryIndex}`;
+          const categoryExpanded = expandedNavigation[categoryKey] === true;
           return (
-          <section className={styles.navGroup} key={group.title}>
-            <button
-              type="button"
-              className={`${styles.navGroupToggle} ${isExpanded ? styles.navGroupToggleExpanded : ''}`}
-              aria-expanded={isExpanded}
-              aria-controls={groupId}
-              onClick={() => setCollapsedGroups((previousState) => ({
-                ...previousState,
-                [group.title]: isExpanded,
-              }))}
-            >
-              <span>{group.title}</span>
-              <ChevronDown size={14} aria-hidden="true" />
-            </button>
-            <ul id={groupId} hidden={!isExpanded && !activeItem}>
-              {visibleItems.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={current?.href === item.href ? 'page' : undefined}
-                    className={`${styles.navLink} ${current?.href === item.href ? styles.navLinkActive : ''}`}
-                    onClick={() => setMobileNavOpen(false)}
-                  >
-                    <span>{item.title}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+            <section className={styles.navCategory} key={category.title}>
+              <button
+                type="button"
+                className={`${styles.navCategoryToggle} ${categoryExpanded ? styles.navCategoryToggleExpanded : ''}`}
+                aria-expanded={categoryExpanded}
+                aria-controls={categoryId}
+                onClick={() => setExpandedNavigation((previousState) => ({
+                  ...previousState,
+                  [categoryKey]: !categoryExpanded,
+                }))}
+              >
+                <span>{category.title}</span>
+                <ChevronDown size={15} aria-hidden="true" />
+              </button>
+              <div id={categoryId} hidden={!categoryExpanded} className={styles.navCategoryContent}>
+                {category.sections.length === 1
+                  ? renderLinks(category.sections[0].items, `${categoryId}-links`, category.title)
+                  : category.sections.map((section, sectionIndex) => {
+                    const sectionKey = `section:${section.title}`;
+                    const sectionId = `${categoryId}-section-${sectionIndex}`;
+                    const sectionExpanded = expandedNavigation[sectionKey] === true;
+                    return (
+                      <div className={styles.navSubgroup} key={section.title}>
+                        <button
+                          type="button"
+                          className={`${styles.navSubgroupToggle} ${sectionExpanded ? styles.navSubgroupToggleExpanded : ''}`}
+                          aria-expanded={sectionExpanded}
+                          aria-controls={sectionId}
+                          onClick={() => setExpandedNavigation((previousState) => ({
+                            ...previousState,
+                            [sectionKey]: !sectionExpanded,
+                          }))}
+                        >
+                          {section.title}
+                          <ChevronDown size={13} aria-hidden="true" />
+                        </button>
+                        <div id={sectionId} hidden={!sectionExpanded}>
+                          {renderLinks(section.items, `${sectionId}-links`, section.title)}
+                        </div>
+                      </div>
+                    );
+                  })}
+              </div>
+            </section>
           );
         })}
       </nav>
@@ -417,7 +482,12 @@ export default function DocsExperience({
             </div>
             <article className={styles.article}>
               <header className={styles.articleHeader}>
-                <h1>{current.title}</h1>
+                {sdkSlug ? (
+                  <div className={styles.articleTitleWithLogo}>
+                    <TechStackMark slug={sdkSlug} size={38} />
+                    <h1>{current.title}</h1>
+                  </div>
+                ) : <h1>{current.title}</h1>}
                 {showProductAvailability && (
                   <p className={styles.productStatus}><span aria-hidden="true" />Coming soon</p>
                 )}
@@ -432,7 +502,12 @@ export default function DocsExperience({
                     {section.id === 'diagram' && section.bullets && (
                       <ConceptDiagram title={current.title} steps={section.bullets} />
                     )}
-                    {section.bullets && section.bullets.length > 0 && (
+                    {current.href === `${homeHref}/sdks` && section.id === 'directory' ? (
+                      <SDKLogoDirectory
+                        items={sections.find((group) => group.title === 'SDKs')?.items
+                          .filter((item) => item.href !== current.href) ?? []}
+                      />
+                    ) : section.bullets && section.bullets.length > 0 && (
                       <ul className={styles.articleBullets}>
                         {section.bullets.map((bullet, index) => <li key={`${section.id}-${index}`}>{bullet}</li>)}
                       </ul>

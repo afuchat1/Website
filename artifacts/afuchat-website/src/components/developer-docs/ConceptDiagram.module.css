@@ -1,7 +1,6 @@
 .figure {
   margin: 18px 0 4px;
-  border: 1px solid rgba(163, 186, 221, .17);
-  background: #07132a;
+  background: transparent;
 }
 
 .caption {
@@ -10,7 +9,6 @@
   justify-content: space-between;
   gap: 12px;
   padding: 11px 13px;
-  border-bottom: 1px solid rgba(163, 186, 221, .14);
   color: #dbe6f4;
   font-size: 11px;
   font-weight: 600;
@@ -21,7 +19,7 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 9px;
   font-weight: 500;
-  letter-spacing: .08em;
+  letter-spacing: .03em;
 }
 
 .canvas {

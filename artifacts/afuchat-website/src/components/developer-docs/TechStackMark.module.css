@@ -1,0 +1,37 @@
+.brandMark {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.sdkDirectory {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 24px;
+  margin-top: 22px;
+}
+
+.sdkLink {
+  display: flex;
+  min-width: 0;
+  min-height: 62px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 6px;
+  transition: background .16s ease;
+}
+
+.sdkLink:hover { background: rgba(255, 255, 255, .045); }
+.sdkLink:focus-visible { outline: 2px solid #1f95ff; outline-offset: 2px; }
+.sdkLinkText { display: grid; min-width: 0; flex: 1; gap: 3px; }
+.sdkLinkText strong { overflow: hidden; color: #eef3fa; font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.sdkLinkText > span { color: #93a2b8; font-size: 11px; }
+.sdkArrow { flex: 0 0 auto; color: #7f90aa; transition: color .16s ease, transform .16s ease; }
+.sdkLink:hover .sdkArrow { color: #1f95ff; transform: translateX(2px); }
+
+@media (max-width: 1100px) {
+  .sdkDirectory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .sdkDirectory { grid-template-columns: 1fr; gap: 4px; }
+}

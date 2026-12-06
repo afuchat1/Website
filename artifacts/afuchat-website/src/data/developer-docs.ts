@@ -353,6 +353,7 @@ function createApiDoc(item: CatalogItem): DeveloperDoc {
 }
 
 function createSdkDoc(item: CatalogItem): DeveloperDoc {
+  const sdkName = item.title.replace(/ SDK$/, '');
   return {
     title: item.title,
     href: toHref('sdks', item.slug),
@@ -362,7 +363,7 @@ function createSdkDoc(item: CatalogItem): DeveloperDoc {
     breadcrumbs: ['SDKs', item.title],
     sections: [
       section('overview', 'Overview', `${item.description} This page outlines the intended developer audience and planning considerations only.`),
-      section('capabilities', 'Intended capabilities', `A future ${item.title} SDK reference may describe supported products, initialization, resource helpers, and error handling after packages and contracts are published.`, ['No package name or version is confirmed.', 'No installation command is provided.']),
+      section('capabilities', 'Intended capabilities', `A future ${sdkName} SDK reference may describe supported products, initialization, resource helpers, and error handling after packages and contracts are published.`, ['No package name or version is confirmed.', 'No installation command is provided.']),
       section('authentication', 'Authentication considerations', 'Authentication should follow the official product’s authorization model and keep credentials out of client bundles. Exact flows and supported scopes are not yet documented.'),
       section('related', 'Related documentation', 'Review the relevant product and API family pages for conceptual context. Do not treat those pages as a substitute for a published SDK reference.'),
       section('availability', 'Availability', 'Status: Coming soon. No published SDK, release date, or support matrix is confirmed.'),
@@ -521,7 +522,7 @@ function createCategoryDoc(
     status,
     breadcrumbs: [title],
     sections: [
-      section('overview', `About ${title.toLowerCase()}`, description),
+      section('overview', `About ${title}`, description),
       section(
         'directory',
         `${title} directory`,

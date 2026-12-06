@@ -6,7 +6,7 @@ import { Menu, X, ChevronDown, Github } from 'lucide-react';
 import { PRODUCT_DATA } from '@/data/products';
 import ProductLogo from '@/components/products/ProductLogo';
 import BrandLogo from '@/components/layout/BrandLogo';
-import { DEVELOPER_DOC_MENU } from '@/data/developer-doc-menu';
+import DeveloperPortalNavbar from './DeveloperPortalNavbar';
 
 const GITHUB_REPO_URL = 'https://github.com/afuchat1/Website';
 
@@ -48,13 +48,10 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
-  const [developersOpen, setDevelopersOpen] = useState(false);
-  const [mobileDevelopersOpen, setMobileDevelopersOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname() ?? '';
-  const isDocsRoute = pathname.startsWith('/developers/docs');
+  const isDeveloperRoute = pathname === '/developers' || pathname.startsWith('/developers/');
   const productsRef = useRef<HTMLDivElement>(null);
-  const developersRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -66,9 +63,7 @@ export default function Navbar() {
   useEffect(() => {
     setIsOpen(false);
     setMobileProductsOpen(false);
-    setMobileDevelopersOpen(false);
     setProductsOpen(false);
-    setDevelopersOpen(false);
   }, [pathname]);
 
   // Close products dropdown when clicking outside
@@ -83,29 +78,13 @@ export default function Navbar() {
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [productsOpen]);
 
-  useEffect(() => {
-    if (!developersOpen) return;
-    const onPointerDown = (e: PointerEvent) => {
-      if (developersRef.current && !developersRef.current.contains(e.target as Node)) {
-        setDevelopersOpen(false);
-      }
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setDevelopersOpen(false);
-    };
-    document.addEventListener('pointerdown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [developersOpen]);
-
   const navLinks = [
     { label: 'Partners',   href: '/partners' },
     { label: 'Developers', href: '/developers' },
     { label: 'Company',    href: '/about' },
   ];
+
+  if (isDeveloperRoute) return <DeveloperPortalNavbar />;
 
   return (
     <header
@@ -195,65 +174,11 @@ export default function Navbar() {
             )}
           </div>
 
-          {navLinks.map(link => {
-            if (link.label !== 'Developers' || !isDocsRoute) {
-              return (
-                <Link key={link.label} href={link.href} className="text-sm font-medium text-white/70 hover:text-white transition-colors">
-                  {link.label}
-                </Link>
-              );
-            }
-
-            return (
-              <div
-                key={link.label}
-                ref={developersRef}
-                className="relative"
-                onMouseEnter={() => setDevelopersOpen(true)}
-                onMouseLeave={() => setDevelopersOpen(false)}
-              >
-                <button
-                  type="button"
-                  aria-expanded={developersOpen}
-                  aria-controls="developer-docs-menu"
-                  aria-haspopup="true"
-                  className="flex items-center gap-1.5 text-sm font-medium text-white/70 hover:text-white transition-colors"
-                  onClick={() => setDevelopersOpen((open) => !open)}
-                >
-                  Developers
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${developersOpen ? 'rotate-180' : ''}`} />
-                </button>
-                {developersOpen && (
-                  <div className="absolute top-full left-1/2 z-50 -translate-x-1/2 pt-3">
-                    <div
-                      id="developer-docs-menu"
-                      role="region"
-                      aria-label="Developer pages"
-                      className="w-64 bg-[#050d1f]/98 py-2 shadow-2xl shadow-black/50 backdrop-blur-2xl"
-                    >
-                      <Link
-                        href="/developers"
-                        onClick={() => setDevelopersOpen(false)}
-                        className="block px-4 py-2.5 text-sm font-medium text-white/80 transition-colors hover:bg-white/5 hover:text-white"
-                      >
-                        Developer overview
-                      </Link>
-                      {DEVELOPER_DOC_MENU.map((item) => (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          onClick={() => setDevelopersOpen(false)}
-                          className="block px-4 py-2.5 text-sm text-white/65 transition-colors hover:bg-white/5 hover:text-white"
-                        >
-                          {item.title}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            );
-          })}
+          {navLinks.map(link => (
+            <Link key={link.label} href={link.href} className="text-sm font-medium text-white/70 hover:text-white transition-colors">
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
         {/* ── Desktop actions ── */}
@@ -294,42 +219,11 @@ export default function Navbar() {
                 ))}
               </div>
             )}
-            {navLinks.map((link) => {
-              if (link.label !== 'Developers' || !isDocsRoute) {
-                return (
-                  <Link key={link.label} href={link.href} className="px-6 py-4 text-base font-medium text-white/80 hover:text-white hover:bg-white/4 transition-colors">
-                    {link.label}
-                  </Link>
-                );
-              }
-
-              return (
-                <div key={link.label}>
-                  <button
-                    type="button"
-                    className="flex w-full items-center justify-between px-6 py-4 text-base font-medium text-white/80 transition-colors hover:bg-white/4 hover:text-white"
-                    onClick={() => setMobileDevelopersOpen((open) => !open)}
-                    aria-expanded={mobileDevelopersOpen}
-                    aria-controls="mobile-developer-docs-menu"
-                  >
-                    Developers
-                    <ChevronDown className={`h-5 w-5 transition-transform ${mobileDevelopersOpen ? 'rotate-180' : ''}`} />
-                  </button>
-                  {mobileDevelopersOpen && (
-                    <div id="mobile-developer-docs-menu" className="flex flex-col py-1">
-                      <Link href="/developers" className="px-8 py-3 text-sm text-white/65 hover:bg-white/5 hover:text-white">
-                        Developer overview
-                      </Link>
-                      {DEVELOPER_DOC_MENU.map((item) => (
-                        <Link key={item.href} href={item.href} className="px-8 py-3 text-sm text-white/65 hover:bg-white/5 hover:text-white">
-                          {item.title}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+            {navLinks.map(link => (
+              <Link key={link.label} href={link.href} className="px-6 py-4 text-base font-medium text-white/80 hover:text-white hover:bg-white/4 transition-colors">
+                {link.label}
+              </Link>
+            ))}
           </div>
           <div className="flex flex-col gap-3 px-6 pt-2">
             <GithubStarBadge className="justify-center py-3.5" />

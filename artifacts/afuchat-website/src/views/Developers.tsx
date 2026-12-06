@@ -29,7 +29,7 @@ export default function Developers() {
               Explore product documentation, API families, integration concepts, and future SDK plans. Availability is clearly labeled throughout the docs.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Link href="/developers/docs" className="inline-flex items-center justify-center px-7 py-3.5 bg-gradient-to-r from-green-500 to-teal-500 text-white font-bold text-sm rounded-full hover:opacity-90 transition-opacity">
+              <Link href="/developers/docs" className="inline-flex items-center justify-center px-7 py-3.5 bg-gradient-to-r from-[#1F7AFF] to-[#6C63FF] text-white font-bold text-sm rounded-full hover:opacity-90 transition-opacity shadow-lg shadow-blue-500/25">
                 Read documentation
               </Link>
               <a href="https://github.com/afuchat1/website" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-7 py-3.5 text-white/60 font-medium text-sm border border-white/10 rounded-full hover:text-white transition-colors">
