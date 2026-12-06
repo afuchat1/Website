@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --color-background: #A8D4F0;
+  --color-surface: rgba(255, 255, 255, 0.70);
+  --color-border: rgba(255, 255, 255, 0.45);
+  --color-border-strong: rgba(255, 255, 255, 0.65);
+  --color-primary: #1F95FF;
+  --color-primary-dark: #0F7AE0;
+  --color-secondary: #6C63FF;
+  --font-sans: 'Inter', sans-serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  background: #040c1e;
+  color: #f8fafc;
+  font-family: 'Inter', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

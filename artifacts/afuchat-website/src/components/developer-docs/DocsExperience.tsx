@@ -13,6 +13,8 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Footer from '@/components/layout/Footer';
+import { illSecDeveloper } from '@/data/illustrations';
 import ConceptDiagram from './ConceptDiagram';
 import styles from './DocsExperience.module.css';
 
@@ -371,16 +373,9 @@ export default function DocsExperience({
   return (
     <div className={styles.docs}>
       <header className={styles.topbar}>
-        <Link href={homeHref} className={styles.brand} aria-label="AfuChat developer docs home">
-          <img
-            className={styles.brandMark}
-            src="/assets/afuchat_logo_transparent.png"
-            alt=""
-            aria-hidden="true"
-            width={28}
-            height={28}
-          />
-          <span>AfuChat <b>Developers</b></span>
+        <Link href={homeHref} className={styles.docsHome} aria-label="AfuChat developer documentation home">
+          <BookOpen size={17} aria-hidden="true" />
+          <span>Developer documentation</span>
         </Link>
         <nav className={styles.topNav} aria-label="Documentation sections">
           {sections
@@ -392,8 +387,7 @@ export default function DocsExperience({
             ))}
         </nav>
         <div className={styles.topbarRight}>
-          <span className={styles.topbarLabel}>Documentation</span>
-          <SearchBox records={records} open={searchOpen} setOpen={setSearchOpen} renderDialog={Boolean(current)} />
+          {current && <SearchBox records={records} open={searchOpen} setOpen={setSearchOpen} />}
           {current && <button
             type="button"
             className={styles.mobileNavToggle}
@@ -497,8 +491,7 @@ export default function DocsExperience({
               <p className={styles.searchHint}>Press <kbd><Command size={11} /> K</kbd> to search anywhere</p>
             </div>
             <div className={styles.homeVisual} aria-label="AfuChat product and integration diagrams">
-              <ImageWithFallback src="/assets/developer-docs/platform-map-clean.png" alt="AfuChat product ecosystem illustration" />
-              <ImageWithFallback src="/assets/developer-docs/integration-flow-clean.png" alt="AfuChat integration flow illustration" />
+              <ImageWithFallback src={illSecDeveloper} alt="AfuChat developer platform" />
             </div>
           </div>
           <div className={styles.homeContent}>
@@ -516,9 +509,14 @@ export default function DocsExperience({
                     <div className={styles.directoryTitle}>
                       <span className={styles.groupIndex}>{String(index + 1).padStart(2, '0')}</span>
                       <h3>{group.title}</h3>
+                      {group.items[0] && (
+                        <Link href={group.items[0].href} className={styles.directoryBrowse}>
+                          Browse <ArrowRight size={14} />
+                        </Link>
+                      )}
                     </div>
                     <ul>
-                      {group.items.map((item) => (
+                      {group.items.filter((item) => item.title !== group.title).slice(0, 2).map((item) => (
                         <li key={item.href}>
                           <Link href={item.href} className={styles.directoryLink}>
                             <span>{item.title}</span>
@@ -543,7 +541,7 @@ export default function DocsExperience({
                   <span className={styles.featuredCount}>{String(featured.length).padStart(2, '0')} PAGES</span>
                 </div>
                 <div className={styles.featuredList}>
-                  {featured.map((item, index) => (
+                  {featured.slice(0, 3).map((item, index) => (
                     <Link href={item.href} className={styles.featuredItem} key={item.href}>
                       <span className={styles.featuredNumber}>{String(index + 1).padStart(2, '0')}</span>
                       <span className={styles.featuredText}>
@@ -558,12 +556,9 @@ export default function DocsExperience({
               </section>
             )}
           </div>
-          <footer className={styles.homeFooter}>
-            <span>AfuChat Developer Documentation</span>
-            <span>Clear answers for building with AfuChat.</span>
-          </footer>
         </main>
       )}
+      <Footer />
     </div>
   );
 }
