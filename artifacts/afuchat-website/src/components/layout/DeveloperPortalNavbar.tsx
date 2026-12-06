@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { DEVELOPER_DOC_MENU_GROUPS } from '@/data/developer-doc-menu';
 
 const overviewHref = '/developers';
@@ -139,23 +139,37 @@ export default function DeveloperPortalNavbar() {
                       <span className="text-sm font-semibold text-[#30251F] dark:text-white">{group.title}</span>
                       <Link
                         href={group.href}
-                        className="text-xs font-semibold text-[#A95032] hover:text-[#873F29] dark:text-[#1F95FF] dark:hover:text-[#6C63FF]"
+                        aria-current={pathname === group.href ? 'page' : undefined}
+                        className={`inline-flex items-center gap-1 text-xs font-semibold transition-colors ${
+                          pathname === group.href
+                            ? 'text-[#873F29] dark:text-[#1F95FF]'
+                            : 'text-[#A95032] hover:text-[#873F29] dark:text-[#1F95FF] dark:hover:text-[#6C63FF]'
+                        }`}
                         onClick={closeMenus}
                       >
-                        Browse all
+                        Browse all <ArrowRight size={13} aria-hidden="true" />
                       </Link>
                     </div>
                     <div className={`grid ${group.title === 'Products' ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                      {group.items.map((item) => (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          className="px-5 py-2.5 text-sm text-[#59483C] transition-colors hover:bg-[#EFE3D1] hover:text-[#30251F] dark:text-white/70 dark:hover:bg-white/5 dark:hover:text-white"
-                          onClick={closeMenus}
-                        >
-                          {item.title}
-                        </Link>
-                      ))}
+                      {group.items.map((item) => {
+                        const itemActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
+                        return (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            aria-current={itemActive ? 'page' : undefined}
+                            className={`flex items-center gap-2 px-5 py-2.5 text-sm transition-colors ${
+                              itemActive
+                                ? 'bg-[#EFE3D1] font-semibold text-[#873F29] dark:bg-white/10 dark:text-white'
+                                : 'text-[#59483C] hover:bg-[#EFE3D1] hover:text-[#30251F] dark:text-white/70 dark:hover:bg-white/5 dark:hover:text-white'
+                            }`}
+                            onClick={closeMenus}
+                          >
+                            <ArrowRight size={14} className={itemActive ? 'text-[#A95032] dark:text-[#1F95FF]' : 'text-[#A18D78] dark:text-white/40'} aria-hidden="true" />
+                            {item.title}
+                          </Link>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
@@ -185,20 +199,24 @@ export default function DeveloperPortalNavbar() {
           className="max-h-[calc(100dvh-64px)] touch-pan-y overflow-x-hidden overflow-y-auto overscroll-contain bg-[#F4EBDD] px-5 pb-6 pt-2 lg:hidden dark:bg-[#040c1e]"
           aria-label="Developer navigation"
         >
-          <Link href={overviewHref} className="block py-3.5 text-base font-medium text-[#59483C] hover:text-[#A95032] dark:text-white/80 dark:hover:text-[#1F95FF]" onClick={closeMenus}>
-            Overview
+          <Link href={overviewHref} aria-current={pathname === overviewHref ? 'page' : undefined} className="flex items-center justify-between py-3.5 text-base font-medium text-[#59483C] hover:text-[#A95032] dark:text-white/80 dark:hover:text-[#1F95FF]" onClick={closeMenus}>
+            Overview <ArrowRight size={16} className={pathname === overviewHref ? 'text-[#A95032] dark:text-[#1F95FF]' : 'text-[#A18D78] dark:text-white/40'} aria-hidden="true" />
           </Link>
-          <Link href={docsHref} className="block py-3.5 text-base font-medium text-[#59483C] hover:text-[#A95032] dark:text-white/80 dark:hover:text-[#1F95FF]" onClick={closeMenus}>
-            Documentation
+          <Link href={docsHref} aria-current={pathname.startsWith(docsHref) ? 'page' : undefined} className={`flex items-center justify-between py-3.5 text-base font-medium transition-colors ${pathname.startsWith(docsHref) ? 'text-[#873F29] dark:text-[#1F95FF]' : 'text-[#59483C] hover:text-[#A95032] dark:text-white/80 dark:hover:text-[#1F95FF]'}`} onClick={closeMenus}>
+            Documentation <ArrowRight size={16} className={pathname.startsWith(docsHref) ? 'text-[#A95032] dark:text-[#1F95FF]' : 'text-[#A18D78] dark:text-white/40'} aria-hidden="true" />
           </Link>
           {DEVELOPER_DOC_MENU_GROUPS.map((group) => {
             const menuId = `developer-mobile-${slug(group.title)}`;
             const expanded = mobileGroup === group.title;
             return (
               <section key={group.title}>
-                <button
+                  <button
                   type="button"
-                  className="flex w-full items-center justify-between py-3.5 text-base font-medium text-[#59483C] transition-colors hover:text-[#A95032] dark:text-white/80 dark:hover:text-[#1F95FF]"
+                    className={`flex w-full items-center justify-between py-3.5 text-base font-medium transition-colors ${
+                      pathname.startsWith(group.href) || group.items.some((item) => pathname === item.href)
+                        ? 'text-[#873F29] dark:text-[#1F95FF]'
+                        : 'text-[#59483C] hover:text-[#A95032] dark:text-white/80 dark:hover:text-[#1F95FF]'
+                    }`}
                   aria-expanded={expanded}
                   aria-controls={menuId}
                   onClick={() => setMobileGroup((current) => current === group.title ? null : group.title)}
@@ -208,26 +226,35 @@ export default function DeveloperPortalNavbar() {
                 </button>
                 {expanded && (
                   <div id={menuId} className="grid grid-cols-2 gap-x-4 pb-2 pl-3">
-                    <Link href={group.href} className="col-span-2 py-2.5 text-sm font-semibold text-[#A95032] dark:text-[#1F95FF]" onClick={closeMenus}>
-                      Browse all {group.title}
+                    <Link href={group.href} aria-current={pathname === group.href ? 'page' : undefined} className="col-span-2 flex items-center gap-2 py-2.5 text-sm font-semibold text-[#A95032] dark:text-[#1F95FF]" onClick={closeMenus}>
+                      <ArrowRight size={14} aria-hidden="true" /> Browse all {group.title}
                     </Link>
-                    {group.items.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className="py-2.5 text-sm text-[#59483C] transition-colors hover:text-[#30251F] dark:text-white/65 dark:hover:text-white"
-                        onClick={closeMenus}
-                      >
-                        {item.title}
-                      </Link>
-                    ))}
+                    {group.items.map((item) => {
+                      const itemActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          aria-current={itemActive ? 'page' : undefined}
+                          className={`flex items-center gap-2 py-2.5 text-sm transition-colors ${
+                            itemActive
+                              ? 'font-semibold text-[#873F29] dark:text-[#1F95FF]'
+                              : 'text-[#59483C] hover:text-[#30251F] dark:text-white/65 dark:hover:text-white'
+                          }`}
+                          onClick={closeMenus}
+                        >
+                          <ArrowRight size={13} className={itemActive ? 'text-[#A95032] dark:text-[#1F95FF]' : 'text-[#A18D78] dark:text-white/40'} aria-hidden="true" />
+                          {item.title}
+                        </Link>
+                      );
+                    })}
                   </div>
                 )}
               </section>
             );
           })}
-          <Link href={updatesHref} className="block py-3.5 text-base font-medium text-[#59483C] hover:text-[#A95032] dark:text-white/80 dark:hover:text-[#1F95FF]" onClick={closeMenus}>
-            Updates
+          <Link href={updatesHref} aria-current={pathname === updatesHref ? 'page' : undefined} className={`flex items-center justify-between py-3.5 text-base font-medium transition-colors ${pathname === updatesHref ? 'text-[#873F29] dark:text-[#1F95FF]' : 'text-[#59483C] hover:text-[#A95032] dark:text-white/80 dark:hover:text-[#1F95FF]'}`} onClick={closeMenus}>
+            Updates <ArrowRight size={16} className={pathname === updatesHref ? 'text-[#A95032] dark:text-[#1F95FF]' : 'text-[#A18D78] dark:text-white/40'} aria-hidden="true" />
           </Link>
         </nav>
       )}

@@ -389,6 +389,7 @@ export default function DocsExperience({
               className={`${styles.navLink} ${current?.href === item.href ? styles.navLinkActive : ''}`}
               onClick={() => setMobileNavOpen(false)}
             >
+              <ArrowRight className={styles.navLinkArrow} size={13} aria-hidden="true" />
               {item.title === sectionTitle ? `Browse all ${sectionTitle}` : item.title}
             </Link>
           </li>
@@ -402,11 +403,14 @@ export default function DocsExperience({
           const categoryKey = `category:${category.title}`;
           const categoryId = `docs-nav-category-${categoryIndex}`;
           const categoryExpanded = expandedNavigation[categoryKey] === true;
+          const categoryActive = category.sections.some((section) =>
+            section.items.some((item) => item.href === current?.href),
+          );
           return (
             <section className={styles.navCategory} key={category.title}>
               <button
                 type="button"
-                className={`${styles.navCategoryToggle} ${categoryExpanded ? styles.navCategoryToggleExpanded : ''}`}
+                className={`${styles.navCategoryToggle} ${categoryExpanded ? styles.navCategoryToggleExpanded : ''} ${categoryActive ? styles.navCategoryToggleActive : ''}`}
                 aria-expanded={categoryExpanded}
                 aria-controls={categoryId}
                 onClick={() => setExpandedNavigation((previousState) => ({
@@ -424,11 +428,12 @@ export default function DocsExperience({
                     const sectionKey = `section:${section.title}`;
                     const sectionId = `${categoryId}-section-${sectionIndex}`;
                     const sectionExpanded = expandedNavigation[sectionKey] === true;
+                    const sectionActive = section.items.some((item) => item.href === current?.href);
                     return (
                       <div className={styles.navSubgroup} key={section.title}>
                         <button
                           type="button"
-                          className={`${styles.navSubgroupToggle} ${sectionExpanded ? styles.navSubgroupToggleExpanded : ''}`}
+                          className={`${styles.navSubgroupToggle} ${sectionExpanded ? styles.navSubgroupToggleExpanded : ''} ${sectionActive ? styles.navSubgroupToggleActive : ''}`}
                           aria-expanded={sectionExpanded}
                           aria-controls={sectionId}
                           onClick={() => setExpandedNavigation((previousState) => ({

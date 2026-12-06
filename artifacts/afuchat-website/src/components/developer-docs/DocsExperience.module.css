@@ -155,6 +155,7 @@
   text-align: left;
 }
 .navCategoryToggle:hover, .navCategoryToggleExpanded { color: white; background: rgba(255, 255, 255, .035); }
+.navCategoryToggleActive { color: #e7f4ff; background: rgba(31, 149, 255, .1); }
 .navCategoryToggle svg { flex: 0 0 auto; color: #8293ad; transform: rotate(-90deg); transition: transform .15s ease; }
 .navCategoryToggleExpanded svg { transform: rotate(0); }
 .navCategoryContent { padding: 2px 0 7px 9px; }
@@ -177,22 +178,26 @@
   text-align: left;
 }
 .navSubgroupToggle:hover, .navSubgroupToggleExpanded { color: #e3ebf5; }
+.navSubgroupToggleActive { color: #e7f4ff; }
 .navSubgroupToggle svg { flex: 0 0 auto; color: #8293ad; transform: rotate(-90deg); transition: transform .15s ease; }
 .navSubgroupToggleExpanded svg { transform: rotate(0); }
 .navLink {
-  position: relative;
   display: flex;
   min-height: 33px;
   align-items: center;
-  padding: 6px 8px 6px 12px;
+  gap: 7px;
+  padding: 7px 8px;
+  border-radius: 5px;
   color: #9eacc1;
   font-size: 13px;
   line-height: 1.4;
+  transition: color .15s ease, background-color .15s ease;
 }
-.navLink::before { position: absolute; left: 0; width: 3px; height: 3px; border-radius: 50%; background: transparent; content: ''; }
-.navLink:hover { color: white; }
-.navLinkActive { color: #e7f4ff; font-weight: 600; }
-.navLinkActive::before { background: var(--docs-accent); }
+.navLinkArrow { flex: 0 0 auto; color: #8293ad; opacity: .75; transition: color .15s ease, transform .15s ease; }
+.navLink:hover { color: white; background: rgba(255, 255, 255, .045); }
+.navLink:hover .navLinkArrow { color: var(--docs-accent); transform: translateX(2px); }
+.navLinkActive { color: #e7f4ff; background: rgba(31, 149, 255, .13); box-shadow: inset 2px 0 var(--docs-accent); font-weight: 700; }
+.navLinkActive .navLinkArrow { color: var(--docs-accent); opacity: 1; }
 .mobileScrim { display: none; }
 
 .articleColumn { min-width: 0; padding: 30px 0 70px; }
@@ -377,13 +382,14 @@
   .sidebar { scrollbar-color: #d7c2a7 transparent; }
   .backHome { color: #59483c; }
   .navCategoryToggle { color: #3b2e25; }
-  .navCategoryToggle:hover, .navCategoryToggleExpanded { color: #30251f; background: #efe3d1; }
+  .navCategoryToggle:hover, .navCategoryToggleExpanded, .navCategoryToggleActive { color: #30251f; background: #efe3d1; }
   .navCategoryToggle svg, .navSubgroupToggle svg { color: #746354; }
   .navSubgroupToggle { color: #59483c; }
-  .navSubgroupToggle:hover, .navSubgroupToggleExpanded { color: #30251f; }
+  .navSubgroupToggle:hover, .navSubgroupToggleExpanded, .navSubgroupToggleActive { color: #873f29; }
   .navLink { color: #59483c; }
-  .navLink:hover { color: #30251f; }
-  .navLinkActive { color: #873f29; }
+  .navLinkArrow { color: #9b8875; }
+  .navLink:hover { color: #30251f; background: #efe3d1; }
+  .navLinkActive { color: #873f29; background: #efe3d1; box-shadow: inset 2px 0 #a95032; }
 
   .breadcrumbs { color: #6b5b4f; }
   .breadcrumbs > span { color: #4e4238; }
