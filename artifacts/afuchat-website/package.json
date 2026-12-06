@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "next": "^15.3.3",
+    "next": "^16.5.0",
     "simple-icons": "^16.39.0"
   },
   "devDependencies": {
