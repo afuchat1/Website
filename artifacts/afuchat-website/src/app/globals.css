@@ -21,6 +21,7 @@
   --platform-ink: #f8fafc;
   --platform-muted: #94a3b8;
   --platform-border: rgba(255, 255, 255, .12);
+  --platform-focus: #1f95ff;
   --platform-rust: #a95032;
   color-scheme: dark;
 }
@@ -291,6 +292,7 @@ button {
     --platform-ink: #30251f;
     --platform-muted: #6b5b4f;
     --platform-border: #e4d4be;
+    --platform-focus: #a95032;
     --platform-rust: #a95032;
     --color-background: #f4ebdd;
     --color-surface: #fbf6ec;

@@ -225,7 +225,7 @@ function SkillIconMark({ skill, size = 16 }: { skill: CareerSkill; size?: number
 }
 
 const fieldClass =
-  'w-full rounded-xl bg-white/[0.06] px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:ring-2 focus:ring-[#1F95FF]/70';
+  'w-full rounded-xl border border-[var(--platform-border)] bg-[var(--platform-surface)] px-4 py-3 text-sm text-[var(--platform-ink)] placeholder:text-[var(--platform-muted)] outline-none transition-colors focus-visible:border-[var(--platform-focus)] focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)]';
 const labelClass = 'mb-2 block text-sm font-medium text-white/80';
 
 export default function Careers() {
@@ -291,7 +291,7 @@ export default function Careers() {
           </a>
           <a
             href="#departments"
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-white/10 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="inline-flex min-h-12 items-center justify-center rounded-full border border-[var(--platform-border)] bg-[var(--platform-surface)] px-6 text-sm font-semibold text-[var(--platform-ink)] transition-colors hover:bg-[var(--platform-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             Explore departments
           </a>
@@ -359,7 +359,7 @@ export default function Careers() {
               <a
                 href="#apply"
                 onClick={() => setDepartment(item.name)}
-                className="inline-flex min-h-10 w-fit items-center rounded-full bg-white/10 px-4 text-xs font-semibold text-white/85 transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className="inline-flex min-h-10 w-fit items-center rounded-full border border-[var(--platform-border)] bg-[var(--platform-surface)] px-4 text-xs font-semibold text-[var(--platform-ink)] transition-colors hover:bg-[var(--platform-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 Select department
               </a>
@@ -417,18 +417,18 @@ export default function Careers() {
                 onChange={(event) => setDepartment(event.target.value)}
                 required
               >
-                <option value="" className="bg-[#071126]">Choose a department</option>
+                <option value="" className="bg-[var(--platform-surface)] text-[var(--platform-ink)]">Choose a department</option>
                 {DEPARTMENTS.map((item) => (
-                  <option key={item.name} value={item.name} className="bg-[#071126]">{item.name}</option>
+                  <option key={item.name} value={item.name} className="bg-[var(--platform-surface)] text-[var(--platform-ink)]">{item.name}</option>
                 ))}
               </select>
             </div>
             <div>
               <label className={labelClass} htmlFor="preferredProduct">Product or team of interest</label>
               <select className={fieldClass} id="preferredProduct" name="preferredProduct">
-                <option value="" className="bg-[#071126]">Choose a product (optional)</option>
+                <option value="" className="bg-[var(--platform-surface)] text-[var(--platform-ink)]">Choose a product (optional)</option>
                 {PRODUCTS.map((product) => (
-                  <option key={product} value={product} className="bg-[#071126]">{product}</option>
+                  <option key={product} value={product} className="bg-[var(--platform-surface)] text-[var(--platform-ink)]">{product}</option>
                 ))}
               </select>
             </div>
@@ -438,18 +438,18 @@ export default function Careers() {
             <div>
               <label className={labelClass} htmlFor="contribution">Preferred contribution</label>
               <select className={fieldClass} id="contribution" name="contribution" required defaultValue="">
-                <option value="" className="bg-[#071126]">Choose a path</option>
+                <option value="" className="bg-[var(--platform-surface)] text-[var(--platform-ink)]">Choose a path</option>
                 {CONTRIBUTION_PATHS.map((path) => (
-                  <option key={path} value={path} className="bg-[#071126]">{path}</option>
+                  <option key={path} value={path} className="bg-[var(--platform-surface)] text-[var(--platform-ink)]">{path}</option>
                 ))}
               </select>
             </div>
             <div>
               <label className={labelClass} htmlFor="availability">Availability</label>
               <select className={fieldClass} id="availability" name="availability" required defaultValue="">
-                <option value="" className="bg-[#071126]">Choose your availability</option>
+                <option value="" className="bg-[var(--platform-surface)] text-[var(--platform-ink)]">Choose your availability</option>
                 {AVAILABILITY_OPTIONS.map((option) => (
-                  <option key={option} value={option} className="bg-[#071126]">{option}</option>
+                  <option key={option} value={option} className="bg-[var(--platform-surface)] text-[var(--platform-ink)]">{option}</option>
                 ))}
               </select>
             </div>
