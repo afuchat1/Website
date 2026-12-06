@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { PRODUCT_DATA } from '@/data/products';
+import { AFUCHAT_ORIGIN_LOGO, PRODUCT_DATA } from '@/data/products';
 import ProductPageView from '@/views/ProductPage';
 
 const BASE_URL = 'https://afuchat.com';
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const product = PRODUCT_DATA.find(p => p.id === id);
   if (!product) return { title: 'Product Not Found' };
-  const socialImage = product.id === 'afuchat' ? product.icon3d : product.illustration;
+  const socialImage = product.id === 'afuchat' ? AFUCHAT_ORIGIN_LOGO : product.illustration;
 
   return {
     title: `${product.name}: ${product.tagline}`,
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: socialImage,
           width: product.id === 'afuchat' ? 1024 : 1200,
           height: product.id === 'afuchat' ? 1024 : 630,
-          alt: product.id === 'afuchat' ? 'Official AfuChat app logo' : `${product.name} by AfuChat, ${product.tagline}`,
+          alt: product.id === 'afuchat' ? 'Official AfuChat product logo' : `${product.name} by AfuChat, ${product.tagline}`,
         },
       ],
     },
@@ -59,7 +59,7 @@ export default async function ProductPage({ params }: Props) {
     operatingSystem: 'Web, Android, iOS',
     description: product.description,
     url: `${BASE_URL}${product.path}`,
-    image: `${BASE_URL}${product.icon3d}`,
+    image: `${BASE_URL}${product.id === 'afuchat' ? AFUCHAT_ORIGIN_LOGO : product.icon3d}`,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     provider: { '@type': 'Organization', name: 'AfuChat Technologies Limited', url: BASE_URL },
     featureList: product.features,

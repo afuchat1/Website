@@ -2,7 +2,7 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { Images, LayoutGrid, MessageCircle, Phone, Users } from 'lucide-react';
-import { PRODUCT_DATA } from '@/data/products';
+import { AFUCHAT_ORIGIN_LOGO, PRODUCT_DATA } from '@/data/products';
 import { illSecEcosystem } from '@/data/illustrations';
 import Footer from '@/components/layout/Footer';
 import ProductLogo from '@/components/products/ProductLogo';
@@ -70,8 +70,8 @@ export default function ProductPage({ id }: { id: string }) {
               >
                 {isAfuChat ? (
                   <img
-                    src={product.icon3d}
-                    alt="Official AfuChat app logo"
+                    src={AFUCHAT_ORIGIN_LOGO}
+                    alt="Official AfuChat product logo"
                     className="h-auto w-full max-w-[300px] object-contain"
                   />
                 ) : (
