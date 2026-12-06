@@ -2,13 +2,10 @@
 
 import Link from 'next/link';
 import {
-  ArrowDownLeft,
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   ChevronDown,
   Command,
-  FileText,
   Search,
   X,
 } from 'lucide-react';
@@ -71,45 +68,66 @@ function ImageWithFallback({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-function SearchBox({
-  records,
-  open,
-  setOpen,
-  renderDialog = true,
-}: {
-  records: SearchRecord[];
-  open: boolean;
-  setOpen: (open: boolean) => void;
-  renderDialog?: boolean;
-}) {
+function SearchBox({ records, compact = false }: { records: SearchRecord[]; compact?: boolean }) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+  const [expanded, setExpanded] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const listId = 'docs-search-results';
   const results = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    if (!normalized) return records.slice(0, 6);
+    if (!normalized) return records.slice(0, 4);
+    const tokens = normalized.split(/\s+/).filter(Boolean);
     return records
-      .map((record) => ({
-        record,
-        score: `${record.title} ${record.description} ${record.group} ${record.status ?? ''} ${record.searchText ?? ''}`
-          .toLowerCase()
-          .indexOf(normalized),
-      }))
-      .filter((entry) => entry.score >= 0)
+      .map((record) => {
+        const title = record.title.toLowerCase();
+        const group = record.group.toLowerCase();
+        const description = record.description.toLowerCase();
+        const body = (record.searchText ?? '').toLowerCase();
+        let score = 0;
+
+        for (const token of tokens) {
+          if (title === token) score += 0;
+          else if (title.startsWith(token)) score += 1;
+          else if (title.includes(token)) score += 2;
+          else if (group.includes(token)) score += 3;
+          else if (description.includes(token)) score += 4;
+          else if (body.includes(token)) score += 5;
+          else return null;
+        }
+
+        return { record, score };
+      })
+      .filter((entry): entry is { record: SearchRecord; score: number } => entry !== null)
       .sort((a, b) => a.score - b.score)
-      .slice(0, 8)
+      .slice(0, 7)
       .map((entry) => entry.record);
   }, [query, records]);
   const safeActiveIndex = Math.min(activeIndex, Math.max(results.length - 1, 0));
 
   useEffect(() => {
-    if (open) {
-      setQuery('');
-      setActiveIndex(0);
-      requestAnimationFrame(() => inputRef.current?.focus());
-    }
-  }, [open]);
+    const onPointerDown = (event: PointerEvent) => {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setExpanded(false);
+    };
+    const onGlobalKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const typing = target?.matches('input, textarea, select') || target?.isContentEditable;
+      const isSearchShortcut =
+        ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') ||
+        (event.key === '/' && !typing);
+      if (!isSearchShortcut) return;
+      event.preventDefault();
+      setExpanded(true);
+      inputRef.current?.focus();
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('keydown', onGlobalKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('keydown', onGlobalKeyDown);
+    };
+  }, []);
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
     let nextIndex = safeActiveIndex;
@@ -121,21 +139,15 @@ function SearchBox({
       event.preventDefault();
       nextIndex = results.length ? (safeActiveIndex - 1 + results.length) % results.length : 0;
       setActiveIndex(nextIndex);
-    } else if (event.key === 'Home' && results.length) {
-      event.preventDefault();
-      nextIndex = 0;
-      setActiveIndex(nextIndex);
-    } else if (event.key === 'End' && results.length) {
-      event.preventDefault();
-      nextIndex = results.length - 1;
-      setActiveIndex(nextIndex);
     } else if (event.key === 'Escape') {
-      setOpen(false);
-    } else if (event.key === 'Enter' && results[nextIndex]) {
+      event.preventDefault();
+      setExpanded(false);
+      inputRef.current?.blur();
+    } else if (event.key === 'Enter' && query.trim() && results[nextIndex]) {
       event.preventDefault();
       window.location.assign(results[nextIndex].href);
     }
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Home' || event.key === 'End') {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       requestAnimationFrame(() => {
         document.getElementById(`docs-result-${nextIndex}`)?.scrollIntoView({ block: 'nearest' });
       });
@@ -143,78 +155,71 @@ function SearchBox({
   }
 
   return (
-    <div className={styles.searchWrap}>
-      <button
-        type="button"
-        className={styles.searchTrigger}
-        onClick={() => setOpen(true)}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-      >
+    <div ref={rootRef} className={`${styles.searchWrap} ${compact ? styles.searchCompact : ''}`}>
+      <div className={styles.searchField}>
         <Search size={17} aria-hidden="true" />
-        <span>Search documentation</span>
-        <kbd className={styles.shortcut}><Command size={12} /> K</kbd>
-      </button>
-      {open && renderDialog && (
-        <div className={styles.searchBackdrop} onMouseDown={(event) => {
-          if (event.target === event.currentTarget) setOpen(false);
-        }}>
-          <section className={styles.searchDialog} role="dialog" aria-modal="true" aria-label="Search documentation">
-            <div className={styles.searchInputRow}>
-              <Search size={18} aria-hidden="true" />
-              <input
-                ref={inputRef}
-                type="search"
-                value={query}
-                onChange={(event) => {
-                  setQuery(event.target.value);
-                  setActiveIndex(0);
-                }}
-                onKeyDown={handleKeyDown}
-                placeholder="Search guides, products, and APIs…"
-                aria-label="Search guides, products, and APIs"
-                aria-controls={listId}
-                aria-activedescendant={results[safeActiveIndex] ? `docs-result-${safeActiveIndex}` : undefined}
-              />
-              <button type="button" className={styles.closeSearch} onClick={() => setOpen(false)} aria-label="Close search">
-                <X size={18} />
-              </button>
-            </div>
-            <div className={styles.resultMeta}>
-              <span>{query.trim() ? 'Matching documentation' : 'Suggested documentation'}</span>
-              <span><kbd>↑</kbd><kbd>↓</kbd> to navigate <kbd>↵</kbd> to open</span>
-            </div>
-            <ul className={styles.searchResults} id={listId} role="listbox" aria-label="Search results">
-              {results.map((result, index) => (
-                <li key={`${result.href}-${result.group}`} role="presentation">
-                  <Link
-                    href={result.href}
-                    className={`${styles.searchResult} ${index === safeActiveIndex ? styles.searchResultActive : ''}`}
-                    role="option"
-                    aria-selected={index === safeActiveIndex}
-                    id={`docs-result-${index}`}
-                    onClick={() => setOpen(false)}
-                  >
-                    <span className={styles.resultIcon}><FileText size={16} /></span>
-                    <span className={styles.resultCopy}>
-                      <span className={styles.resultTitle}>{highlightMatch(result.title, query)}</span>
-                      <span className={styles.resultDescription}>{highlightMatch(result.description, query)}</span>
-                    </span>
-                    <span className={styles.resultGroup}>{result.group}</span>
-                    <ArrowDownLeft size={15} className={styles.resultArrow} />
-                  </Link>
-                </li>
-              ))}
-              {results.length === 0 && (
-                <li className={styles.noResults}>
-                  <Search size={19} />
-                  <strong>No matching pages</strong>
-                  <span>Try a product name, guide title, or a broader search term.</span>
-                </li>
-              )}
-            </ul>
-            <div className={styles.searchFooter}>Searches the documentation provided here</div>
-          </section>
+        <input
+          ref={inputRef}
+          type="search"
+          value={query}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setActiveIndex(0);
+            setExpanded(true);
+          }}
+          onFocus={() => setExpanded(true)}
+          onKeyDown={handleKeyDown}
+          placeholder={compact ? 'Search docs' : 'Search products, APIs, and guides'}
+          aria-label="Search developer documentation"
+          aria-controls={listId}
+          aria-expanded={expanded}
+          aria-autocomplete="list"
+          aria-activedescendant={expanded && results[safeActiveIndex] ? `docs-result-${safeActiveIndex}` : undefined}
+        />
+        {query ? (
+          <button
+            type="button"
+            className={styles.clearSearch}
+            onClick={() => {
+              setQuery('');
+              setActiveIndex(0);
+              inputRef.current?.focus();
+            }}
+            aria-label="Clear search"
+          >
+            <X size={16} />
+          </button>
+        ) : (
+          <kbd className={styles.searchShortcut}><Command size={12} /> K</kbd>
+        )}
+      </div>
+      {expanded && (
+        <div className={styles.searchSuggestions}>
+          <p className={styles.suggestionHeading}>{query.trim() ? 'Results' : 'Popular pages'}</p>
+          <ul id={listId} role="listbox" aria-label="Documentation suggestions">
+            {results.map((result, index) => (
+              <li key={`${result.href}-${result.group}`}>
+                <Link
+                  href={result.href}
+                  role="option"
+                  aria-selected={index === safeActiveIndex}
+                  id={`docs-result-${index}`}
+                  className={`${styles.searchResult} ${index === safeActiveIndex ? styles.searchResultActive : ''}`}
+                  onClick={() => setExpanded(false)}
+                >
+                  <span className={styles.searchResultCopy}>
+                    <strong>{highlightMatch(result.title, query)}</strong>
+                    <span>{highlightMatch(result.description, query)}</span>
+                  </span>
+                  <span className={styles.searchResultGroup}>{result.group}</span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+            {results.length === 0 && (
+              <li className={styles.noResults}>No matches. Try a product, API, or guide name.</li>
+            )}
+          </ul>
         </div>
       )}
     </div>
@@ -222,19 +227,15 @@ function SearchBox({
 }
 
 function highlightMatch(text: string, query: string) {
-  const needle = query.trim();
-  if (!needle) return text;
-  const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const matcher = new RegExp(`(${escaped})`, 'ig');
+  const tokens = query.trim().split(/\s+/).filter(Boolean);
+  if (!tokens.length) return text;
+  const escaped = tokens.map((token) => token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const matcher = new RegExp(`(${escaped.join('|')})`, 'ig');
   return text.split(matcher).map((part, index) =>
-    part.toLowerCase() === needle.toLowerCase()
+    tokens.some((token) => part.toLowerCase() === token.toLowerCase())
       ? <mark className={styles.searchMatch} key={`${part}-${index}`}>{part}</mark>
       : part,
   );
-}
-
-function Status({ children }: { children: string }) {
-  return <span className={styles.status}>{children}</span>;
 }
 
 export default function DocsExperience({
@@ -243,9 +244,13 @@ export default function DocsExperience({
   featured,
   homeHref,
 }: DocsExperienceProps) {
-  const [searchOpen, setSearchOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
+  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(sections.map((group) => [
+      group.title,
+      !group.items.some((item) => item.href === current?.href),
+    ])),
+  );
   const [activeTocId, setActiveTocId] = useState(current?.sections[0]?.id ?? '');
 
   const records = useMemo<SearchRecord[]>(() => {
@@ -256,18 +261,37 @@ export default function DocsExperience({
         group: group.title,
       })),
     );
-    const featuredRecords = featured.map((item) => ({ ...item, group: 'Featured' }));
+    const featuredRecords = featured.map((item) => ({
+      ...item,
+      group: sections.find((group) => group.items.some((entry) => entry.href === item.href))?.title ?? 'Documentation',
+    }));
     const unique = new Map<string, SearchRecord>();
-    [...navRecords, ...featuredRecords].forEach((record) => {
+    [...featuredRecords, ...navRecords].forEach((record) => {
       if (!unique.has(record.href)) unique.set(record.href, record);
     });
-    return Array.from(unique.values());
+    const featuredOrder = new Map(featured.map((item, index) => [item.href, index]));
+    return Array.from(unique.values()).sort((a, b) => {
+      const aIndex = featuredOrder.get(a.href);
+      const bIndex = featuredOrder.get(b.href);
+      if (aIndex === undefined) return bIndex === undefined ? 0 : 1;
+      if (bIndex === undefined) return -1;
+      return aIndex - bIndex;
+    });
   }, [featured, sections]);
 
   const allNavItems = useMemo(() => sections.flatMap((group) => group.items), [sections]);
   const currentIndex = current ? allNavItems.findIndex((item) => item.href === current.href) : -1;
   const previous = currentIndex > 0 ? allNavItems[currentIndex - 1] : undefined;
   const next = currentIndex >= 0 ? allNavItems[currentIndex + 1] : undefined;
+  const showProductAvailability =
+    current?.href.startsWith(`${homeHref}/products/`) && current.status === 'Coming soon';
+
+  useEffect(() => {
+    setCollapsedGroups(Object.fromEntries(sections.map((group) => [
+      group.title,
+      !group.items.some((item) => item.href === current?.href),
+    ])));
+  }, [current?.href, sections]);
 
   useEffect(() => {
     if (!current) {
@@ -314,17 +338,6 @@ export default function DocsExperience({
     };
   }, [current?.href, current?.sections]);
 
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault();
-        setSearchOpen(true);
-      }
-    }
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
-
   function renderNavigation() {
     return (
       <nav className={styles.sidebarNav} aria-label="Documentation navigation">
@@ -358,7 +371,6 @@ export default function DocsExperience({
                     onClick={() => setMobileNavOpen(false)}
                   >
                     <span>{item.title}</span>
-                    {item.status && <Status>{item.status}</Status>}
                   </Link>
                 </li>
               ))}
@@ -372,59 +384,43 @@ export default function DocsExperience({
 
   return (
     <div className={styles.docs}>
-      <header className={styles.topbar}>
-        <Link href={homeHref} className={styles.docsHome} aria-label="AfuChat developer documentation home">
-          <BookOpen size={17} aria-hidden="true" />
-          <span>Developer documentation</span>
-        </Link>
-        <nav className={styles.topNav} aria-label="Documentation sections">
-          {sections
-            .filter((group) => ['Products', 'APIs', 'SDKs', 'Integrations', 'Guides', 'Architecture', 'Updates'].includes(group.title))
-            .map((group) => group.items[0] && (
-              <Link href={group.items[0].href} key={group.title}>
-                {group.title}
-              </Link>
-            ))}
-        </nav>
-        <div className={styles.topbarRight}>
-          {current && <SearchBox records={records} open={searchOpen} setOpen={setSearchOpen} />}
-          {current && <button
-            type="button"
-            className={styles.mobileNavToggle}
-            aria-expanded={mobileNavOpen}
-            aria-controls="docs-mobile-navigation"
-            onClick={() => setMobileNavOpen((open) => !open)}
-          >
-            {mobileNavOpen ? <X size={18} /> : <ChevronDown size={18} />}
-            <span>{mobileNavOpen ? 'Close' : 'Browse'}</span>
-          </button>}
-        </div>
-      </header>
-
       {current ? (
         <div className={styles.reader}>
           <aside className={`${styles.sidebar} ${mobileNavOpen ? styles.sidebarMobileOpen : ''}`} id="docs-mobile-navigation">
             <div className={styles.sidebarIntro}>
-              <Link href={homeHref} className={styles.backHome}><ArrowLeft size={15} /> All documentation</Link>
-              <p>Developer documentation</p>
+              <Link href={homeHref} className={styles.backHome}><ArrowLeft size={15} /> Docs home</Link>
             </div>
             {renderNavigation()}
           </aside>
           {mobileNavOpen && <button type="button" className={styles.mobileScrim} onClick={() => setMobileNavOpen(false)} aria-label="Close navigation" />}
           <main className={styles.articleColumn}>
-            <div className={styles.breadcrumbs} aria-label="Breadcrumb">
-              <Link href={homeHref}>Docs</Link>
-              {current.breadcrumbs.map((crumb, index) => (
-                <span key={`${crumb}-${index}`}>
-                  <span className={styles.crumbSlash}>/</span>{crumb}
-                </span>
-              ))}
+            <div className={styles.articleTools}>
+              <div className={styles.breadcrumbs} aria-label="Breadcrumb">
+                <Link href={homeHref}>Docs</Link>
+                {current.breadcrumbs.map((crumb, index) => (
+                  <span key={`${crumb}-${index}`}>
+                    <span className={styles.crumbSlash}>/</span>{crumb}
+                  </span>
+                ))}
+              </div>
+              <SearchBox records={records} compact />
+              <button
+                type="button"
+                className={styles.mobileNavToggle}
+                aria-expanded={mobileNavOpen}
+                aria-controls="docs-mobile-navigation"
+                onClick={() => setMobileNavOpen((open) => !open)}
+              >
+                {mobileNavOpen ? <X size={17} /> : <ChevronDown size={17} />}
+                <span>{mobileNavOpen ? 'Close sections' : 'Sections'}</span>
+              </button>
             </div>
             <article className={styles.article}>
               <header className={styles.articleHeader}>
-                <p className={styles.eyebrow}>DEVELOPER DOCUMENTATION</p>
                 <h1>{current.title}</h1>
-                <Status>{current.status ?? 'Conceptual'}</Status>
+                {showProductAvailability && (
+                  <p className={styles.productStatus}><span aria-hidden="true" />Coming soon</p>
+                )}
                 <p className={styles.articleDescription}>{current.description}</p>
               </header>
               {current.illustration && <ImageWithFallback src={current.illustration} alt="" />}
@@ -447,21 +443,23 @@ export default function DocsExperience({
               <nav className={styles.pageNav} aria-label="Previous and next documentation">
                 {previous ? (
                   <Link href={previous.href} className={styles.pageNavLink}>
-                    <span><ArrowLeft size={15} /> Previous</span>
+                    <ArrowLeft size={15} aria-hidden="true" />
+                    <span>Previous</span>
                     <strong>{previous.title}</strong>
                   </Link>
                 ) : <span />}
                 {next && (
                   <Link href={next.href} className={`${styles.pageNavLink} ${styles.pageNavNext}`}>
-                    <span>Next <ArrowRight size={15} /></span>
+                    <span>Next</span>
                     <strong>{next.title}</strong>
+                    <ArrowRight size={15} aria-hidden="true" />
                   </Link>
                 )}
               </nav>
             </article>
           </main>
           <aside className={styles.toc} aria-label="On this page">
-            <p>ON THIS PAGE</p>
+            <p>On this page</p>
             <nav>
               {current.sections.map((section) => (
                 <a
@@ -479,79 +477,56 @@ export default function DocsExperience({
         </div>
       ) : (
         <main className={styles.home}>
-          <div className={styles.homeIntro}>
+          <section className={styles.homeIntro}>
             <div className={styles.homeCopy}>
-              <p className={styles.eyebrow}>AFUCHAT DEVELOPER DOCUMENTATION</p>
-              <h1>Build What’s Next with AfuChat.</h1>
+              <h1>Build with AfuChat.</h1>
               <p className={styles.homeDescription}>
-                The APIs, SDKs, and infrastructure to power your next application, business, or digital experience.
+                Find product guides, API references, and integration concepts for the AfuChat ecosystem.
               </p>
-              <p className={styles.homeAttribution}>Built by AfuChat Technologies Limited. Designed for developers.</p>
-              <SearchBox records={records} open={searchOpen} setOpen={setSearchOpen} />
-              <p className={styles.searchHint}>Press <kbd><Command size={11} /> K</kbd> to search anywhere</p>
+              <SearchBox records={records} />
+              <p className={styles.searchHint}>Search all developer docs · Press <kbd><Command size={12} /> K</kbd></p>
             </div>
-            <div className={styles.homeVisual} aria-label="AfuChat product and integration diagrams">
+            <div className={styles.homeVisual}>
               <ImageWithFallback src={illSecDeveloper} alt="AfuChat developer platform" />
             </div>
-          </div>
+          </section>
           <div className={styles.homeContent}>
-            <section className={styles.directory}>
-              <div className={styles.sectionHeading}>
-                <div>
-                  <p className={styles.eyebrow}>REFERENCE LIBRARY</p>
-                  <h2>Explore the documentation</h2>
-                </div>
-                <BookOpen size={21} aria-hidden="true" />
-              </div>
-              <div className={styles.directoryGrid}>
-                {sections.map((group, index) => (
-                  <section className={styles.directoryGroup} key={group.title}>
-                    <div className={styles.directoryTitle}>
-                      <span className={styles.groupIndex}>{String(index + 1).padStart(2, '0')}</span>
-                      <h3>{group.title}</h3>
-                      {group.items[0] && (
-                        <Link href={group.items[0].href} className={styles.directoryBrowse}>
-                          Browse <ArrowRight size={14} />
-                        </Link>
-                      )}
-                    </div>
-                    <ul>
-                      {group.items.filter((item) => item.title !== group.title).slice(0, 2).map((item) => (
-                        <li key={item.href}>
-                          <Link href={item.href} className={styles.directoryLink}>
-                            <span>{item.title}</span>
-                            {item.status && <Status>{item.status}</Status>}
-                            <ArrowRight size={15} />
-                          </Link>
-                        </li>
-                      ))}
-                      {group.items.length === 0 && <li className={styles.emptyGroup}>More documentation will appear here.</li>}
-                    </ul>
-                  </section>
-                ))}
+            <section className={styles.entryPoints} aria-labelledby="entry-points-title">
+              <h2 id="entry-points-title">Start here</h2>
+              <div className={styles.entryPointList}>
+                <Link href={`${homeHref}/overview`}>
+                  <strong>Overview</strong>
+                  <span>Understand the AfuChat developer ecosystem.</span>
+                  <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+                <Link href={`${homeHref}/products`}>
+                  <strong>Products</strong>
+                  <span>Find the product documentation you need.</span>
+                  <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+                <Link href={`${homeHref}/apis`}>
+                  <strong>APIs</strong>
+                  <span>Explore API families and integration concepts.</span>
+                  <ArrowRight size={17} aria-hidden="true" />
+                </Link>
               </div>
             </section>
             {featured.length > 0 && (
-              <section className={styles.featured}>
-                <div className={styles.sectionHeading}>
-                  <div>
-                    <p className={styles.eyebrow}>A GOOD PLACE TO START</p>
-                    <h2>Featured documentation</h2>
-                  </div>
-                  <span className={styles.featuredCount}>{String(featured.length).padStart(2, '0')} PAGES</span>
-                </div>
+              <section className={styles.featured} aria-labelledby="popular-docs-title">
+                <h2 id="popular-docs-title">Popular documentation</h2>
                 <div className={styles.featuredList}>
-                  {featured.slice(0, 3).map((item, index) => (
-                    <Link href={item.href} className={styles.featuredItem} key={item.href}>
-                      <span className={styles.featuredNumber}>{String(index + 1).padStart(2, '0')}</span>
-                      <span className={styles.featuredText}>
-                        <strong>{item.title}</strong>
-                        <span>{item.description}</span>
-                      </span>
-                      {item.status && <Status>{item.status}</Status>}
-                      <ArrowRight size={17} className={styles.featuredArrow} />
-                    </Link>
-                  ))}
+                  {featured
+                    .filter((item) => item.href !== `${homeHref}/overview` && item.href !== `${homeHref}/updates`)
+                    .slice(0, 3)
+                    .map((item) => (
+                      <Link href={item.href} className={styles.featuredItem} key={item.href}>
+                        <span className={styles.featuredText}>
+                          <strong>{item.title}</strong>
+                          <span>{item.description}</span>
+                        </span>
+                        <ArrowRight size={17} className={styles.featuredArrow} aria-hidden="true" />
+                      </Link>
+                    ))}
                 </div>
               </section>
             )}

@@ -5,5 +5,6 @@ export const modules: ModuleMap = {
   "./components/mockups/afuchat-docs/AlignedExperience.tsx": () => import("../components/mockups/afuchat-docs/AlignedExperience.tsx"),
   "./components/mockups/afuchat-docs/ConceptDiagram.tsx": () => import("../components/mockups/afuchat-docs/ConceptDiagram.tsx"),
   "./components/mockups/afuchat-docs/Current.tsx": () => import("../components/mockups/afuchat-docs/Current.tsx"),
-  "./components/mockups/afuchat-docs/DocsExperience.tsx": () => import("../components/mockups/afuchat-docs/DocsExperience.tsx")
+  "./components/mockups/afuchat-docs/DocsExperience.tsx": () => import("../components/mockups/afuchat-docs/DocsExperience.tsx"),
+  "./components/mockups/afuchat-docs/Pro.tsx": () => import("../components/mockups/afuchat-docs/Pro.tsx")
 };
