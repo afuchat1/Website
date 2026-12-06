@@ -72,12 +72,12 @@ function createProductDoc(item: CatalogItem): DeveloperDoc {
   const description = marketingProduct?.description ?? item.description;
   const capabilities = details.capabilities ?? marketingProduct?.features ?? item.capabilities ?? [];
   const illustration = item.slug === 'afuchat'
-    ? '/assets/developer-docs/platform-map-clean.png'
+    ? '/assets/afuchat-app-icon.png'
     : marketingProduct
       ? productDocIllustrations[marketingProduct.id] ?? marketingProduct.illustration
       : undefined;
   const illustrationAlt = item.slug === 'afuchat'
-    ? 'AfuChat ecosystem and infrastructure diagram'
+    ? 'AfuChat app icon'
     : marketingProduct ? `${marketingProduct.name} product illustration` : undefined;
 
   return {
