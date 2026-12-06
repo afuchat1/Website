@@ -131,7 +131,7 @@ export default function DeveloperPortalNavbar() {
                     id={menuId}
                     role="region"
                     aria-label={`${group.title} documentation`}
-                    className={`absolute right-0 top-full overflow-hidden rounded-b-xl bg-[#FBF6EC] py-3 text-[#30251F] shadow-2xl shadow-black/20 dark:bg-[#071329] dark:text-white dark:shadow-black/50 ${
+                    className={`absolute right-0 top-full max-h-[calc(100dvh-80px)] overflow-x-hidden overflow-y-auto overscroll-contain rounded-b-xl bg-[#FBF6EC] py-3 text-[#30251F] shadow-2xl shadow-black/20 dark:bg-[#071329] dark:text-white dark:shadow-black/50 ${
                       group.title === 'Products' ? 'w-[min(38rem,calc(100vw-2rem))]' : 'w-[min(25rem,calc(100vw-2rem))]'
                     }`}
                   >
@@ -182,7 +182,7 @@ export default function DeveloperPortalNavbar() {
       {mobileOpen && (
         <nav
           id="developer-mobile-navigation"
-          className="max-h-[calc(100dvh-64px)] overflow-y-auto bg-[#F4EBDD] px-5 pb-6 pt-2 lg:hidden dark:bg-[#040c1e]"
+          className="max-h-[calc(100dvh-64px)] touch-pan-y overflow-x-hidden overflow-y-auto overscroll-contain bg-[#F4EBDD] px-5 pb-6 pt-2 lg:hidden dark:bg-[#040c1e]"
           aria-label="Developer navigation"
         >
           <Link href={overviewHref} className="block py-3.5 text-base font-medium text-[#59483C] hover:text-[#A95032] dark:text-white/80 dark:hover:text-[#1F95FF]" onClick={closeMenus}>

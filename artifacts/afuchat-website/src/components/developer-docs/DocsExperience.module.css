@@ -127,6 +127,8 @@
   align-self: start;
   height: calc(100dvh - 76px);
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 29px 0 36px;
   scrollbar-width: thin;
   scrollbar-color: #263a58 transparent;
@@ -279,6 +281,12 @@
     left: 0;
     width: min(330px, calc(100vw - 48px));
     height: auto;
+    max-height: calc(100dvh - 64px);
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
     padding: 22px 22px 34px;
     background: #040c1e;
     transform: translateX(-105%);
