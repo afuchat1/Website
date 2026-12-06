@@ -11,7 +11,7 @@ import {
 
 export type ProductIcon = LucideIcon;
 
-export const AFUCHAT_ORIGIN_LOGO = '/assets/afuchat-origin-logo-white.png';
+export const AFUCHAT_ORIGIN_LOGO = '/assets/afuchat-product-logo-blue.png';
 
 export interface ProductData {
   id: string;
