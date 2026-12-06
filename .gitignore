@@ -50,7 +50,6 @@ Thumbs.db
 
 # Generated Next.js webpack cache
 /artifacts/afuchat-website/.next/
-/artifacts/afuchat-website/.next/cache/webpack/server-production/0.pack
 
 # Reference images copied for the docs design canvas
 /artifacts/mockup-sandbox/public/images/
