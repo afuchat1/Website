@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { Terminal, Book, Code2, Globe, Zap, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import DeveloperSection from '@/components/home/DeveloperSection';
-import { illSecDeveloper } from '@/data/illustrations';
 import Footer from '@/components/layout/Footer';
 
 const resources = [
@@ -38,7 +37,7 @@ export default function Developers() {
             </div>
           </motion.div>
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.15 }} className="flex justify-center">
-            <img src={illSecDeveloper} alt="AfuChat developer platform" className="w-full max-w-md drop-shadow-2xl" />
+            <img src="/assets/developer-docs/platform-map-clean.png" alt="Developer workstation with code and platform tools" className="w-full max-w-md drop-shadow-2xl" />
           </motion.div>
         </div>
       </div>
