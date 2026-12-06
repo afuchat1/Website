@@ -31,7 +31,13 @@ export type DocsArticle = {
   href: string;
   description: string;
   breadcrumbs: string[];
-  sections: Array<{ id: string; title: string; body: string; bullets?: string[] }>;
+  sections: Array<{
+    id: string;
+    title: string;
+    body: string;
+    bullets?: string[];
+    links?: { label: string; href: string }[];
+  }>;
   illustration?: string;
   illustrationAlt?: string;
   status?: string;
@@ -322,6 +328,8 @@ export default function DocsExperience({
   const next = currentIndex >= 0 ? allNavItems[currentIndex + 1] : undefined;
   const showProductAvailability =
     current?.href.startsWith(`${homeHref}/products/`) && current.status === 'Coming soon';
+  const showProductionProductStatus =
+    current?.href.startsWith(`${homeHref}/products/`) && current.status === 'Production';
   const isProductsIndex = current?.href === `${homeHref}/products`;
   const productItems = sections.find((group) => group.title === 'Products')?.items
     .filter((item) => item.href !== current?.href) ?? [];
@@ -506,6 +514,12 @@ export default function DocsExperience({
                     <span>Docs status: Coming soon</span>
                   </p>
                 )}
+                {showProductionProductStatus && (
+                  <p className={styles.productStatus}>
+                    <ArrowRight className={styles.productStatusArrow} size={16} aria-hidden="true" />
+                    <span>Product status: Production</span>
+                  </p>
+                )}
                 <p className={styles.articleDescription}>{current.description}</p>
               </header>
               {current.illustration && (
@@ -541,7 +555,7 @@ export default function DocsExperience({
                                 {item.status && (
                                   <span className={styles.productDirectoryStatus}>
                                     <ArrowRight size={13} aria-hidden="true" />
-                                    Docs status: {item.status}
+                                    {item.status === 'Production' ? 'Product status' : 'Docs status'}: {item.status}
                                   </span>
                                 )}
                               </span>
@@ -585,6 +599,23 @@ export default function DocsExperience({
                           </li>
                         ))}
                       </ul>
+                    )}
+                    {section.links && section.links.length > 0 && (
+                      <div className={styles.articleActions}>
+                        {section.links.map((link) => (
+                          link.href.startsWith('mailto:') ? (
+                            <a key={link.href} href={link.href} className={styles.articleAction}>
+                              {link.label}
+                              <ArrowRight size={15} aria-hidden="true" />
+                            </a>
+                          ) : (
+                            <Link key={link.href} href={link.href} className={styles.articleAction}>
+                              {link.label}
+                              <ArrowRight size={15} aria-hidden="true" />
+                            </Link>
+                          )
+                        ))}
+                      </div>
                     )}
                   </section>
                 ))}

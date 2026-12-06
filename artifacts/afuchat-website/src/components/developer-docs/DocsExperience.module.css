@@ -224,6 +224,10 @@
 .articleSection p { margin: 0; color: rgba(255, 255, 255, .68); font-size: 16px; line-height: 1.85; white-space: pre-line; }
 .articleBullets { display: grid; gap: 9px; margin: 17px 0 0; padding-left: 19px; color: rgba(255, 255, 255, .68); font-size: 16px; line-height: 1.8; }
 .articleBullets li::marker { color: var(--docs-accent); }
+.articleActions { display: flex; flex-wrap: wrap; gap: 18px 24px; margin-top: 18px; }
+.articleAction { display: inline-flex; align-items: center; gap: 7px; color: var(--docs-accent); font-size: 14px; font-weight: 650; }
+.articleAction:hover { text-decoration: underline; text-underline-offset: 3px; }
+.articleAction:focus-visible { outline: 2px solid var(--docs-accent); outline-offset: 4px; }
 .articleMetadataBullet { display: flex; align-items: baseline; gap: 8px; margin-left: -19px; list-style: none; }
 .articleMetadataArrow { position: relative; top: 3px; flex: 0 0 auto; color: var(--docs-accent); }
 .articleMetadataLabel { color: var(--docs-text); font-weight: 700; }

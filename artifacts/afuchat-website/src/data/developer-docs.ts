@@ -5,6 +5,7 @@ export type DocsSection = {
   title: string;
   body: string;
   bullets?: string[];
+  links?: { label: string; href: string }[];
 };
 
 export type DeveloperDoc = {
@@ -14,7 +15,7 @@ export type DeveloperDoc = {
   href: string;
   description: string;
   group: string;
-  status: 'Coming soon' | 'Conceptual';
+  status: 'Coming soon' | 'Conceptual' | 'Production';
   breadcrumbs: string[];
   sections: DocsSection[];
   illustration?: string;
@@ -44,6 +45,8 @@ type ProductDocDetails = {
   security?: string;
   securityBullets?: string[];
   availability?: string;
+  availabilityBullets?: string[];
+  guideSections?: DocsSection[];
 };
 
 const DOCS_ROOT = '/developers/docs';
@@ -56,8 +59,20 @@ const productDocIllustrations: Record<string, string> = {
   afumall: '/illustrations/docs/afumall.webp',
 };
 
-function section(id: string, title: string, body: string, bullets?: string[]): DocsSection {
-  return { id, title, body, ...(bullets ? { bullets } : {}) };
+function section(
+  id: string,
+  title: string,
+  body: string,
+  bullets?: string[],
+  links?: DocsSection['links'],
+): DocsSection {
+  return {
+    id,
+    title,
+    body,
+    ...(bullets ? { bullets } : {}),
+    ...(links ? { links } : {}),
+  };
 }
 
 function createProductDoc(item: CatalogItem): DeveloperDoc {
@@ -66,10 +81,11 @@ function createProductDoc(item: CatalogItem): DeveloperDoc {
     : undefined;
   const details = item.details ?? {};
   const isPayments = item.slug === 'payments';
+  const isAfuChat = item.slug === 'afuchat';
   const title = isPayments ? 'Payments' : item.title;
   const pageTitle = item.pageTitle ?? marketingProduct?.name ?? title;
   const tagline = marketingProduct?.tagline;
-  const description = marketingProduct?.description ?? item.description;
+  const description = isAfuChat ? item.description : marketingProduct?.description ?? item.description;
   const capabilities = details.capabilities ?? marketingProduct?.features ?? item.capabilities ?? [];
   const illustration = item.slug === 'afuchat'
     ? '/assets/afuchat-app-icon.png'
@@ -87,7 +103,7 @@ function createProductDoc(item: CatalogItem): DeveloperDoc {
     href: toHref('products', item.slug),
     description,
     group: 'Products',
-    status: 'Coming soon',
+    status: isAfuChat ? 'Production' : 'Coming soon',
     breadcrumbs: ['Products', title],
     ...(illustration ? { illustration } : {}),
     ...(illustrationAlt ? { illustrationAlt } : {}),
@@ -111,7 +127,7 @@ function createProductDoc(item: CatalogItem): DeveloperDoc {
       ),
       section(
         'workflows',
-        'Workflows and architecture',
+        isAfuChat ? 'Using AfuChat' : 'Workflows and architecture',
         details.workflows ?? (isPayments
           ? 'Payments is one unified product. Balance funding, payment processing, transfers, commerce, utilities, and travel booking are documented as capabilities within Payments—not as separate products or API families.'
           : `A typical ${pageTitle} integration is expected to connect an application to the relevant AfuChat capability, handle authorization and user intent, then present a clear result. The detailed flow, supported clients, and service boundaries are not yet published.`),
@@ -125,25 +141,27 @@ function createProductDoc(item: CatalogItem): DeveloperDoc {
       ),
       section(
         'resources-and-events',
-        'Resources and events',
+        isAfuChat ? 'Messages, content, and data' : 'Resources and events',
         details.resources ??
           'Resource names, data fields, event payloads, delivery guarantees, and retention rules have not been published. Do not build against assumed schemas.',
         details.resourceBullets ?? ['No production resource model is specified here.', 'Event and notification behavior is subject to a future technical reference.'],
       ),
       section(
         'security',
-        'Security and permissions',
+        isAfuChat ? 'Privacy, safety, and account security' : 'Security and permissions',
         details.security ??
           'Integrations should follow least-privilege access, secure credential handling, and clear user consent. Exact scopes, authorization flows, and compliance details will be documented when available.',
         details.securityBullets ?? ['Do not place credentials in client-side code.', 'Treat conceptual examples as planning guidance, not security certification.'],
       ),
       section(
         'availability',
-        'Availability',
+        isAfuChat ? 'Product and developer availability' : 'Availability',
         details.availability ??
           'This product documentation is a forward-looking overview. It does not confirm production availability, launch dates, pricing, country coverage, or provider agreements.',
-        ['Status: Coming soon.', 'No production endpoints, package names, or credentials are provided.'],
+        details.availabilityBullets ??
+          ['Status: Coming soon.', 'No production endpoints, package names, or credentials are provided.'],
       ),
+      ...(details.guideSections ?? []),
     ],
   };
 }
@@ -152,20 +170,179 @@ const productCatalog: CatalogItem[] = [
   {
     slug: 'afuchat',
     title: 'AfuChat',
-    description: 'A social and messaging experience bringing conversations, communities, updates, and connected services together.',
-    capabilities: ['Direct and group conversations', 'Community and social experiences', 'Real-time communication concepts', 'Connected product experiences'],
+    pageTitle: 'AfuChat product guide',
+    description: 'A complete guide to the production AfuChat mobile app: account setup, messaging, communities, social content, calls, services, privacy, data controls, and support.',
+    capabilities: ['Direct and group messaging', 'Posts, stories, and short videos', 'Groups and broadcast channels', 'Voice calls and AI assistance', 'Wallet and in-app services'],
     marketingProductId: 'afuchat',
     details: {
-      overview: 'AfuChat brings messaging, social sharing, communities, and practical in-app services together in one mobile experience. Its developer documentation describes future integration concepts; no public API contract is published.',
-      overviewBullets: ['Product features include direct and group chats, stories, a feed, short videos, voice calls, AI chat, and mini programs.', 'Example in-app services include airtime, bills, transfers, and ticket bookings.'],
-      capabilities: ['Direct and group chats with photo, video, voice-message, and file sharing.', 'Stories, social posts, a feed, and short videos.', 'Voice calling, AI chat, and mini programs for connected services.'],
-      capabilitiesDescription: 'These are product-level capabilities. API methods, client support, and exact behavior are not published.',
-      workflows: 'AfuChat is organized around conversations and social content, with calls and in-app services available in the same mobile experience. Exact developer workflows and product boundaries are not yet documented.',
-      workflowBullets: ['Use the listed features as product context, not as a published API contract.', 'Do not infer message delivery guarantees, call signaling, or mini-program permissions.'],
-      resources: 'No production message, conversation, story, media, call, or mini-program schemas are published.',
-      resourceBullets: ['Identifiers, pagination rules, event payloads, and retention periods are not specified.', 'No production endpoints or request examples are provided.'],
-      security: 'Account, conversation, community, and media access require documented permissions before integration. The developer reference does not publish authorization scopes or data-retention rules.',
-      securityBullets: ['Do not infer encryption, privacy, or moderation behavior from the product overview.', 'Protect user data and follow consent requirements in any future integration.'],
+      overview: 'AfuChat is a production mobile app for messaging, social sharing, communities, voice calls, AI assistance, and selected in-app services. This guide explains what people can do in the released product and how to get help. It is a user guide, not a third-party API specification.',
+      overviewBullets: ['Use AfuChat directly in the mobile app to communicate, discover content, and access supported services.', 'Feature availability can depend on your account, app version, region, network, and service provider.', 'The production app and public developer APIs are separate: no external API contract is published here.'],
+      capabilities: [
+        'Direct and group conversations with text and supported photo, video, voice-message, and file sharing.',
+        'Community groups and one-to-many broadcast channels.',
+        'Social posts, stories or moments, and short-form videos with sharing and interaction tools.',
+        'Voice calls, AfuAI chat and writing assistance, and categorized search.',
+        'Wallet and service flows for payments, ACoins, transfers, airtime, data bundles, bills, tickets, and hotel services where available.',
+        'Account privacy and safety settings, notifications, data export, account deletion, and in-app support.',
+      ],
+      capabilitiesDescription: 'This list describes user-facing functions found in the current product. Availability and limits can vary; the in-app screens and confirmation steps show what is available to your account.',
+      workflows: 'People use AfuChat through its mobile app. Sign in, choose a conversation, social, community, or service area, and follow the in-app steps. Actions involving money or external providers require careful review of the recipient, amount, fees, and confirmation before submission.',
+      workflowBullets: ['Email registration includes an email verification step; Google and GitHub sign-in options are also present in the app.', 'Most content and communication features require an internet connection; some message data can be kept locally while a connection is interrupted.', 'Wallet and provider-backed services are completed through their in-app flow; check the displayed terms and status before retrying a transaction.'],
+      resources: 'Profiles, messages, attachments, stories, posts, and activity are user data inside the app. People can request an export from account settings. These product records are not a public developer resource model.',
+      resourceBullets: ['No public message, profile, media, event, or transaction schemas are provided for third-party integrations.', 'Use the in-app export and privacy controls for personal data requests.', 'Do not treat internal mobile-app requests as a supported external API.'],
+      security: 'AfuChat provides account, visibility, messaging, interaction, and safety controls in the app. Device permissions also govern access to features such as the microphone, camera, media library, and notifications. Review the privacy policy and current in-app disclosures; this guide does not make an end-to-end encryption guarantee.',
+      securityBullets: ['Review a recipient and the audience setting before sending or publishing.', 'Never share your password or one-time verification code with another person.', 'Use report, block, and restricted-account controls when you need to manage unwanted interactions.'],
+      availability: 'AfuChat is a production mobile product. Service availability, regional coverage, pricing, and provider-backed features are shown in the app and can change. Public availability of the app does not imply that third-party developer APIs or SDKs are open.',
+      availabilityBullets: ['Status: Production mobile product.', 'Developer access: public API endpoints, SDKs, authorization scopes, and webhook contracts are not published in these docs.', 'Service availability, prices, eligibility, and provider options may vary; review the in-app details before proceeding.'],
+      guideSections: [
+        section(
+          'account-setup',
+          'Create an account and sign in',
+          'From the welcome screen, choose email, Google, or GitHub if the option is available to you. Email sign-up asks for an email address and password, age confirmation, and acceptance of the Terms of Service and Privacy Policy. Verify the email with the six-digit code sent to your inbox before continuing. Existing users should sign in to their current account rather than creating another one.',
+          [
+            'The email sign-up screen requires a password of at least eight characters and confirmation that you are 13 or older.',
+            'If the verification email is missing, check spam or junk folders and use the in-app resend option.',
+            'Forgot Password sends a recovery code to the account email; enter it in the app and choose a new password.',
+            'Never send a password or verification code to support or to another user.',
+          ],
+        ),
+        section(
+          'profile-and-discovery',
+          'Set up your profile and find people',
+          'Complete the profile prompts after creating an account. Use Discover, Contacts, or Search to find people and open profiles. Search and profile visibility depend on the other person’s account and privacy settings; a result not appearing does not necessarily mean the account is unavailable.',
+          [
+            'Use the profile controls to review the information and visibility you share.',
+            'Public group usernames can make a group easier to find and share; confirm the visibility before publishing one.',
+          ],
+        ),
+        section(
+          'messages',
+          'Chats and messages',
+          'Open Chats to continue a conversation or start a new one. Direct and group chats support text plus available photo, video, voice-message, and file attachments. Chat controls can include replies, reactions, message status, and appearance settings. Available controls can differ by message type and conversation.',
+          [
+            'Allow microphone, camera, or media access only when you want to use the corresponding feature.',
+            'If a message is still pending after a connection interruption, check its status before sending it again.',
+            'Temporary Chats can be configured to automatically delete messages after a selected period; check the chat settings before relying on a timer.',
+          ],
+        ),
+        section(
+          'groups-and-channels',
+          'Groups and channels',
+          'Communities separates group conversations from channels. Groups are shared spaces for members to talk together. Channels are one-to-many broadcast spaces where an owner can publish updates to an audience. Create or join them from the Communities area and follow the access and visibility prompts shown for each space.',
+          [
+            'A public group needs an available public username so people can find and share it.',
+            'Channel audiences and group creation limits can depend on the settings and plan shown in the app.',
+            'Review membership and privacy details before sharing information in a community.',
+          ],
+        ),
+        section(
+          'social-content',
+          'Posts, stories, and short videos',
+          'Use the social feed to browse and publish supported text, photo, article, and video content. Stories or moments provide short-lived sharing, while the short-video area is designed for video discovery and viewing. Posts can include interaction tools such as reactions, comments, replies, or mentions when those controls are available.',
+          [
+            'Check the audience and profile visibility settings before publishing.',
+            'Only upload media you have the right to share and avoid including private information about other people without permission.',
+            'Use the report controls to flag content or behavior that appears unsafe or violates the app rules.',
+          ],
+        ),
+        section(
+          'voice-calls',
+          'Voice calls',
+          'Start a voice call from a conversation when the call control is available. AfuChat needs a working network connection and microphone access for calling. If a call does not connect, check the connection, confirm microphone permission in your device settings, and try again.',
+          [
+            'The public product guide describes voice calling; it does not promise call quality on every network or device.',
+            'Do not assume a call is recorded or end-to-end encrypted unless current product disclosures explicitly say so.',
+          ],
+        ),
+        section(
+          'search-and-ai',
+          'Search and AI assistance',
+          'Search is organized into categories so you can look for people and content such as posts, images, videos, channels, events, and other discovery items available in the app. AfuAI and related writing tools can help with questions, suggested replies, rewriting, tone, or transcription in supported flows.',
+          [
+            'Search results depend on the content type, account visibility, and the categories available in your release.',
+            'AI-generated answers and draft text can be incomplete or wrong. Review them before acting on them or sending them to someone.',
+            'Do not submit passwords, payment credentials, private keys, or other highly sensitive information to an AI prompt.',
+          ],
+        ),
+        section(
+          'wallet-and-services',
+          'Wallet and in-app services',
+          'The Apps and Wallet areas bring supported payment and service flows into AfuChat. Depending on what is offered to your account, you may see balance actions, ACoins, transfers, airtime, data bundles, bill payments, ticket bookings, or hotel services. The app displays the available providers and next steps for each flow.',
+          [
+            'Before confirming a payment, verify the recipient or service, amount, fees, and any displayed provider terms.',
+            'Availability, limits, timing, and support options can vary by region and provider; use the in-app status rather than assuming a service is available everywhere.',
+            'If a payment or service request is pending, check its transaction status before submitting it again.',
+            'The in-app support FAQ says ACoins purchases usually appear within about 60 seconds; it advises opening a Payments & ACoins ticket if they are still missing after five minutes.',
+            'The same FAQ says ACoins refund requests are reviewed case by case within seven days of purchase; approval is not automatic.',
+          ],
+        ),
+        section(
+          'notifications',
+          'Notifications and device permissions',
+          'Settings lets you control push notifications for messages, calls, social activity, and payments or orders. You can also group related notifications and use quiet time for a limited period. Your device’s operating-system permission is a separate control: AfuChat cannot show a push alert if notifications are disabled at the device level.',
+          [
+            'If notifications stop, check both AfuChat notification settings and your device notification settings.',
+            'Camera, microphone, and media-library permissions can be changed in the device settings.',
+          ],
+        ),
+        section(
+          'privacy-and-safety',
+          'Privacy, safety, and account controls',
+          'Open Settings → Privacy to review account privacy, profile visibility, messaging, reaction, blocked-user, restricted-account, and data-personalization controls. Temporary Chats are managed from chat settings. Use report tools to flag an account or content that needs review.',
+          [
+            'Privacy settings control specific audiences and interactions; read the setting description before changing it.',
+            'Blocking and restricting are different controls. Choose the one that matches whether you want to stop contact or limit interactions.',
+            'Consult the current Privacy Policy and safety information for formal data-handling and policy details.',
+          ],
+        ),
+        section(
+          'export-data',
+          'Export a copy of your data',
+          'Open Settings → Manage Account → Export My Data. Confirm your identity, select the categories to include, and choose a spreadsheet (XLSX) or structured JSON file. The app prepares the export for saving or sharing on your device. An optional email copy may depend on service configuration and export size.',
+          [
+            'Available categories include profile, messages, posts, activity, and transactions.',
+            'Keep downloaded exports in a secure location; they may contain personal information and conversation history.',
+            'If export fails, retry from a stable connection or open a support ticket with the error details. Never attach your password or one-time code.',
+          ],
+        ),
+        section(
+          'delete-account',
+          'Delete your account',
+          'Account deletion is permanent and should not be used as a routine sign-out. Open Settings → Security → Account closure, then review the consequences, select a reason, confirm the account email and handle, and enter the final confirmation phrase. A deletion request enters a 30-day waiting queue before the deletion is irreversible.',
+          [
+            'The deletion confirmation warns that posts, stories, chats, messages, uploaded media, followers, contacts, and community memberships will be removed.',
+            'The warning also states that remaining ACoins are forfeited and active Premium or Platinum subscriptions are not refunded.',
+            'Export any data you want to keep and review the current Terms and in-app deletion warning before proceeding.',
+            'Contact support before scheduling deletion if you need help or are unsure about a payment or subscription.',
+          ],
+        ),
+        section(
+          'troubleshooting-and-support',
+          'Troubleshooting and support',
+          'For login problems, confirm you are using the account email or sign-in provider you registered with, check your inbox and spam folder, and use the password-reset or resend-code flow. For messages, calls, media, or notifications, check your network and the relevant device permissions. For a payment issue, keep the transaction reference and avoid repeating a request that is still pending.',
+          [
+            'In-app support categories include Account & Login, Payments & ACoins, Messaging, Content & Posts, Safety & Privacy, Technical Issue, and General Enquiry.',
+            'The support screen says an AI assistant drafts initial guidance and a human agent follows up within 2–4 hours during business hours.',
+            'For an ACoins purchase that has not appeared after five minutes, submit a Payments & ACoins ticket and include the transaction reference.',
+            'Include the affected feature, approximate time, device/app version when available, and the steps that led to the issue. Do not include passwords, verification codes, or payment credentials.',
+          ],
+          [
+            { label: 'Open help and support', href: '/help' },
+            { label: 'Email support@afuchat.com', href: 'mailto:support@afuchat.com' },
+            { label: 'Privacy Policy', href: '/legal/privacy' },
+            { label: 'Terms of Service', href: '/legal/terms' },
+          ],
+        ),
+        section(
+          'public-developer-access',
+          'Public developer access',
+          'AfuChat is a production consumer product, but the mobile app’s internal service calls are not a published third-party integration contract. These public documents do not provide external API endpoints, OAuth scopes, request schemas, rate limits, SDK package names, or webhook guarantees. Use only a separately published developer reference if one becomes available.',
+          [
+            'Do not copy credentials or infer a supported integration from mobile-app network traffic or internal source code.',
+            'The app repository is implementation material; it is not a substitute for a versioned public API specification.',
+          ],
+        ),
+      ],
     },
   },
   {
@@ -509,7 +686,7 @@ const architectureCatalog: CatalogItem[] = [
   ['ecosystem', 'AfuChat ecosystem', 'Conceptual view of products and shared infrastructure.'],
   ['product-relationships', 'Product relationships', 'How product areas relate without creating duplicate identities.'],
   ['shared-infrastructure', 'Shared infrastructure', 'Conceptual services that support multiple products.'],
-  ['afuchat', 'AfuChat architecture', 'Conceptual messaging and social application boundaries.'],
+   ['afuchat', 'AfuChat architecture', 'Production user journeys for messaging and social content; internal deployment topology is not public.'],
   ['engagera', 'Engagera architecture', 'Conceptual AI and agent system boundaries.'],
   ['cloud', 'Cloud architecture', 'Conceptual storage and cloud infrastructure boundaries.'],
   ['mail', 'Mail architecture', 'Conceptual email workflow and service boundaries.'],
@@ -654,7 +831,7 @@ function createArchitectureDoc(item: CatalogItem): DeveloperDoc {
     ecosystem: ['Developers and organizations', 'Documentation and future APIs', 'AfuChat product families', 'Shared infrastructure', 'People and teams'],
     'product-relationships': ['AfuChat products', 'Product-owned capabilities', 'Shared infrastructure', 'Connected user experiences'],
     'shared-infrastructure': ['User and organization identity', 'Gateway and shared services', 'Product-owned systems', 'Events and observability'],
-    afuchat: ['AfuChat client', 'Identity and permissions', 'Messaging and social capabilities', 'Real-time delivery concepts'],
+    afuchat: ['AfuChat mobile app', 'Account and privacy settings', 'Chats, groups, and channels', 'Social content and in-app services'],
     engagera: ['Engagera experience', 'Agent orchestration concepts', 'Authorized tools and services', 'User-facing result'],
     cloud: ['Developer or product client', 'Access and permissions', 'Cloud storage concepts', 'File and media delivery'],
     mail: ['Application workflow', 'Mail product concepts', 'Delivery and status concepts', 'Notifications and records'],
@@ -697,15 +874,15 @@ function createArchitectureDoc(item: CatalogItem): DeveloperDoc {
 const overviewDoc: DeveloperDoc = {
   title: 'Overview',
   href: `${DOCS_ROOT}/overview`,
-  description: 'A guide to the AfuChat developer ecosystem, its product families, and the status of technical references.',
+  description: 'Guides to AfuChat products, current user-facing features, and published developer references.',
   group: 'Start here',
   status: 'Conceptual',
   breadcrumbs: ['Start here', 'Overview'],
   illustration: '/assets/developer-docs/platform-map-clean.png',
   sections: [
-    section('ecosystem', 'The ecosystem', 'AfuChat Developers is the technical knowledge and future integration platform for AfuChat Technologies Limited. It organizes product concepts, shared infrastructure, API families, SDK plans, and integration guides.'),
-    section('how-to-use', 'How to use these docs', 'Start with a product or guide to understand the intended capability. Use API and SDK pages for planning only until they are marked available and provide a verified technical contract.'),
-    section('availability', 'Availability labels', 'Coming soon means public availability is not confirmed. Conceptual marks architecture or general technical guidance that should not be read as a live implementation.', ['No production endpoints, credentials, packages, pricing, dates, provider agreements, or coverage claims are invented.']),
+    section('ecosystem', 'The ecosystem', 'AfuChat is a production mobile product. These public docs explain its current user-facing features and clearly separate them from third-party developer integrations, which must have their own published contract.'),
+    section('how-to-use', 'How to use these docs', 'Start with a product guide to learn how the app works. Use API, SDK, and integration pages only when they provide an explicitly published technical contract; a production app does not automatically expose a public API.'),
+    section('availability', 'Availability labels', 'Production describes a released user-facing product. Coming soon means the specific developer reference or service is not confirmed for public use. Conceptual marks planning material, not a live implementation.', ['Do not infer endpoints, credentials, packages, pricing, launch dates, provider agreements, or geographic coverage from a product page.']),
     section('payments', 'Payments model', 'Payments is the single product home for payment processing, balances, funding, transfers, transactions, commerce, bills and utilities, and travel booking. Travel bookings are paid from the user’s existing AfuChat balance at booking time.'),
   ],
 };
@@ -745,14 +922,14 @@ function createCategoryDoc(
         'overview',
         `About ${title}`,
         isProductCategory
-          ? 'Explore the AfuChat product family. Each product brief summarizes its purpose, listed capabilities, integration direction, and current documentation status.'
+          ? 'Explore the AfuChat product family. Product guides explain user-facing capabilities and workflows; developer API availability is stated separately.'
           : description,
       ),
       section(
         'directory',
         `${title} directory`,
         isProductCategory
-          ? `Browse all ${entries.length} products. Open a brief for the product’s purpose, key capabilities, and developer-documentation status.`
+          ? `Browse all ${entries.length} products. Open a guide for its purpose, current capabilities, practical workflows, and any separate developer-reference status.`
           : `Browse the ${entries.length} documentation pages in this collection. Each entry describes an intended capability and its current documentation status.`,
         entries.map((entry) => entry.title),
       ),
@@ -760,7 +937,7 @@ function createCategoryDoc(
         'availability',
         'Availability and accuracy',
         isProductCategory
-          ? 'Product pages are planning references, not production commitments. Follow each page’s status and use only verified technical contracts when published.'
+          ? 'A product can be in production while its public APIs or SDKs remain unpublished. Follow each page’s product and developer-access status separately.'
           : 'A category page is an index, not a production commitment. Follow the status on each page and use only verified technical contracts when they are published.',
         ['No production endpoint, package, credential, launch date, pricing, coverage, or provider agreement is implied.'],
       ),

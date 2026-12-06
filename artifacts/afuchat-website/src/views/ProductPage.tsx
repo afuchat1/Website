@@ -1,7 +1,7 @@
 'use client';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { Images, LayoutGrid, MessageCircle, Phone, Users } from 'lucide-react';
+import { ArrowRight, Images, LayoutGrid, MessageCircle, Phone, Users } from 'lucide-react';
 import { AFUCHAT_ORIGIN_LOGO, PRODUCT_DATA } from '@/data/products';
 import { illSecEcosystem } from '@/data/illustrations';
 import Footer from '@/components/layout/Footer';
@@ -60,6 +60,24 @@ export default function ProductPage({ id }: { id: string }) {
                   <span key={f} className="px-3 py-1.5 rounded-full text-xs font-semibold text-white/70 bg-white/8">{f}</span>
                 ))}
               </div>
+              {isAfuChat && (
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <Link
+                    href="/developers/docs/products/afuchat"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1F95FF] px-5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                  >
+                    Read the AfuChat product guide
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                  <a
+                    href="mailto:support@afuchat.com"
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1F95FF] transition-colors hover:underline hover:underline-offset-4"
+                  >
+                    Get product support
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </a>
+                </div>
+              )}
             </div>
             <div className="order-1 lg:order-2 flex justify-center">
               <motion.div
