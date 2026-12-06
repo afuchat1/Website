@@ -48,3 +48,12 @@
     min-width: 620px;
   }
 }
+
+@media (prefers-color-scheme: light) {
+  .caption { color: #0f172a; }
+  .caption span:last-child, .note { color: #64748b; }
+  .canvas { scrollbar-color: #cbd5e1 transparent; }
+  .canvas svg rect { fill: #ffffff !important; stroke: #cbd5e1 !important; }
+  .canvas svg > g:first-of-type rect { fill: #eff6ff !important; stroke: #0b6dcc !important; }
+  .canvas svg text { fill: #334155 !important; }
+}

@@ -6,6 +6,7 @@
   --docs-muted: #93a2b8;
   --docs-accent: #1f95ff;
   --docs-accent-secondary: #6c63ff;
+  color-scheme: dark;
   min-height: 100dvh;
   overflow-x: clip;
   background: var(--docs-bg);
@@ -320,4 +321,73 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .docs *, .docs *::before, .docs *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+@media (prefers-color-scheme: light) {
+  .docs {
+    --docs-bg: #f8fafc;
+    --docs-panel: #ffffff;
+    --docs-text: #0f172a;
+    --docs-soft: #334155;
+    --docs-muted: #64748b;
+    --docs-accent: #0b6dcc;
+    --docs-accent-secondary: #5b4fce;
+    color-scheme: light;
+  }
+
+  .searchField { border-color: #cbd5e1; background: #ffffff; }
+  .searchField:focus-within { border-color: #0b6dcc; background: #ffffff; }
+  .searchField input::placeholder { color: #64748b; }
+  .searchShortcut { background: #f1f5f9; color: #475569; }
+  .clearSearch { color: #64748b; }
+  .clearSearch:hover { color: #0f172a; background: #f1f5f9; }
+  .searchSuggestions { border: 1px solid #e2e8f0; background: #ffffff; box-shadow: 0 18px 44px rgba(15, 23, 42, .14); }
+  .suggestionHeading, .searchResultCopy > span { color: #64748b; }
+  .searchResult { color: #475569; }
+  .searchResult > svg, .searchResultGroup { color: #64748b; }
+  .searchResult:hover, .searchResultActive { background: #f1f5f9; }
+  .noResults { color: #475569; }
+
+  .sidebar { scrollbar-color: #cbd5e1 transparent; }
+  .backHome { color: #475569; }
+  .navCategoryToggle { color: #1e293b; }
+  .navCategoryToggle:hover, .navCategoryToggleExpanded { color: #0f172a; background: #f1f5f9; }
+  .navCategoryToggle svg, .navSubgroupToggle svg { color: #64748b; }
+  .navSubgroupToggle { color: #475569; }
+  .navSubgroupToggle:hover, .navSubgroupToggleExpanded { color: #0f172a; }
+  .navLink { color: #475569; }
+  .navLink:hover { color: #0f172a; }
+  .navLinkActive { color: #0b5cad; }
+
+  .breadcrumbs { color: #64748b; }
+  .breadcrumbs > span { color: #334155; }
+  .crumbSlash { color: #94a3b8; }
+  .productTagline { color: #334155; }
+  .articleDescription { color: #475569; }
+  .articleSection h2 { color: #0f172a; }
+  .articleSection p, .articleBullets { color: #334155; }
+  .pageNavLink { color: #475569; }
+  .pageNavLink > span { color: #64748b; }
+  .pageNavLink strong { color: #0f172a; }
+  .toc > p { color: #334155; }
+  .toc a { color: #64748b; }
+  .toc a:hover, .toc a.tocLinkActive { color: #0f172a; }
+
+  .homeDescription { color: #475569; }
+  .searchHint { color: #64748b; }
+  .searchHint kbd { color: #475569; }
+  .entryPoints h2, .featured h2 { color: #0f172a; }
+  .entryPointList strong, .featuredText strong { color: #1e293b; }
+  .entryPointList span, .featuredText > span { color: #475569; }
+  .entryPointList svg, .featuredArrow { color: #64748b; }
+  .entryPointList > a:hover strong, .featuredItem:hover .featuredText strong { color: #0f172a; }
+
+  @media (max-width: 760px) {
+    .sidebar { background: #ffffff; }
+    .mobileScrim { background: rgba(15, 23, 42, .34); }
+    .mobileNavToggle { border-color: #cbd5e1; color: #334155; }
+  }
+
+  /* Keep the shared company footer legible and on-brand in the light docs view. */
+  .docs :global(footer) { background: #040c1e; }
 }
