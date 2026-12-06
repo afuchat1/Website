@@ -43,7 +43,11 @@ function ReviewCard({ review }: { review: TrustpilotReview }) {
         </div>
         <Stars rating={review.rating} />
       </div>
-      {review.quote && <p className="text-white/55 text-sm leading-relaxed">{review.quote}</p>}
+      {review.quote && (
+        <blockquote className="text-white/55 text-sm leading-relaxed">
+          <q>{review.quote}</q>
+        </blockquote>
+      )}
     </div>
   );
 }

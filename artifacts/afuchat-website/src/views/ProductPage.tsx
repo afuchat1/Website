@@ -53,7 +53,7 @@ export default function ProductPage({ id }: { id: string }) {
               {!isAfuChat && <Icon className="hidden sm:block w-8 h-8 mb-6" style={{ color: product.color }} />}
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-1 tracking-tight">{product.name}</h1>
               <p className="text-[11px] uppercase tracking-widest font-bold text-white/30 mb-4">{product.category}</p>
-              <p className="text-white/65 text-lg sm:text-xl font-semibold mb-4 leading-snug">{product.tagline}</p>
+              <p className="text-white/65 text-lg sm:text-xl font-semibold mb-4 leading-snug"><q>{product.tagline}</q></p>
               <p className="text-white/55 text-base sm:text-lg leading-relaxed mb-8 max-w-md">{product.description}</p>
               <div className="flex flex-wrap gap-2 mb-8">
                 {product.features.map(f => (

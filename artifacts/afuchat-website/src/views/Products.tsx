@@ -46,7 +46,7 @@ export default function Products() {
                       <p className="text-white/38 text-xs">{p.category}</p>
                     </div>
                   </div>
-                  <p className="text-white/65 text-xs font-semibold mb-2 leading-snug">{p.tagline}</p>
+                  <p className="text-white/65 text-xs font-semibold mb-2 leading-snug"><q>{p.tagline}</q></p>
                   <p className="text-white/40 text-xs leading-relaxed line-clamp-3">{p.description}</p>
                 </div>
               </Link>

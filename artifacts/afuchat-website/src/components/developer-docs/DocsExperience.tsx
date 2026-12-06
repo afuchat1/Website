@@ -494,7 +494,7 @@ export default function DocsExperience({
                     <h1>{current.title}</h1>
                   </div>
                 ) : <h1>{current.pageTitle ?? current.title}</h1>}
-                {current.tagline && <p className={styles.productTagline}>{current.tagline}</p>}
+                {current.tagline && <p className={styles.productTagline}><q>{current.tagline}</q></p>}
                 {showProductAvailability && (
                   <p className={styles.productStatus}><span aria-hidden="true" />Coming soon</p>
                 )}

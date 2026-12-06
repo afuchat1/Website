@@ -63,12 +63,9 @@ export const TRUSTPILOT_REVIEWS: TrustpilotReview[] = [
   },
 ];
 
-// Keep only substantive review text in the UI. Trustpilot still reports all
-// five reviews in TRUSTPILOT_SUMMARY; short headline-only comments stay out of
-// the review cards and structured review list.
-const MIN_REVIEW_WORDS = 15;
+// Only display comments that include actual review text. Trustpilot still
+// reports all five reviews in TRUSTPILOT_SUMMARY; headline-only entries stay out.
 export const TRUSTPILOT_DISPLAY_REVIEWS = TRUSTPILOT_REVIEWS.filter((review) => {
   const quote = review.quote?.trim();
-  if (!quote) return false;
-  return quote.split(/\s+/).length >= MIN_REVIEW_WORDS;
+  return Boolean(quote);
 });
