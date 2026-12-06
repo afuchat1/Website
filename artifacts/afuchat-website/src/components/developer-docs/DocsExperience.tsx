@@ -496,7 +496,10 @@ export default function DocsExperience({
                 ) : <h1>{current.pageTitle ?? current.title}</h1>}
                 {current.tagline && <p className={styles.productTagline}><q>{current.tagline}</q></p>}
                 {showProductAvailability && (
-                  <p className={styles.productStatus}><span aria-hidden="true" />Coming soon</p>
+                  <p className={styles.productStatus}>
+                    <ArrowRight className={styles.productStatusArrow} size={16} aria-hidden="true" />
+                    <span>Docs status: Coming soon</span>
+                  </p>
                 )}
                 <p className={styles.articleDescription}>{current.description}</p>
               </header>
@@ -532,7 +535,8 @@ export default function DocsExperience({
                                 <strong className={styles.productDirectoryTitle}>{item.title}</strong>
                                 {item.status && (
                                   <span className={styles.productDirectoryStatus}>
-                                    <span aria-hidden="true" />Docs {item.status.toLowerCase()}
+                                    <ArrowRight size={13} aria-hidden="true" />
+                                    Docs status: {item.status}
                                   </span>
                                 )}
                               </span>
@@ -551,8 +555,26 @@ export default function DocsExperience({
                     ) : section.bullets && section.bullets.length > 0 && (
                       <ul className={styles.articleBullets}>
                         {section.bullets.map((bullet, index) => (
-                          <li key={`${section.id}-${index}`}>
-                            {isProductsIndex && section.id === 'availability'
+                          <li
+                            key={`${section.id}-${index}`}
+                            className={/^(Owner|Owning product|Status):/i.test(bullet)
+                              ? styles.articleMetadataBullet
+                              : undefined}
+                          >
+                            {/^(Owner|Owning product|Status):/i.test(bullet) ? (
+                              <>
+                                <ArrowRight className={styles.articleMetadataArrow} size={15} aria-hidden="true" />
+                                <span>
+                                  <strong className={styles.articleMetadataLabel}>
+                                    {bullet.slice(0, bullet.indexOf(':'))}
+                                  </strong>
+                                  {' '}
+                                  <span className={/^Status:/i.test(bullet) ? styles.articleMetadataStatusValue : undefined}>
+                                    {bullet.slice(bullet.indexOf(':') + 1).trim()}
+                                  </span>
+                                </span>
+                              </>
+                            ) : isProductsIndex && section.id === 'availability'
                               ? <strong className={styles.productAvailabilityBullet}>{bullet}</strong>
                               : bullet}
                           </li>
