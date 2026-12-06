@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Footer from '@/components/layout/Footer';
+import { AFUCHAT_GUIDE_GROUPS } from '@/data/afuchat-guide-plans';
 import { illSecDeveloper } from '@/data/illustrations';
 import ConceptDiagram from './ConceptDiagram';
 import { SDKLogoDirectory, TechStackMark } from './TechStackMark';
@@ -36,6 +37,7 @@ export type DocsArticle = {
     title: string;
     body: string;
     bullets?: string[];
+    steps?: string[];
     links?: { label: string; href: string }[];
   }>;
   illustration?: string;
@@ -73,7 +75,7 @@ type DocsNavigationCategory = {
 
 const DOCS_NAVIGATION_CATEGORIES: Omit<DocsNavigationCategory, 'sections'>[] = [
   { title: 'Start here', sectionTitles: ['Start here'] },
-  { title: 'Products', sectionTitles: ['Products'] },
+  { title: 'Products', sectionTitles: ['Products', ...AFUCHAT_GUIDE_GROUPS.map((group) => group.navTitle)] },
   { title: 'Build', sectionTitles: ['APIs', 'SDKs', 'Integrations', 'Guides'] },
   { title: 'Platform', sectionTitles: ['Architecture', 'Infrastructure', 'Technologies'] },
   { title: 'Updates', sectionTitles: ['Updates'] },
@@ -543,6 +545,13 @@ export default function DocsExperience({
                     ) : <p>{section.body}</p>}
                     {section.id === 'diagram' && section.bullets && (
                       <ConceptDiagram title={current.title} steps={section.bullets} />
+                    )}
+                    {section.steps && section.steps.length > 0 && (
+                      <ol className={styles.articleSteps}>
+                        {section.steps.map((step, index) => (
+                          <li key={`${section.id}-step-${index}`}>{step}</li>
+                        ))}
+                      </ol>
                     )}
                     {isProductsIndex && section.id === 'directory' ? (
                       <div className={styles.productDirectory} aria-label="AfuChat products">

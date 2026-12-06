@@ -64,16 +64,18 @@ const navSections: DocsSectionGroup[] = DOC_NAV_SECTIONS.map((group) => ({
     href: doc.href,
     status: doc.status,
     description: doc.description,
-    searchText: doc.sections.map((section) => `${section.title} ${section.body} ${(section.bullets ?? []).join(' ')}`).join(' '),
+    searchText: doc.sections.map((section) =>
+      `${section.title} ${section.body} ${(section.bullets ?? []).join(' ')} ${(section.steps ?? []).join(' ')}`,
+    ).join(' '),
   })),
 }));
 
 const featured: DocsFeaturedItem[] = [
   'overview',
+  'products/afuchat',
+  'products/afuchat/getting-started',
+  'products/afuchat/messaging',
   'products/payments',
-  'apis/payments',
-  'guides/travel-booking',
-  'architecture/travel-booking-payments',
   'updates',
 ].flatMap((slug) => {
   const doc = DEVELOPER_DOCS.find((entry) => entry.href === `${DEVELOPER_DOCS_HOME}/${slug}`);

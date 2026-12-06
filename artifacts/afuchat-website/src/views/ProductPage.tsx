@@ -66,7 +66,7 @@ export default function ProductPage({ id }: { id: string }) {
                     href="/developers/docs/products/afuchat"
                     className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1F95FF] px-5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
                   >
-                    Read the AfuChat product guide
+                    Explore AfuChat platform docs
                     <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                   <a
