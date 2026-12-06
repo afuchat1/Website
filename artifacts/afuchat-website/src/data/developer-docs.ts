@@ -48,6 +48,13 @@ type ProductDocDetails = {
 
 const DOCS_ROOT = '/developers/docs';
 const toHref = (group: string, slug: string) => `${DOCS_ROOT}/${group}/${slug}`;
+const productDocIllustrations: Record<string, string> = {
+  engagera: '/illustrations/docs/afuai.webp',
+  afucloud: '/illustrations/docs/afucloud.webp',
+  afumail: '/illustrations/docs/afumail.webp',
+  afumovies: '/illustrations/docs/afumovies.webp',
+  afumall: '/illustrations/docs/afumall.webp',
+};
 
 function section(id: string, title: string, body: string, bullets?: string[]): DocsSection {
   return { id, title, body, ...(bullets ? { bullets } : {}) };
@@ -66,7 +73,9 @@ function createProductDoc(item: CatalogItem): DeveloperDoc {
   const capabilities = details.capabilities ?? marketingProduct?.features ?? item.capabilities ?? [];
   const illustration = item.slug === 'afuchat'
     ? '/assets/developer-docs/platform-map-clean.png'
-    : marketingProduct?.illustration;
+    : marketingProduct
+      ? productDocIllustrations[marketingProduct.id] ?? marketingProduct.illustration
+      : undefined;
   const illustrationAlt = item.slug === 'afuchat'
     ? 'AfuChat ecosystem and infrastructure diagram'
     : marketingProduct ? `${marketingProduct.name} product illustration` : undefined;

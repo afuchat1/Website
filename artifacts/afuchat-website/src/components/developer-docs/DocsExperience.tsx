@@ -501,7 +501,7 @@ export default function DocsExperience({
                 <ImageWithFallback
                   src={current.illustration}
                   alt={current.illustrationAlt ?? ''}
-                  className={current.href.startsWith(`${homeHref}/products/`) ? styles.productIllustration : undefined}
+                  className={current.illustration.startsWith('/illustrations/docs/') ? styles.productIllustration : undefined}
                 />
               )}
               <div className={styles.articleBody}>

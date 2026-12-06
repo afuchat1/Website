@@ -209,6 +209,7 @@
 .productStatus span { width: 6px; height: 6px; border-radius: 50%; background: var(--docs-accent); }
 .articleDescription { max-width: 680px; margin: 16px 0 0; color: rgba(255, 255, 255, .62); font-size: 18px; line-height: 1.7; }
 .illustration { display: block; width: 100%; max-height: 390px; margin: 22px auto 8px; object-fit: contain; border: 0; background: transparent; }
+.productIllustration { width: auto; max-width: min(100%, 380px); max-height: 280px; margin: 20px auto 0; }
 .articleBody { padding-top: 2px; }
 .articleSection { padding-top: 35px; scroll-margin-top: 30px; }
 .articleSection h2 { margin: 0 0 13px; color: #f8fafc; font-size: 26px; font-weight: 700; letter-spacing: -.03em; }
@@ -292,7 +293,7 @@
   .article { margin-top: 33px; }
   .articleHeader h1 { font-size: clamp(38px, 10vw, 48px); }
   .articleDescription { font-size: 16px; }
-  .productIllustration { margin-top: 0; margin-bottom: -24px; }
+  .productIllustration { max-width: min(100%, 420px); max-height: 320px; margin-top: 12px; }
   .articleSection { padding-top: 28px; }
   .articleSection h2 { font-size: 23px; }
   .articleSection p, .articleBullets { font-size: 15px; }
