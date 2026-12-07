@@ -87,6 +87,7 @@ function createProductDoc(item: CatalogItem): DeveloperDoc {
   const details = item.details ?? {};
   const isPayments = item.slug === 'payments';
   const isAfuChat = item.slug === 'afuchat';
+  const isEngagera = item.slug === 'engagera';
   const title = isPayments ? 'Payments' : item.title;
   const pageTitle = item.pageTitle ?? marketingProduct?.name ?? title;
   const tagline = marketingProduct?.tagline;
@@ -108,7 +109,7 @@ function createProductDoc(item: CatalogItem): DeveloperDoc {
     href: toHref('products', item.slug),
     description,
     group: 'Products',
-    status: isAfuChat ? 'Production' : 'Coming soon',
+    status: isAfuChat || isEngagera ? 'Production' : 'Coming soon',
     breadcrumbs: ['Products', title],
     ...(illustration ? { illustration } : {}),
     ...(illustrationAlt ? { illustrationAlt } : {}),
@@ -373,20 +374,35 @@ const productCatalog: CatalogItem[] = [
     slug: 'engagera',
     title: 'Engagera',
     pageTitle: 'Engagera by AfuChat',
-    description: 'Engagera by AfuChat is the ecosystem’s AI product and assistant experience.',
+    description: 'Engagera combines AI chat, live web search, image generation, and code execution in its user-facing product.',
     capabilities: ['AI-assisted experiences', 'Context-aware interactions', 'Agent and automation concepts', 'Responsible integration patterns'],
     marketingProductId: 'engagera',
     details: {
-      overview: 'Engagera by AfuChat is the ecosystem’s AI assistant experience. The product listing highlights contextual help, automated workflows, and voice recognition; developer integrations remain conceptual.',
-      overviewBullets: ['Public product features: Contextual Help, Automated Workflows, and Voice Recognition.', 'No model, agent runtime, or production API contract is specified.'],
-      capabilities: ['Contextual assistance.', 'Automated workflow concepts.', 'Voice recognition.'],
-      capabilitiesDescription: 'These are product-level features; supported models, tools, languages, and limits are not published.',
-      workflows: 'Engagera is positioned as a context-aware assistant that can support people and workflows. The exact conversation, tool-use, and automation lifecycle is not documented.',
-      workflowBullets: ['No prompt format, tool schema, or execution guarantee is published.', 'Do not assume an agent can access a product or external service without explicit authorization.'],
-      resources: 'No prompt, conversation, agent, tool, audio, or workflow schemas are published.',
-      resourceBullets: ['Model identifiers, limits, events, and retention rules are not specified.', 'No production endpoint or SDK package is provided.'],
-      security: 'AI and voice integrations need clear consent and data-handling boundaries. The developer documentation does not specify data retention, model training, or permission scopes.',
-      securityBullets: ['Do not send sensitive content to an unverified endpoint.', 'Do not infer access to user data or external tools.'],
+      overview: 'Engagera is AfuChat Technologies Limited’s AI product. Its published TypeScript SDK supports AI chat completions, streaming, and optional AfuBot live web crawling.',
+      overviewBullets: ['The product page lists AI chat, live web search, image generation, and code execution.', 'The official TypeScript package is published as @afuchat1/engagera.'],
+      capabilities: ['AI chat completions.', 'AfuBot live web crawling and source results.', 'Streaming text, source, completion, and error events.'],
+      capabilitiesDescription: 'The public SDK reference describes the supported chat and search methods, typed results, model identifiers, and runtime support.',
+      workflows: 'Initialize the SDK with an API key, then use client.chat.create for a complete response or client.chat.stream for streamed events. Set useAfuBot: true when a chat request should include live web crawling, or call client.afubot.search directly.',
+      workflowBullets: ['The SDK supports multi-turn messages.', 'Live web crawling is opt-in for chat requests.'],
+      resources: 'The SDK package documents chat messages, search results, sources, usage, and stream events with TypeScript types.',
+      resourceBullets: ['Read the package README for the current method signatures and response fields.', 'Direct HTTP endpoint details are not separately specified in this website’s API reference.'],
+      security: 'The SDK requires an API key. Keep credentials in a trusted server-side environment and follow the package documentation for current access and configuration details.',
+      securityBullets: ['Never commit or expose API keys in public repositories or browser bundles.', 'API calls through the SDK are separate from Engagera platform memories, settings, documents, and conversation history.'],
+      availability: 'The Engagera product and its official TypeScript SDK are publicly available. The package page is the source for the current release and full developer reference.',
+      availabilityBullets: ['Status: Production.', 'The published SDK is @afuchat1/engagera.'],
+      guideSections: [
+        section(
+          'official-sdk',
+          'Official SDK and source',
+          'Use the package README for installation, configuration, supported methods, model identifiers, response types, and runtime support.',
+          undefined,
+          [
+            { label: 'Engagera SDK on npm', href: 'https://www.npmjs.com/package/@afuchat1/engagera' },
+            { label: 'Engagera SDK source', href: 'https://github.com/afuchat1/sdk' },
+            { label: 'Open Engagera', href: 'https://engagera.afuchat.com' },
+          ],
+        ),
+      ],
     },
   },
   {
@@ -691,7 +707,7 @@ const apiCatalog: CatalogItem[] = [
   { slug: 'messaging', title: 'Messaging API', description: 'Messaging workflows and conversation concepts.', owner: 'AfuChat' },
   { slug: 'communication', title: 'Communication API', description: 'Cross-channel communication concepts.', owner: 'AfuChat' },
   { slug: 'real-time', title: 'Real-Time API', description: 'Real-time delivery concepts, including WebSockets and server-sent events.', owner: 'Shared infrastructure' },
-  { slug: 'ai', title: 'AI API', description: 'AI product integration concepts for Engagera by AfuChat.', owner: 'Engagera' },
+  { slug: 'ai', title: 'Engagera AI API', description: 'Engagera AI chat and live web search methods exposed through the official TypeScript SDK.', owner: 'Engagera' },
   { slug: 'agents', title: 'Agents API', description: 'Agent and automation integration concepts.', owner: 'Engagera' },
   { slug: 'payments', title: 'Payments API', description: 'The unified API family for balances, funding, transfers, transactions, merchants, QR payments, refunds, bills, and booking payments.', owner: 'Payments' },
   { slug: 'bills-utilities', title: 'Bills and Utilities API', description: 'Utility payment concepts organized under the unified Payments API family.', owner: 'Payments' },
@@ -729,8 +745,10 @@ const sdkCatalog: CatalogItem[] = [
   ['go', 'Go'], ['ruby', 'Ruby'], ['dotnet-csharp', '.NET / C#'], ['rust', 'Rust'],
 ].map(([slug, title]) => ({
   slug,
-  title: `${title} SDK`,
-  description: `SDK planning notes for developers building with ${title}. No published package or version is confirmed.`,
+  title: slug === 'typescript' ? 'Engagera TypeScript SDK' : `${title} SDK`,
+  description: slug === 'typescript'
+    ? 'Published TypeScript SDK for Engagera AI chat, streaming, and optional AfuBot live web crawling.'
+    : `SDK planning notes for developers building with ${title}. No published package or version is confirmed for this language reference.`,
   owner: 'Developer platform',
 }));
 
@@ -835,14 +853,58 @@ const infrastructureCatalog: CatalogItem[] = [
 function createApiDoc(item: CatalogItem): DeveloperDoc {
   const owner = item.owner ?? 'Shared infrastructure';
   const paymentApi = item.slug === 'payments';
+  const engageraAiApi = item.slug === 'ai';
   return {
     title: item.title,
     href: toHref('apis', item.slug),
     description: item.description,
     group: 'APIs',
-    status: 'Coming soon',
+    status: engageraAiApi ? 'Production' : 'Coming soon',
     breadcrumbs: ['APIs', item.title],
-    sections: [
+    sections: engageraAiApi ? [
+      section(
+        'purpose',
+        'Purpose and ownership',
+        'Engagera’s supported developer interface is the official TypeScript SDK. It exposes AI chat completions, streaming, and optional AfuBot live web crawling.',
+        ['Owner: Engagera', 'Status: Production.'],
+      ),
+      section(
+        'workflows',
+        'Supported workflows',
+        'Initialize the SDK with an API key and use client.chat.create for a complete response, client.chat.stream for streamed events, or client.afubot.search for a standalone live web search.',
+        ['Set useAfuBot: true to add live crawling to a chat request.', 'Use the package README for exact options, model IDs, event types, and response fields.'],
+      ),
+      section(
+        'resources',
+        'Methods and response types',
+        'The SDK README documents message types, search sources, chat responses, stream events, errors, and usage information. This website does not publish a separate raw HTTP endpoint specification.',
+        undefined,
+        [{ label: 'Read the Engagera SDK reference', href: 'https://www.npmjs.com/package/@afuchat1/engagera' }],
+      ),
+      section(
+        'security',
+        'Authentication and security',
+        'The SDK client requires an API key. Store it in a trusted environment and do not expose it in a browser bundle, public repository, or client-side application.',
+        ['API calls through the SDK are separate from Engagera platform memories, settings, documents, and conversation history.'],
+      ),
+      section(
+        'related',
+        'Related documentation',
+        'The product guide explains Engagera’s user-facing capabilities. The package reference is the technical source for current SDK usage.',
+        undefined,
+        [
+          { label: 'Engagera product guide', href: `${DOCS_ROOT}/products/engagera` },
+          { label: 'Engagera SDK on npm', href: 'https://www.npmjs.com/package/@afuchat1/engagera' },
+          { label: 'Engagera SDK source', href: 'https://github.com/afuchat1/sdk' },
+        ],
+      ),
+      section(
+        'availability',
+        'Availability',
+        'Engagera’s official SDK is publicly available. The npm package page is the source of truth for the current release and complete developer reference.',
+        ['The published package is @afuchat1/engagera.'],
+      ),
+    ] : [
       section('purpose', 'Purpose and ownership', `${item.description} This category is assigned to ${owner}; it is a documentation grouping, not a published API contract.`, ['Owner: ' + owner, 'Status: Coming soon.']),
       section('workflows', 'Intended workflows', 'The API family is intended to organize related developer workflows. Exact operations, request methods, parameters, and response bodies have not been published.', paymentApi ? ['Payment processing, balances, funding, transfers, transactions, merchant and QR payment concepts, refunds, bills, and travel bookings belong to Payments.', 'Do not split out Wallet, ACoin, Merchant, or QR Payments API identities.', 'Travel bookings use the user’s existing AfuChat payment balance at booking time.'] : ['Use this page to understand intended boundaries only.', 'Wait for a verified reference before building a production integration.']),
       section('resources', 'Conceptual resources and events', 'Resource names, fields, identifiers, event names, payloads, delivery guarantees, and retention periods are not specified. Do not infer schemas from this overview.', ['No production HTTP endpoints or methods are listed.', 'No credentials, request examples, or response examples are invented.']),
@@ -855,14 +917,50 @@ function createApiDoc(item: CatalogItem): DeveloperDoc {
 
 function createSdkDoc(item: CatalogItem): DeveloperDoc {
   const sdkName = item.title.replace(/ SDK$/, '');
+  const engageraSdk = item.slug === 'typescript';
   return {
     title: item.title,
     href: toHref('sdks', item.slug),
     description: item.description,
     group: 'SDKs',
-    status: 'Coming soon',
+    status: engageraSdk ? 'Production' : 'Coming soon',
     breadcrumbs: ['SDKs', item.title],
-    sections: [
+    sections: engageraSdk ? [
+      section(
+        'overview',
+        'Overview',
+        'The official TypeScript SDK for Engagera is published as @afuchat1/engagera. It exposes chat completions, streamed chat events, and AfuBot live web search.',
+        ['Status: Production.', 'The npm package page contains the current release and complete reference.'],
+        [{ label: 'Open the Engagera package on npm', href: 'https://www.npmjs.com/package/@afuchat1/engagera' }],
+      ),
+      section(
+        'capabilities',
+        'Supported capabilities',
+        'Use client.chat.create for non-streaming responses, client.chat.stream for text and status events, and client.afubot.search for live web crawling.',
+        ['Install with npm install @afuchat1/engagera.', 'The SDK README documents supported models, TypeScript types, and runtime support.'],
+      ),
+      section(
+        'authentication',
+        'Authentication and key handling',
+        'The SDK client is initialized with an API key. Keep the key in a trusted server-side environment and do not ship it in a public browser bundle.',
+      ),
+      section(
+        'related',
+        'Package and source',
+        'For the full method reference, installation instructions, configuration options, and release history, use the official package documentation.',
+        undefined,
+        [
+          { label: 'Engagera SDK on npm', href: 'https://www.npmjs.com/package/@afuchat1/engagera' },
+          { label: 'Engagera SDK source', href: 'https://github.com/afuchat1/sdk' },
+          { label: 'Engagera product guide', href: `${DOCS_ROOT}/products/engagera` },
+        ],
+      ),
+      section(
+        'availability',
+        'Availability',
+        'The Engagera TypeScript SDK is published. This page covers the verified integration boundary; other product and language SDK pages retain their own availability status.',
+      ),
+    ] : [
       section('overview', 'Overview', `${item.description} This page outlines the intended developer audience and planning considerations only.`),
       section('capabilities', 'Intended capabilities', `A future ${sdkName} SDK reference may describe supported products, initialization, resource helpers, and error handling after packages and contracts are published.`, ['No package name or version is confirmed.', 'No installation command is provided.']),
       section('authentication', 'Authentication considerations', 'Authentication should follow the official product’s authorization model and keep credentials out of client bundles. Exact flows and supported scopes are not yet documented.'),
@@ -1052,9 +1150,9 @@ function createCategoryDoc(
 }
 
 const categoryDocs: DeveloperDoc[] = [
-  createCategoryDoc('Products', 'products', 'Products', 'Product documentation for the AfuChat ecosystem.', productCatalog, 'Coming soon'),
-  createCategoryDoc('APIs', 'apis', 'APIs', 'API families organized by the products and shared capabilities that own them.', apiCatalog, 'Coming soon'),
-  createCategoryDoc('SDKs', 'sdks', 'SDKs', 'Language-specific SDK plans for future AfuChat integrations.', sdkCatalog, 'Coming soon'),
+  createCategoryDoc('Products', 'products', 'Products', 'Product documentation for the AfuChat ecosystem.', productCatalog, 'Production'),
+  createCategoryDoc('APIs', 'apis', 'APIs', 'Engagera’s AI chat and live search API is available through its official SDK; other API pages state their status individually.', apiCatalog, 'Production'),
+  createCategoryDoc('SDKs', 'sdks', 'SDKs', 'The Engagera TypeScript SDK is published; other product and language SDK pages state availability individually.', sdkCatalog, 'Production'),
   createCategoryDoc('Infrastructure', 'infrastructure', 'Infrastructure', 'Shared capabilities that support multiple products across the ecosystem.', infrastructureCatalog),
   createCategoryDoc('Technologies', 'technologies', 'Technologies', 'Technical references for protocols, architecture patterns, and secure integration practices.', technologyCatalog),
   createCategoryDoc('Integrations', 'integrations', 'Integrations', 'Conceptual and future connections between AfuChat products, developer applications, and external services.', integrationCatalog, 'Coming soon'),

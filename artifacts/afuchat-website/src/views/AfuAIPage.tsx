@@ -99,24 +99,25 @@ const reply = await client.chat.create({
     { role: "system", content: "You are a helpful assistant." },
     { role: "user",   content: "What happened in tech this week?" },
   ],
-  model: "engagera-pro", // or "engagera-auto"
+  useAfuBot: true, // opt in to live web crawling for this request
 });
 
 console.log(reply.content);  // AI answer
-console.log(reply.sources);  // live pages AfuBot crawled`,
+console.log(reply.sources);  // present when AfuBot was enabled`,
 
   stream:
 `import Engagera from "@afuchat1/engagera";
 
 const client = new Engagera({ apiKey: "eng_..." });
 
-// SSE streaming helps build responsive interfaces as tokens arrive
+// Stream text, sources, completion, and error events
 for await (const event of client.chat.stream({
   messages: [{ role: "user", content: "Explain quantum computing" }],
-  model: "engagera-pro",
 })) {
-  if (event.type === "delta") process.stdout.write(event.text);
-  if (event.type === "done")  console.log("\\n", event.sources);
+  if (event.type === "text") process.stdout.write(event.text);
+  if (event.type === "sources") console.log(event.sources);
+  if (event.type === "done") console.log("\\nComplete", event.usage);
+  if (event.type === "error") console.error(event.message);
 }`,
 };
 
@@ -202,10 +203,10 @@ export default function AfuAIPage() {
           className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div>
             <h1 className="text-[2.6rem] sm:text-5xl lg:text-[3.25rem] font-extrabold text-white tracking-tight leading-[1.05] mb-4">
-              Intelligence,<br /><span>built in.</span>
+              Engagera,<br /><span>built for real work.</span>
             </h1>
             <p className="text-white/45 text-base leading-relaxed mb-7 max-w-[420px]">
-              AfuAI powers a new generation of products that think, search, and respond in real time. We are starting with Engagera, offering live AI chat, web search, and image generation.
+              Engagera brings AI chat, live web search, image generation, and code execution together. Its published TypeScript SDK supports chat completions, streaming, and optional AfuBot web crawling.
             </p>
 
             {/* CTA row with favicon links */}
@@ -221,10 +222,10 @@ export default function AfuAIPage() {
                 <NpmIcon className="h-3 w-auto" />
                 SDK
               </a>
-              <a href="https://github.com/afuchat1/EngageraAi" target="_blank" rel="noopener noreferrer"
+              <a href="https://github.com/afuchat1/sdk" target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-white/40 hover:text-white/70 font-medium text-sm transition-colors">
                 <GithubIcon className="w-3.5 h-3.5" />
-                Source
+                SDK source
               </a>
             </div>
 
@@ -242,7 +243,7 @@ export default function AfuAIPage() {
 
               <div>
                 <p className="text-white/30 text-[11px] uppercase tracking-widest font-semibold mb-1">Capabilities</p>
-                <p className="text-2xl font-extrabold tracking-tight text-white/70">3 core tools</p>
+                <p className="text-2xl font-extrabold tracking-tight text-white/70">4 capabilities</p>
               </div>
 
               <div className="w-px h-8 bg-white/8 self-center" />
@@ -256,7 +257,7 @@ export default function AfuAIPage() {
 
           <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.12, duration: 0.45 }}
             className="flex justify-center">
-            <img src={product.illustration} alt="AfuAI" className="w-full max-w-[320px] drop-shadow-2xl" />
+              <img src={product.illustration} alt="Engagera AI assistant" className="w-full max-w-[320px] drop-shadow-2xl" />
           </motion.div>
         </motion.div>
       </section>
@@ -281,16 +282,16 @@ export default function AfuAIPage() {
           {/* Left side: description and capabilities */}
           <motion.div initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
             <p className="text-white/42 text-sm leading-relaxed mb-10 max-w-md">
-              Engagera gives access to advanced AI models with live web search, image generation, and code execution, all in one clean interface. It is powered by AfuBot, our proprietary web crawler that reads the live web so the AI is never working from stale data.
+              Engagera combines AI assistance with tools for research and creation. In the SDK, live web crawling is an explicit option, so an application can choose when to add fresh web context to a chat request.
             </p>
             <div className="flex flex-col gap-7">
               {[
                 { icon: ScanSearch,   color: '#F59E0B', title: 'AfuBot: Live Web Crawler',
-                  desc: 'Spiders live pages in real time. Extracts og:images, titles, and text snippets. Returns structured citations in every response, with no hallucinated URLs.' },
+                  desc: 'Searches live pages and returns an answer with source URLs, titles, images, and snippets. Use the returned source data to show where web context came from.' },
                 { icon: BrainCircuit, color: '#60A5FA', title: 'AI Completions',
-                  desc: 'Conversations with multiple turns across all supported models. AfuBot is invoked automatically when the query needs fresh web context, with zero configuration.' },
+                  desc: 'Send multi-turn messages through the chat resource. Web crawling is opt-in through the useAfuBot request option.' },
                 { icon: Activity,     color: '#A78BFA', title: 'Token by Token Streaming',
-                  desc: 'Full SSE streaming. Tokens arrive as they are generated. Source citations appended on the done event so UI can render results progressively.' },
+                  desc: 'The SDK streams text, source, completion, and error events so an interface can render output as it arrives.' },
               ].map((c, i) => (
                 <motion.div key={c.title} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}
                   className="flex gap-5 items-start">
@@ -314,7 +315,7 @@ export default function AfuAIPage() {
                 <EngageraIcon className="w-7 h-7 rounded-lg" />
                 <p className="text-white text-xl font-bold">Engagera</p>
               </div>
-              <p className="text-white/35 text-[13px] leading-relaxed mb-4">Advanced AI models · Live web search · Image generation · Code execution</p>
+              <p className="text-white/35 text-[13px] leading-relaxed mb-4">AI chat · Live web search · Image generation · Code execution</p>
               <a href="https://engagera.afuchat.com" target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-amber-400 hover:text-amber-300 text-sm font-semibold transition-colors">
                 Open Engagera <ArrowRight className="w-3.5 h-3.5" />
@@ -322,27 +323,22 @@ export default function AfuAIPage() {
             </div>
 
             <div>
-              <p className="text-white/20 text-[10px] uppercase tracking-widest font-semibold mb-3">Access tiers</p>
-              <div className="flex flex-col gap-2 text-[13px]">
-                {[
-                  { tier: 'Guest',   detail: '5 free messages · No account needed · All models' },
-                  { tier: 'Free',    detail: 'Extended limits · Conversation history · API access' },
-                  { tier: 'Pro',     detail: 'Unlimited · Priority inference · Higher rate limits' },
-                ].map(r => (
-                  <div key={r.tier} className="flex items-baseline gap-3">
-                    <span className="text-white/55 font-medium w-10 shrink-0">{r.tier}</span>
-                    <span className="text-white/30">{r.detail}</span>
-                  </div>
-                ))}
-              </div>
+              <p className="text-white/20 text-[10px] uppercase tracking-widest font-semibold mb-3">Access and usage</p>
+              <p className="text-white/35 text-[13px] leading-relaxed">
+                Current account options, availability, and usage limits are shown in Engagera. Check there for the latest details.
+              </p>
             </div>
 
             <div>
               <p className="text-white/20 text-[10px] uppercase tracking-widest font-semibold mb-3">Models</p>
               <div className="flex flex-col gap-2 text-[13px]">
                 {[
-                  { model: 'engagera-pro', label: 'Engagera Pro', detail: 'Flagship · Full web search · Highest accuracy' },
-                  { model: 'engagera-auto', label: 'Engagera Auto', detail: 'Fast · Efficient · Everyday tasks' },
+                  { model: 'engagera-lite', label: 'Engagera Lite', detail: 'Fast answers for lightweight tasks' },
+                  { model: 'engagera-pro', label: 'Engagera Pro', detail: 'Default model for general tasks' },
+                  { model: 'engagera-reason', label: 'Engagera Reason', detail: 'Deep reasoning and analysis' },
+                  { model: 'engagera-code', label: 'Engagera Code', detail: 'Software engineering tasks' },
+                  { model: 'engagera-vision', label: 'Engagera Vision', detail: 'Image and document understanding' },
+                  { model: 'engagera-image', label: 'Engagera Image', detail: 'Image generation and editing' },
                 ].map(r => (
                   <div key={r.model} className="flex items-baseline gap-3">
                     <span className="text-white/55 font-mono font-medium text-xs shrink-0">{r.label}</span>
@@ -388,17 +384,17 @@ export default function AfuAIPage() {
                 <NpmIcon className="h-2.5 w-auto" />
                 @afuchat1/engagera
               </a>
-              <a href="https://github.com/afuchat1/EngageraAi" target="_blank" rel="noopener noreferrer"
+              <a href="https://github.com/afuchat1/sdk" target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-white/28 hover:text-white/60 text-xs transition-colors">
                 <GithubIcon className="w-3 h-3" />
-                afuchat1/EngageraAi
+                afuchat1/sdk
               </a>
             </div>
           </div>
           <p className="text-white/38 text-sm leading-relaxed max-w-xl">
             Official TypeScript SDK with two primitives: <span className="text-white/60 font-medium">AfuBot</span> for live web search and{' '}
             <span className="text-white/60 font-medium">Chat</span> for AI completions. They are designed to work together.
-            Supports Node.js, Bun, Deno, and edge runtimes.
+            It supports Node.js 18+, browsers, edge runtimes, and Bun. Keep API keys out of browser code, and use the package documentation for current access and configuration details.
           </p>
         </motion.div>
 
@@ -438,7 +434,7 @@ export default function AfuAIPage() {
                   </span>
                 </div>
                 <p className="text-white/25">MIT License · TypeScript</p>
-                <p className="text-white/25">ESM + CJS · Compatible with edge runtimes</p>
+                <p className="text-white/25">Typed package · Node.js 18+, browsers, edge runtimes, and Bun</p>
               </div>
             </div>
           </motion.div>
@@ -454,11 +450,11 @@ export default function AfuAIPage() {
           className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
           {[
             { ns: 'client.afubot.search(query)', ret: 'Promise<{ answer, searchQuery, sources[] }>',
-              note: 'Synchronous web crawl. Returns a synthesised answer plus an array of cited sources with url, title, image, and snippet.' },
+              note: 'Searches live pages and returns a synthesized answer plus source URLs, titles, images, and snippets.' },
             { ns: 'client.chat.create({ messages })', ret: 'Promise<{ content, sources[] }>',
-              note: 'Completion without streaming. Internally invokes AfuBot when the query needs live data. Accepts system, user, and assistant turns.' },
+              note: 'Non-streaming completion. Add useAfuBot: true when the request should also use live web crawling.' },
             { ns: 'client.chat.stream({ messages })', ret: 'AsyncIterable<{ type, text, sources }>',
-              note: 'SSE that delivers tokens as they are generated. Yields delta events and a final done event with source citations.' },
+              note: 'Streams text, sources, done, and error events. See the package README for event fields and typed response details.' },
           ].map(r => (
             <div key={r.ns}>
               <p className="text-white/60 font-mono text-[11px] mb-1">{r.ns}</p>

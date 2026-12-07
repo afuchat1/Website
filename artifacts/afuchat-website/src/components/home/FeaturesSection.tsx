@@ -1,15 +1,15 @@
 'use client';
 import { illSecSecurity } from '@/data/illustrations';
 import { motion } from 'framer-motion';
-import { ShieldCheck, Lock, Sparkles, RefreshCw, Zap, Globe } from 'lucide-react';
+import { Package, MessageCircle, BrainCircuit, Cloud, Newspaper, Code2 } from 'lucide-react';
 
 const features = [
-  { icon: ShieldCheck, label: 'Zero Knowledge Security',  desc: 'Your data is encrypted before it ever leaves your device.' },
-  { icon: Lock,        label: 'End to End Encryption',    desc: 'Every message and file is protected with AES encryption using 256 bit keys.' },
-  { icon: Sparkles,    label: 'AI Built In',              desc: 'Smart suggestions and automation across every product.' },
-  { icon: RefreshCw,   label: 'Real Time Sync',           desc: 'Instant updates across all your devices, always.' },
-  { icon: Zap,         label: 'Blazing Fast',             desc: 'Response times under 100 milliseconds, globally distributed.' },
-  { icon: Globe,       label: 'Available Everywhere',     desc: 'Web, iOS, Android, macOS, and Windows.' },
+  { icon: Package, label: 'Distinct products', desc: 'AfuChat Technologies builds independent products for different needs.' },
+  { icon: MessageCircle, label: 'Communication and community', desc: 'AfuChat brings messaging, social sharing, groups, and voice calls together.' },
+  { icon: BrainCircuit, label: 'AI for chat and research', desc: 'Engagera combines AI chat with live web search, image generation, and code execution.' },
+  { icon: Cloud, label: 'Files across devices', desc: 'AfuCloud helps people store and access files across their devices.' },
+  { icon: Newspaper, label: 'More ways to explore', desc: 'The product portfolio also includes news, video, shopping, and publishing.' },
+  { icon: Code2, label: 'Developer resources', desc: 'Engagera’s TypeScript SDK is published, with other developer pages labeled by status.' },
 ];
 
 export default function FeaturesSection() {
@@ -25,7 +25,7 @@ export default function FeaturesSection() {
               transition={{ delay: 0.05 }}
               className="text-3xl sm:text-4xl font-bold text-white mb-5 tracking-tight leading-tight"
             >
-              Built to the highest standard.
+              Products with clear purposes.
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 16 }}
@@ -34,7 +34,7 @@ export default function FeaturesSection() {
               transition={{ delay: 0.1 }}
               className="text-white/50 text-base leading-relaxed mb-10 max-w-md"
             >
-              Security, speed, and intelligence are not extras at AfuChat. They are the foundation every product is built on.
+              We build focused digital tools across communication, AI, storage, media, commerce, and publishing. Each product has its own role and current capabilities.
             </motion.p>
 
             {/* Flat grid without cards or borders */}
@@ -67,7 +67,7 @@ export default function FeaturesSection() {
             transition={{ delay: 0.1 }}
             className="flex justify-center lg:justify-end mt-4 lg:mt-0"
           >
-            <img src={illSecSecurity} alt="AfuChat security" className="w-full max-w-sm drop-shadow-2xl" loading="lazy" decoding="async" />
+            <img src={illSecSecurity} alt="Illustration for AfuChat digital products" className="w-full max-w-sm drop-shadow-2xl" loading="lazy" decoding="async" />
           </motion.div>
         </div>
       </div>

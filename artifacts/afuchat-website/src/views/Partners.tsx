@@ -1,9 +1,32 @@
 'use client';
+import { type FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { illSecEcosystem, illSecContact } from '@/data/illustrations';
-import { ShieldCheck, Target, Rocket, Users } from 'lucide-react';
+import { FileCheck2, Layers, MessageCircle, Puzzle } from 'lucide-react';
 import Link from 'next/link';
 import Footer from '@/components/layout/Footer';
+
+function preparePartnerApplication(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  const form = new FormData(event.currentTarget);
+  const company = String(form.get('company') ?? '').trim();
+  const email = String(form.get('email') ?? '').trim();
+  const partnershipType = String(form.get('partnershipType') ?? '').trim();
+  const message = String(form.get('message') ?? '').trim();
+  const subject = `Partnership enquiry: ${company}`;
+  const body = [
+    'AfuChat Technologies Limited partnership enquiry',
+    '',
+    `Company: ${company}`,
+    `Work email: ${email}`,
+    `Partnership type: ${partnershipType}`,
+    '',
+    'Proposal:',
+    message,
+  ].join('\n');
+
+  window.location.href = `mailto:partnerships@afuchat.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 export default function Partners() {
   return (
@@ -16,10 +39,12 @@ export default function Partners() {
               Build the future<br />with us.
             </h1>
             <p className="text-white/55 text-base sm:text-lg leading-relaxed mb-8 max-w-md">
-              Join the AfuChat Partner Program to integrate your technology, reach millions of users, or resell our standalone products to enterprise clients. We&apos;re looking for partners who value craft, speed, and privacy.
+              We welcome proposals for technology, reseller, and media partnerships across our
+              independent product portfolio. Share what you have in mind and we can discuss fit,
+              availability, and next steps.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <a href="#apply" className="inline-flex items-center justify-center px-7 py-3.5 bg-[#F59E0B] text-white font-bold text-sm rounded-full hover:bg-[#D97706] transition-colors">
+              <a href="#apply" className="inline-flex items-center justify-center px-7 py-3.5 bg-[#F59E0B] text-[#1b1b1b] font-bold text-sm rounded-full hover:bg-[#D97706] transition-colors">
                 Apply to partner
               </a>
               <Link href="/contact" className="inline-flex items-center justify-center px-7 py-3.5 text-white/60 font-medium text-sm border border-white/10 rounded-full hover:text-white transition-colors">
@@ -39,12 +64,12 @@ export default function Partners() {
           <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Why build with us?</h2>
         </motion.div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
-          {[
-            { icon: Users,       color: '#1F95FF', title: 'Millions of users',    desc: 'Tap into our growing user base across eight standalone products.' },
-            { icon: ShieldCheck, color: '#16C784', title: 'Trusted platform',     desc: 'Our products are built with security and privacy at the core.' },
-            { icon: Rocket,      color: '#F59E0B', title: 'Fast launch to market', desc: 'Integration APIs and SDKs let you ship in days, not months.' },
-            { icon: Target,      color: '#EC4899', title: 'Dedicated support',    desc: 'A dedicated partner success manager for every approved partner.' },
-          ].map((item, i) => (
+            {[
+              { icon: Layers, color: '#1F95FF', title: 'Independent products', desc: 'Eight products with distinct purposes, so a partnership can focus on a specific need.' },
+              { icon: Puzzle, color: '#16C784', title: 'Different ways to collaborate', desc: 'Technology, reseller, and media proposals are welcome for review.' },
+              { icon: MessageCircle, color: '#F59E0B', title: 'Direct discussion', desc: 'Share your goals and constraints so both sides can assess whether there is a fit.' },
+              { icon: FileCheck2, color: '#EC4899', title: 'Clear availability', desc: 'Technical interfaces, product access, and terms are confirmed individually before any commitment.' },
+            ].map((item, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}>
               <item.icon className="w-7 h-7 mb-3" style={{ color: item.color }} />
               <p className="text-white font-semibold text-sm mb-2">{item.title}</p>
@@ -60,11 +85,11 @@ export default function Partners() {
           <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Partnership Tracks</h2>
         </motion.div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-10">
-          {[
-            { title: 'Technology Partners', color: '#1F95FF', desc: 'Integrate your software with our APIs. Best for SaaS tools, identity providers, and developers building extensions.', link: 'Apply now →' },
-            { title: 'Reseller Partners',   color: '#16C784', desc: 'Sell our enterprise products to your clients. Perfect for MSPs, IT consultancies, and system integrators.',         link: 'Apply now →' },
-            { title: 'Media Partners',      color: '#F59E0B', desc: 'Collaborate on content distribution via AfuNews and AfuMovies. For publishers and creators.',                        link: 'Apply now →' },
-          ].map((track, i) => (
+            {[
+              { title: 'Technology Partners', desc: 'Discuss potential integrations. Work only with interfaces and technical documentation that are publicly available for the product involved.', link: 'Share a proposal →' },
+              { title: 'Reseller Partners', desc: 'Explore whether one or more AfuChat products fit your customers. Product availability and commercial terms are confirmed before any agreement.', link: 'Share a proposal →' },
+              { title: 'Media Partners', desc: 'Discuss content and distribution opportunities related to AfuNews or AfuMovies. Rights, regions, and terms must be agreed individually.', link: 'Share a proposal →' },
+            ].map((track, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}>
               <h3 className="text-lg font-bold mb-3 text-white">{track.title}</h3>
               <p className="text-white/50 text-sm leading-relaxed mb-4">{track.desc}</p>
@@ -79,18 +104,33 @@ export default function Partners() {
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-12 items-center">
           <div>
             <h2 className="text-[28px] leading-[1.2] sm:text-3xl font-bold text-white mb-4 tracking-tight">Ready to partner?</h2>
-            <p className="text-white/55 text-base mb-8 leading-relaxed">Tell us about your organization and how we can work together. Our team will get back to you within 2 business days.</p>
-            <form className="flex flex-col gap-4">
-              <input type="text" placeholder="Company Name" className="bg-black/20 border border-white/10 rounded-2xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-[#F59E0B]" />
-              <input type="email" placeholder="Work Email" className="bg-black/20 border border-white/10 rounded-2xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-[#F59E0B]" />
-              <select defaultValue="" className="bg-black/20 border border-white/10 rounded-2xl px-4 py-3 text-white focus:outline-none focus:border-[#F59E0B] appearance-none">
-                <option value="" disabled>Partnership Type</option>
+            <p className="text-[var(--platform-muted)] text-base mb-5 leading-relaxed">
+              Tell us about your organization and proposal. Submitting opens an email draft to{' '}
+              <a href="mailto:partnerships@afuchat.com" className="text-[#1F95FF] underline underline-offset-4">partnerships@afuchat.com</a>; review it and send it from your email app.
+            </p>
+            <form onSubmit={preparePartnerApplication} className="flex flex-col gap-4">
+              <label className="grid gap-2 text-sm font-medium text-[var(--platform-ink)]" htmlFor="partner-company">
+                Company name
+                <input id="partner-company" name="company" type="text" required autoComplete="organization" className="rounded-xl border border-[var(--platform-border)] bg-[var(--platform-surface)] px-4 py-3 text-sm text-[var(--platform-ink)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)]" />
+              </label>
+              <label className="grid gap-2 text-sm font-medium text-[var(--platform-ink)]" htmlFor="partner-email">
+                Work email
+                <input id="partner-email" name="email" type="email" required autoComplete="email" className="rounded-xl border border-[var(--platform-border)] bg-[var(--platform-surface)] px-4 py-3 text-sm text-[var(--platform-ink)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)]" />
+              </label>
+              <label className="grid gap-2 text-sm font-medium text-[var(--platform-ink)]" htmlFor="partner-type">
+                Partnership type
+                <select id="partner-type" name="partnershipType" defaultValue="" required className="rounded-xl border border-[var(--platform-border)] bg-[var(--platform-surface)] px-4 py-3 text-sm text-[var(--platform-ink)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)]">
+                <option value="" disabled className="bg-[var(--platform-surface)] text-[var(--platform-ink)]">Select a partnership type</option>
                 <option value="tech">Technology Partner</option>
                 <option value="reseller">Reseller Partner</option>
                 <option value="media">Media Partner</option>
-              </select>
-              <textarea placeholder="How would you like to partner?" rows={4} className="bg-black/20 border border-white/10 rounded-2xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-[#F59E0B] resize-none"></textarea>
-              <button type="button" className="px-6 py-3.5 bg-[#F59E0B] text-white font-bold rounded-full hover:bg-[#D97706] transition-colors mt-2">
+                </select>
+              </label>
+              <label className="grid gap-2 text-sm font-medium text-[var(--platform-ink)]" htmlFor="partner-message">
+                How would you like to partner?
+                <textarea id="partner-message" name="message" rows={4} required className="resize-y rounded-xl border border-[var(--platform-border)] bg-[var(--platform-surface)] px-4 py-3 text-sm text-[var(--platform-ink)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--platform-focus)]" />
+              </label>
+              <button type="submit" className="px-6 py-3.5 bg-[#F59E0B] text-[#1b1b1b] font-bold rounded-full hover:bg-[#D97706] transition-colors mt-2">
                 Submit Application
               </button>
             </form>

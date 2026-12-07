@@ -1,12 +1,12 @@
 'use client';
-import { illSecIdentity, illSecSecurity } from '@/data/illustrations';
+import { illSecIdentity } from '@/data/illustrations';
 import { motion } from 'framer-motion';
-import { Mail, ShieldCheck, LayoutGrid } from 'lucide-react';
+import { Mail, Compass, LayoutGrid } from 'lucide-react';
 
 const steps = [
-  { icon: Mail,        label: 'A connected ecosystem',   desc: 'AfuMail is part of a growing family of independent AfuChat products.' },
-  { icon: ShieldCheck, label: 'End to end encrypted',    desc: 'Zero knowledge security, so even we cannot read your data.' },
-  { icon: LayoutGrid,  label: 'Explore everything',      desc: 'Discover AfuChat, Engagera, AfuCloud and more, each built for a different need.' },
+  { icon: Mail, label: 'A portfolio of products', desc: 'AfuMail is one of several independent products from AfuChat Technologies Limited.' },
+  { icon: Compass, label: 'Check each product', desc: 'Sign-in options and account connections vary. Review the product’s current details before connecting an account.' },
+  { icon: LayoutGrid, label: 'Choose what fits', desc: 'Explore AfuChat, Engagera, AfuCloud, and other products, each built for a different need.' },
 ];
 
 export default function IdentitySection() {
@@ -20,7 +20,7 @@ export default function IdentitySection() {
             viewport={{ once: true }}
             className="flex justify-center"
           >
-            <img src={illSecIdentity} alt="AfuMail identity" className="w-full max-w-sm drop-shadow-2xl" loading="lazy" decoding="async" />
+            <img src={illSecIdentity} alt="AfuChat products" className="w-full max-w-sm drop-shadow-2xl" loading="lazy" decoding="async" />
           </motion.div>
           <div>
             <motion.h2
@@ -30,7 +30,7 @@ export default function IdentitySection() {
               transition={{ delay: 0.05 }}
               className="text-3xl sm:text-4xl font-bold text-white mb-5 tracking-tight leading-tight"
             >
-              One identity.<br />Every product.
+              One portfolio.<br />Distinct products.
             </motion.h2>
             <div className="flex flex-col gap-6 mt-8">
               {steps.map((step, i) => (

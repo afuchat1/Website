@@ -20,57 +20,57 @@ const PAGE_CONTENT: Record<string, {
   leadership: {
     accent: '#6C63FF', illustration: illSecLeadership,
     sections: [
-      { heading: 'Our philosophy', body: 'We structure our teams like independent startups. Each product has its own leadership, engineering, and design resources, giving them the autonomy to move fast and make the best decisions for their specific users.' },
-      { heading: 'Leadership team', body: 'Our leadership team brings together decades of experience in consumer internet, enterprise software, and applied AI. We are united by a shared vision: that people deserve digital tools as seamless and well designed as the physical world they inhabit.' },
-      { heading: 'Our values', body: "Privacy is a right. Speed is respect for the user's time. Security is the floor, not the ceiling. We hold these values in every product decision, every API design, and every hire we make." },
+      { heading: 'Our approach', body: 'AfuChat Technologies Limited develops a portfolio of independent digital products, each with its own purpose and audience.' },
+      { heading: 'Leadership information', body: 'We do not publish individual leadership biographies on this page. Company and product information is available throughout this website.' },
+      { heading: 'Our values', body: 'We aim to build useful products, explain their capabilities clearly, and publish product and developer details only when they are verified.' },
     ],
   },
   enterprise: {
     accent: '#1F95FF', illustration: illSecEnterprise,
     sections: [
-      { heading: 'Enterprise products', body: 'AfuChat offers dedicated enterprise plans with advanced security controls, custom domain support, audit logging, and dedicated infrastructure. Deploy any combination of our products within your organization with full administrative control.' },
-      { heading: 'Security & compliance', body: 'Enterprise accounts include SOC 2 Type II compliance reports, data residency options, single tenant deployments, and custom data retention policies. Our security team works directly with enterprise customers to meet their specific regulatory requirements.' },
-      { heading: 'Custom integrations', body: 'Our enterprise APIs give your IT team the ability to connect our products with your existing identity providers, HR systems, and business tools. SAML SSO, SCIM provisioning, and a full management API are all included.' },
+      { heading: 'Product availability', body: 'AfuChat Technologies Limited builds independent products for different use cases. Contact us to discuss a specific product and its current availability for your organization.' },
+      { heading: 'Capabilities and security', body: 'Enterprise controls, certifications, hosting options, and data-handling practices vary by product. We publish these details only when they are verified and applicable; this page does not claim specific certifications or controls.' },
+      { heading: 'Integrations and terms', body: 'Integration options and commercial terms depend on the product. Use a published developer reference where one exists, and confirm availability, support, and terms with our team before making a purchasing or implementation decision.' },
     ],
   },
   security: {
     accent: '#16C784', illustration: illSecSecurity,
     sections: [
-      { heading: 'Security by design', body: 'Security is not an extra at AfuChat. It is the foundation every product is built on. We use AES encryption with 256 bit keys for data at rest, TLS 1.3 for data in transit, and zero knowledge architecture where applicable.' },
-      { heading: 'Responsible disclosure', body: 'We maintain a public responsible disclosure program. If you discover a security vulnerability in any AfuChat product, please report it to security@afuchat.com. We respond within 24 hours and provide a full resolution timeline.' },
-      { heading: 'Certifications', body: 'AfuChat maintains SOC 2 Type II certification across all products. Enterprise customers can request our full compliance documentation through their account administrator.' },
+      { heading: 'Product-specific security', body: 'Security controls and data handling can differ between AfuChat products. Check the relevant product documentation for published details; this page does not make encryption, certification, or hosting claims that are not documented for that product.' },
+      { heading: 'Report a security concern', body: 'If you believe you have found a security issue in an AfuChat product, email security@afuchat.com. Please include the affected product and enough detail to understand the issue, but do not send passwords, verification codes, or sensitive personal data.' },
+      { heading: 'Certifications and commitments', body: 'We will list third-party certifications, audit reports, and response commitments here only when they are verified and applicable. No certification or response-time guarantee is claimed on this page.' },
     ],
   },
   identity: {
     accent: '#8B5CF6', illustration: illSecIdentity,
     sections: [
-      { heading: 'Your digital identity', body: 'AfuMail is more than email. It is a portable identity layer that connects you to every AfuChat product without a separate account for each one.' },
-      { heading: 'How it works', body: 'Sign in once with your AfuMail address and access AfuCloud, AfuChat, Engagera, and more, all without entering your credentials again. Your identity stays yours, and you control exactly which products can access it.' },
-      { heading: 'Privacy by design', body: 'We do not sell identity data. Information shared with AfuChat products is protected by privacy focused principles and clear controls.' },
+      { heading: 'Your digital identity', body: 'AfuMail is AfuChat Technologies Limited’s email product. Account and sign-in features are described in the documentation for each product that supports them.' },
+      { heading: 'How it works', body: 'Do not assume that one AfuMail account signs you into every AfuChat product. Check the relevant product’s current sign-in options before creating an account or connecting services.' },
+      { heading: 'Privacy information', body: 'For product-specific information about account data and its use, consult the applicable product terms and privacy information.' },
     ],
   },
   careers: {
     accent: '#16C784', illustration: illSecCareers,
     sections: [
-      { heading: 'Build the future', body: 'We are looking for people who want to build digital products used by millions: engineers, designers, and operators who care about craft, speed, and the details that make software feel effortless.' },
-      { heading: 'How we work', body: 'Small autonomous teams own entire products from start to finish. We favor shipping over process, and we default to giving people real ownership early. Remote work is welcome, with hubs in Hong Kong, Singapore, and London.' },
-      { heading: 'Benefits', body: 'Competitive pay and equity, fully covered health coverage, flexible time off, and a learning budget for every employee. We also give every team member free access to all our premium products.' },
+      { heading: 'Build with us', body: 'We welcome people interested in contributing to the development of AfuChat Technologies Limited’s digital products.' },
+      { heading: 'How to get involved', body: 'Visit the contributor page for current contribution areas and the introduction process. These are exploratory opportunities, not a promise that every role is formally open.' },
+      { heading: 'Before applying', body: 'Review the terms on the contributor page. Compensation, equity, and any role expectations are discussed separately and documented before commitment.' },
     ],
   },
   press: {
     accent: '#3B82F6', illustration: illSecPress,
     sections: [
-      { heading: 'Media resources', body: 'Journalists and content creators can find our logo assets, product screenshots, and executive bios in our press kit. For interview requests or embargoed briefings, reach out to our communications team directly.' },
-      { heading: 'Recent coverage', body: 'AfuChat has been featured in leading technology and business publications covering our approach to building fast, focused digital tools.' },
-      { heading: 'Press contact', body: 'For all media inquiries, email press@afuchat.com. We aim to respond to journalists within one business day.' },
+      { heading: 'Media information', body: 'Journalists and creators can use the public product pages for current descriptions. Contact us to request approved brand assets or additional verified information.' },
+      { heading: 'Announcements and coverage', body: 'We will share verified announcements and media coverage here when they are available.' },
+      { heading: 'Press contact', body: 'For media enquiries, email press@afuchat.com. Please include your publication or project and the information you need.' },
     ],
   },
   help: {
     accent: '#14B8A6', illustration: illSecHelp,
     sections: [
-      { heading: 'How can we help?', body: 'Our Help Center covers account setup, billing, security, and troubleshooting for all AfuChat products. Most answers are available instantly through search.' },
-      { heading: 'Still stuck?', body: 'If you cannot find what you need, contact our support team from within any AfuChat product, or email support@afuchat.com. We respond within 4 hours on business days.' },
-      { heading: 'Enterprise support', body: 'Enterprise customers have access to a dedicated support channel with a guaranteed response within one hour, available through your account administrator.' },
+      { heading: 'How can we help?', body: 'Browse the available help and product documentation for setup, features, and troubleshooting information.' },
+      { heading: 'Contact support', body: 'If you cannot find an answer, email support@afuchat.com. Include the product name and steps that led to the issue; do not send passwords, verification codes, or payment credentials.' },
+      { heading: 'Support availability', body: 'Support channels and response times depend on the product. This page does not promise a response-time commitment.' },
     ],
   },
   sitemap: {
@@ -83,8 +83,8 @@ const PAGE_CONTENT: Record<string, {
   contact: {
     accent: '#1F95FF', illustration: illSecContact,
     sections: [
-      { heading: 'Get in touch', body: 'We would love to hear from you. Whether you have a question about our products, pricing, enterprise needs, or just want to say hello, our team is ready to answer.' },
-      { heading: 'Support', body: 'For product support, email support@afuchat.com or reach out from within any AfuChat product. We respond within 4 hours on business days.' },
+      { heading: 'Get in touch', body: 'For product questions, support, or company enquiries, use the relevant contact channel below.' },
+      { heading: 'Support', body: 'For product support, email support@afuchat.com. Include the product name and a short description of the issue. Response times depend on the product and are not guaranteed here.' },
       { heading: 'Partnerships', body: 'Interested in partnering with AfuChat? Visit our partners page or email partnerships@afuchat.com.' },
     ],
   },
@@ -106,11 +106,21 @@ const PAGE_CONTENT: Record<string, {
   },
 };
 
+const EMAIL_ADDRESS = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
+
+function renderEmailLinks(text: string) {
+  return text.split(/([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/gi).map((part, index) => (
+    EMAIL_ADDRESS.test(part)
+      ? <a key={`${part}-${index}`} href={`mailto:${part}`} className="text-[#1F95FF] underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F95FF]">{part}</a>
+      : part
+  ));
+}
+
 const fallback = {
   accent: '#1F95FF',
   sections: [
-    { heading: 'Overview', body: 'AfuChat Technologies Limited is committed to providing secure, reliable, independent products for all your digital needs.' },
-    { heading: 'Our commitment', body: 'We are constantly updating our resources to provide the most accurate and complete information.' },
+    { heading: 'Overview', body: 'AfuChat Technologies Limited builds independent digital products for different needs.' },
+    { heading: 'Our commitment', body: 'Product capabilities and availability are described in the relevant product documentation.' },
   ],
 };
 
@@ -139,7 +149,7 @@ export default function GenericPage({ title, type }: GenericPageProps) {
           {content.sections.slice(1).map((s, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}>
               <h2 className="text-2xl font-bold text-white mb-4 tracking-tight">{s.heading}</h2>
-              <p className="text-white/50 leading-relaxed">{s.body}</p>
+              <p className="text-white/50 leading-relaxed">{renderEmailLinks(s.body)}</p>
             </motion.div>
           ))}
         </div>

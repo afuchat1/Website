@@ -5,6 +5,7 @@ import { ArrowRight, Images, LayoutGrid, MessageCircle, Phone, Users } from 'luc
 import { AFUCHAT_ORIGIN_LOGO, PRODUCT_DATA } from '@/data/products';
 import { illSecEcosystem } from '@/data/illustrations';
 import Footer from '@/components/layout/Footer';
+import AfuChatStoreBadges from '@/components/layout/AfuChatStoreBadges';
 import ProductLogo from '@/components/products/ProductLogo';
 import NotFoundPage from '@/views/not-found';
 
@@ -76,6 +77,11 @@ export default function ProductPage({ id }: { id: string }) {
                     Get product support
                     <ArrowRight size={16} aria-hidden="true" />
                   </a>
+                </div>
+              )}
+              {isAfuChat && (
+                <div className="mt-6">
+                  <AfuChatStoreBadges showGooglePlay={false} showAppStoreComingSoon />
                 </div>
               )}
             </div>

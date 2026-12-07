@@ -467,7 +467,7 @@ export default function Careers() {
             />
           </div>
 
-          <details id="skills" open className="scroll-mt-24 rounded-2xl bg-white/[0.035] p-5">
+          <details id="skills" className="scroll-mt-24 rounded-2xl bg-white/[0.035] p-5">
             <summary className="cursor-pointer text-sm font-medium text-white/80">
               Skills and technologies (optional), select any
             </summary>

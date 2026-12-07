@@ -17,9 +17,9 @@ const ABOUT_PRODUCT_COPY: Record<string, string> = {
   afuchat:
     'is our messaging and social product, bringing together direct and group chats, stories, a social feed, short videos, voice calls, AI chat, and mini programs.',
   afumail:
-    'is an email service with advanced spam protection and custom-domain support. It can also provide optional single sign-on across the company’s other products.',
+    'is an email service with spam protection and custom-domain support. Optional single sign-on is available for products that support it.',
   engagera:
-    'is a contextual AI assistant for help, automated workflows, and voice recognition.',
+    'brings AI chat, live web search, image generation, and code execution together, with a public TypeScript SDK for chat and search integrations.',
   afucloud:
     'stores and automatically synchronizes files across devices, with zero-knowledge encryption and smart organization.',
   afunews:
