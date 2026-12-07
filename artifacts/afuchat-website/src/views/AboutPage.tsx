@@ -1,4 +1,36 @@
 import Footer from '@/components/layout/Footer';
+import ProductLogo from '@/components/products/ProductLogo';
+import { PRODUCT_DATA } from '@/data/products';
+
+const ABOUT_PRODUCT_ORDER = [
+  'afuchat',
+  'afumail',
+  'engagera',
+  'afucloud',
+  'afunews',
+  'afumovies',
+  'afumall',
+  'afublog',
+];
+
+const ABOUT_PRODUCT_COPY: Record<string, string> = {
+  afuchat:
+    'is our messaging and social product, bringing together direct and group chats, stories, a social feed, short videos, voice calls, AI chat, and mini programs.',
+  afumail:
+    'is an email service with advanced spam protection and custom-domain support. It can also provide optional single sign-on across the company’s other products.',
+  engagera:
+    'is a contextual AI assistant for help, automated workflows, and voice recognition.',
+  afucloud:
+    'stores and automatically synchronizes files across devices, with zero-knowledge encryption and smart organization.',
+  afunews:
+    'helps people follow news through a personalized feed, real-time alerts, and offline reading.',
+  afumovies:
+    'offers 4K HDR streaming, offline viewing, and personalized recommendations.',
+  afumall:
+    'is a curated shopping marketplace with verified sellers, one-click checkout, and global shipping.',
+  afublog:
+    'gives writers and creators a distraction-free publishing space with typography options, audience analytics, and monetization tools.',
+};
 
 export default function AboutPage() {
   return (
@@ -13,8 +45,8 @@ export default function AboutPage() {
             <p>
               AfuChat Technologies Limited is the company behind ATL Uganda. We create digital
               products with distinct purposes, so people can find a useful tool for a specific need
-              rather than being expected to use one service for everything. AfuChat is one product
-              within this portfolio, not the name of the entire company.
+              rather than being expected to use one service for everything. Our messaging product
+              is one part of this portfolio, not the name of the entire company.
             </p>
 
             <p>
@@ -32,31 +64,31 @@ export default function AboutPage() {
               they want to use.
             </p>
 
-            <p>
-              <strong className="font-semibold text-white">AfuChat</strong> is our messaging and
-              social product. It brings together direct and group chats, stories, a social feed,
-              short videos, voice calls, AI chat, and mini programs.{' '}
-              <strong className="font-semibold text-white">AfuMail</strong> is an email service
-              with advanced spam protection and custom-domain support; it can also provide
-              optional single sign-on across other AfuChat products.{' '}
-              <strong className="font-semibold text-white">Engagera</strong> is a contextual AI
-              assistant for contextual help, automated workflows, and voice recognition.{' '}
-              <strong className="font-semibold text-white">AfuCloud</strong> is for storing and
-              automatically synchronizing files across devices, with zero-knowledge encryption
-              and smart organization.
-            </p>
+            <div className="space-y-4">
+              {ABOUT_PRODUCT_ORDER.map((id) => {
+                const product = PRODUCT_DATA.find((item) => item.id === id);
+                const description = ABOUT_PRODUCT_COPY[id];
+                if (!product || !description) return null;
 
-            <p>
-              <strong className="font-semibold text-white">AfuNews</strong> helps people follow
-              news through a personalized feed, with real-time alerts and offline reading.{' '}
-              <strong className="font-semibold text-white">AfuMovies</strong> offers 4K HDR
-              streaming, offline viewing, and personalized recommendations.{' '}
-              <strong className="font-semibold text-white">AfuMall</strong> is a curated shopping
-              marketplace with verified sellers, one-click checkout, and global shipping.
-              <strong className="font-semibold text-white"> AfuBlog</strong> gives writers and
-              creators a distraction-free publishing space with typography options, audience
-              analytics, and monetization tools.
-            </p>
+                const productForLogo = product.id === 'engagera'
+                  ? { ...product, icon3d: '/illustrations/icon3d-afuai.webp' }
+                  : product;
+
+                return (
+                  <div key={product.id} className="flex items-start gap-3">
+                    <ProductLogo
+                      product={productForLogo}
+                      className="mt-1 h-7 w-7"
+                      alt={`${product.name} logo`}
+                    />
+                    <p className="min-w-0">
+                      <strong className="font-semibold text-white">{product.name}</strong>{' '}
+                      {description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
 
             <p>
               What distinguishes our approach is choice. Each product is designed to stand on its
