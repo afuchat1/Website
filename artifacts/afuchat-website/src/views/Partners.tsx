@@ -40,9 +40,9 @@ export default function Partners() {
               Build the future<br />with us.
             </h1>
             <p className="text-white/55 text-base sm:text-lg leading-relaxed mb-8 max-w-md">
-              We welcome proposals for technology, reseller, and media partnerships across our
-              independent product portfolio. Share what you have in mind and we can discuss fit,
-              availability, and next steps.
+              AfuChat Technologies Limited builds digital brands and provides infrastructure for
+              partner platforms. We welcome product-development, hosting, technology, reseller,
+              and media proposals. Share your goals so we can discuss fit, scope, and next steps.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <a href="#apply" className="inline-flex items-center justify-center px-7 py-3.5 bg-[#F59E0B] text-[#1b1b1b] font-bold text-sm rounded-full hover:bg-[#D97706] transition-colors">
@@ -65,9 +65,9 @@ export default function Partners() {
             Our partners
           </h2>
           <p className="text-[var(--platform-muted)] text-sm sm:text-base leading-relaxed">
-            These organizations and brands are partners of AfuChat Technologies Limited. Each brings
-            its own experience and community across technology, community services, media, retail,
-            and other areas.
+            Our network includes brands built by ATL Uganda and organizations whose platforms we host
+            on ATL infrastructure. The relationship varies by partner; each listing represents a
+            real connection to AfuChat Technologies Limited.
           </p>
         </div>
         <ul className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -104,13 +104,18 @@ export default function Partners() {
       <div className="max-container container-pad py-16 sm:py-20">
         <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10">
           <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Why build with us?</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--platform-muted)] sm:text-base">
+            We develop our own digital brands and host partner platforms on ATL infrastructure.
+            Whether you need a product built, an existing platform hosted, or another defined
+            collaboration, we agree on the scope and responsibilities before work begins.
+          </p>
         </motion.div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
             {[
-              { icon: Layers, color: '#1F95FF', title: 'Independent products', desc: 'Eight products with distinct purposes, so a partnership can focus on a specific need.' },
-              { icon: Puzzle, color: '#16C784', title: 'Different ways to collaborate', desc: 'Technology, reseller, and media proposals are welcome for review.' },
-              { icon: MessageCircle, color: '#F59E0B', title: 'Direct discussion', desc: 'Share your goals and constraints so both sides can assess whether there is a fit.' },
-              { icon: FileCheck2, color: '#EC4899', title: 'Clear availability', desc: 'Technical interfaces, product access, and terms are confirmed individually before any commitment.' },
+              { icon: Layers, color: '#1F95FF', title: 'Products built by ATL', desc: 'We create digital brands and products with a clear identity, audience, and purpose.' },
+              { icon: Puzzle, color: '#16C784', title: 'ATL infrastructure', desc: 'We host partner platforms on ATL infrastructure, giving their digital services a place to run.' },
+              { icon: MessageCircle, color: '#F59E0B', title: 'Build and hosting', desc: 'Where a project needs both, product development and hosting can be discussed together.' },
+              { icon: FileCheck2, color: '#EC4899', title: 'Defined responsibilities', desc: 'We agree on development, hosting, operating responsibilities, and availability before work begins.' },
             ].map((item, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}>
               <item.icon className="w-7 h-7 mb-3" style={{ color: item.color }} />
@@ -124,10 +129,12 @@ export default function Partners() {
       {/* Programs */}
       <div className="max-container container-pad py-16 sm:py-20">
         <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Partnership Tracks</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Ways to work with ATL</h2>
         </motion.div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
             {[
+              { title: 'Product Development', desc: 'Discuss building a digital product or brand with ATL. Project scope, responsibilities, and ownership are agreed before work begins.', link: 'Share a proposal →' },
+              { title: 'Platform Hosting', desc: 'Discuss hosting an existing organization’s platform on ATL infrastructure. Requirements, availability, and responsibilities are confirmed before onboarding.', link: 'Share a proposal →' },
               { title: 'Technology Partners', desc: 'Discuss potential integrations. Work only with interfaces and technical documentation that are publicly available for the product involved.', link: 'Share a proposal →' },
               { title: 'Reseller Partners', desc: 'Explore whether one or more AfuChat products fit your customers. Product availability and commercial terms are confirmed before any agreement.', link: 'Share a proposal →' },
               { title: 'Media Partners', desc: 'Discuss content and distribution opportunities related to AfuNews or AfuMovies. Rights, regions, and terms must be agreed individually.', link: 'Share a proposal →' },
