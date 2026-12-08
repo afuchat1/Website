@@ -5,6 +5,7 @@ export type PartnerBrand = {
   image: string;
   width: number;
   height: number;
+  website?: string;
 };
 
 export const PARTNER_BRANDS: PartnerBrand[] = [
@@ -55,6 +56,7 @@ export const PARTNER_BRANDS: PartnerBrand[] = [
     image: '/partners/kamorix.svg',
     width: 1200,
     height: 760,
+    website: 'https://kamorix.com',
   },
 ];
 
@@ -71,7 +73,7 @@ export const PARTNER_LIST_STRUCTURED_DATA = {
     item: {
       '@type': 'Organization',
       '@id': `${SITE_URL}/partners#partner-${partner.slug}`,
-      url: `${SITE_URL}/partners#partner-${partner.slug}`,
+      url: partner.website ?? `${SITE_URL}/partners#partner-${partner.slug}`,
       name: partner.name,
       description: `${partner.name} is a partner of AfuChat Technologies Limited. ${partner.description}`,
     },

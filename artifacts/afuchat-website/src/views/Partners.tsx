@@ -83,7 +83,13 @@ export default function Partners() {
                 className="h-12 w-12 shrink-0 object-contain"
               />
               <div>
-                <h3 className="text-base font-semibold text-white">{partner.name}</h3>
+                <h3 className="text-base font-semibold text-white">
+                  {partner.website ? (
+                    <a href={partner.website} rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-4 hover:decoration-current">
+                      {partner.name}
+                    </a>
+                  ) : partner.name}
+                </h3>
                 <p className="mt-1 text-sm leading-relaxed text-[var(--platform-muted)]">{partner.description}</p>
                 <p className="mt-2 text-xs font-medium text-[var(--platform-muted)]">
                   Partner of AfuChat Technologies Limited
