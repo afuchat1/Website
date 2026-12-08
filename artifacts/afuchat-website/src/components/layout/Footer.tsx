@@ -4,6 +4,7 @@ import { PRODUCT_DATA } from '@/data/products';
 import BrandLogo from '@/components/layout/BrandLogo';
 import ProductLogo from '@/components/products/ProductLogo';
 import AfuChatStoreBadges from '@/components/layout/AfuChatStoreBadges';
+import PartnerLogoStrip from '@/components/layout/PartnerLogoStrip';
 
 function StoreButtons() {
   return (
@@ -86,6 +87,8 @@ export default function Footer() {
             </ul>
           </div>
         </div>
+
+        <PartnerLogoStrip />
 
         {/* ── Copyright bar ── */}
         <div className="border-t border-white/8 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4">

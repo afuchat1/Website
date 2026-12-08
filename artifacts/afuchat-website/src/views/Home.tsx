@@ -11,6 +11,7 @@ import DeveloperSection from '@/components/home/DeveloperSection';
 import CtaSection from '@/components/home/CtaSection';
 import BrandLogo from '@/components/layout/BrandLogo';
 import AfuChatStoreBadges from '@/components/layout/AfuChatStoreBadges';
+import PartnerLogoStrip from '@/components/layout/PartnerLogoStrip';
 import { PRODUCT_DATA } from '@/data/products';
 
 function PageFooter() {
@@ -58,6 +59,7 @@ function PageFooter() {
             <ul className="flex flex-col gap-3">{[{l:'About',h:'/about'},{l:'Developers',h:'/developers'},{l:'Partners',h:'/partners'},{l:'Reviews',h:'/reviews'},{l:'Careers',h:'/about/careers'}].map(x=><li key={x.h}><Link href={x.h} className="text-white/38 hover:text-white text-sm transition-colors">{x.l}</Link></li>)}</ul>
           </div>
         </div>
+        <PartnerLogoStrip />
         <div className="border-t border-white/8 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-white/22 text-xs">© {yr} AfuChat Technologies Limited. All rights reserved.</p>
           <div className="flex items-center gap-5">{[{l:'Privacy Policy',h:'/legal/privacy'},{l:'Terms of Service',h:'/legal/terms'}].map(x=><Link key={x.h} href={x.h} className="text-white/28 hover:text-white/60 text-xs transition-colors">{x.l}</Link>)}</div>
