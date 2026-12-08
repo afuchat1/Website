@@ -227,6 +227,11 @@ export default function AfuAIPage() {
                 <GithubIcon className="w-3.5 h-3.5" />
                 SDK source
               </a>
+              <Link href="/developers/docs/products/engagera"
+                className="inline-flex items-center gap-2 text-white/65 hover:text-white font-semibold text-sm transition-colors">
+                Product documentation
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
             </div>
 
             {/* Showcase highlights */}

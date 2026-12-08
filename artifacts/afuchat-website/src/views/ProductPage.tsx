@@ -79,6 +79,20 @@ export default function ProductPage({ id }: { id: string }) {
                   </a>
                 </div>
               )}
+              {!isAfuChat && product.documentationLinks && (
+                <div className="flex flex-wrap gap-3">
+                  {product.documentationLinks.map((documentation) => (
+                    <Link
+                      key={documentation.href}
+                      href={documentation.href}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1F95FF] px-5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                    >
+                      {documentation.title}
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                  ))}
+                </div>
+              )}
               {isAfuChat && (
                 <div className="mt-6">
                   <AfuChatStoreBadges showGooglePlay={false} showAppStoreComingSoon />
@@ -135,6 +149,62 @@ export default function ProductPage({ id }: { id: string }) {
                 </motion.article>
               );
             })}
+          </div>
+        </section>
+      )}
+
+      {!isAfuChat && product.pageDetails && (
+        <section className="max-container container-pad pb-10 sm:pb-14" aria-labelledby="product-details-title">
+          <div className="mb-7 max-w-3xl sm:mb-9">
+            <h2 id="product-details-title" className="mb-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              {product.pageDetails.heading}
+            </h2>
+            <p className="text-sm leading-relaxed text-white/50 sm:text-base">
+              {product.pageDetails.introduction}
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {product.pageDetails.features.map((feature, index) => (
+              <motion.article
+                key={feature.title}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.05 }}
+                className="rounded-2xl border border-white/8 bg-white/[0.025] p-5 sm:p-6"
+              >
+                <h3 className="mb-2 text-base font-semibold text-white">{feature.title}</h3>
+                <p className="text-sm leading-relaxed text-white/50">{feature.description}</p>
+              </motion.article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {!isAfuChat && product.documentationLinks && (
+        <section className="max-container container-pad pb-10 sm:pb-14" aria-labelledby="product-documentation-title">
+          <div className="mb-6 max-w-2xl">
+            <h2 id="product-documentation-title" className="mb-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Product documentation
+            </h2>
+            <p className="text-sm leading-relaxed text-white/50 sm:text-base">
+              Open the relevant guide for product capabilities, workflows, and current documentation status.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {product.documentationLinks.map((documentation) => (
+              <Link
+                key={documentation.href}
+                href={documentation.href}
+                className="group flex min-h-24 items-center justify-between gap-5 rounded-2xl border border-white/8 bg-white/[0.025] p-5 transition-colors hover:bg-white/[0.06]"
+              >
+                <span>
+                  <strong className="block text-sm font-semibold text-white">{documentation.title}</strong>
+                  <span className="mt-1 block text-sm leading-relaxed text-white/50">{documentation.description}</span>
+                </span>
+                <ArrowRight className="h-4 w-4 shrink-0 text-white/45 transition-transform group-hover:translate-x-1 group-hover:text-white" aria-hidden="true" />
+              </Link>
+            ))}
           </div>
         </section>
       )}
