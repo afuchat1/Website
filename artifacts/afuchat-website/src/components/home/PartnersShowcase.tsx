@@ -46,6 +46,13 @@ const PARTNERS: Partner[] = [
     width: 174,
     height: 165,
   },
+  {
+    name: 'Kamorix',
+    description: 'A partner brand represented by its angular K emblem.',
+    image: '/partners/kamorix.svg',
+    width: 1200,
+    height: 760,
+  },
 ];
 
 const partnerListJsonLd = {

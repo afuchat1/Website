@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Kamorix Angular K Emblem</title>
+  <desc id="desc">Original futuristic geometric K emblem with sharp metallic blades and a sweeping central stroke.</desc>
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".28" stop-color="#c9ced6"/>
+      <stop offset=".55" stop-color="#343a43"/>
+      <stop offset=".78" stop-color="#f7f9fc"/>
+      <stop offset="1" stop-color="#727b88"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#f7f9fc"/>
+      <stop offset=".5" stop-color="#727b88"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linejoin="miter" stroke-linecap="square">
+    <path d="M135 578 L383 150 L562 150 L407 452 L346 476 L460 199 L404 183 L205 543 Z" fill="url(#metal)" stroke="url(#edge)" stroke-width="7"/>
+    <path d="M404 183 L562 150 L407 452 L346 476 Z" fill="url(#edge)" stroke="#eef1f5" stroke-width="3"/>
+    <path d="M424 444 L747 151 L1092 143 L675 337 L585 386 L980 174 L770 177 Z" fill="url(#metal)" stroke="url(#edge)" stroke-width="7"/>
+    <path d="M747 151 L1092 143 L675 337 L585 386 Z" fill="url(#edge)" stroke="#f5f7fa" stroke-width="3"/>
+    <path d="M96 612 L464 626 L552 442 L390 554 L156 585 Z" fill="url(#metal)" stroke="url(#edge)" stroke-width="7"/>
+    <path d="M156 585 L390 554 L552 442 L464 626 Z" fill="url(#edge)" stroke="#f5f7fa" stroke-width="3"/>
+    <path d="M575 405 L850 626 L1102 626 L703 390 L646 376 L939 584 L852 590 Z" fill="url(#metal)" stroke="url(#edge)" stroke-width="7"/>
+    <path d="M646 376 L939 584 L852 590 L575 405 Z" fill="url(#edge)" stroke="#f5f7fa" stroke-width="3"/>
+    <path d="M96 612 C300 455 485 354 664 316 C823 282 960 295 1080 330 C923 305 781 319 652 362 C466 423 280 525 96 612 Z" fill="url(#metal)" stroke="url(#edge)" stroke-width="7"/>
+    <path d="M96 612 C300 455 485 354 664 316 C823 282 960 295 1080 330" fill="none" stroke="#ffffff" stroke-width="3" opacity=".9"/>
+  </g>
+</svg>
