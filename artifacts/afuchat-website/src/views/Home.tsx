@@ -12,6 +12,7 @@ import CtaSection from '@/components/home/CtaSection';
 import BrandLogo from '@/components/layout/BrandLogo';
 import AfuChatStoreBadges from '@/components/layout/AfuChatStoreBadges';
 import PartnerLogoStrip from '@/components/layout/PartnerLogoStrip';
+import ProductLogo from '@/components/products/ProductLogo';
 import { PRODUCT_DATA } from '@/data/products';
 
 function PageFooter() {
@@ -34,7 +35,7 @@ function PageFooter() {
               {PRODUCT_DATA.slice(0, 4).map(p => (
                 <li key={p.id}>
                   <Link href={p.path} className="group flex items-center gap-2.5 text-sm text-white/38 transition-colors hover:text-white">
-                    <p.icon aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-white/50 transition-colors group-hover:text-white" />
+                    <ProductLogo product={p} decorative className="h-4 w-4 flex-shrink-0" />
                     {p.name}
                   </Link>
                 </li>
@@ -47,7 +48,7 @@ function PageFooter() {
               {PRODUCT_DATA.slice(4, 8).map(p => (
                 <li key={p.id}>
                   <Link href={p.path} className="group flex items-center gap-2.5 text-sm text-white/38 transition-colors hover:text-white">
-                    <p.icon aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-white/50 transition-colors group-hover:text-white" />
+                    <ProductLogo product={p} decorative className="h-4 w-4 flex-shrink-0" />
                     {p.name}
                   </Link>
                 </li>
