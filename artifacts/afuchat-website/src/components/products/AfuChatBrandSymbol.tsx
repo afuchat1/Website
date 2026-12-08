@@ -3,11 +3,12 @@ import { AFUCHAT_ORIGIN_LOGO } from '@/data/products';
 type AfuChatBrandSymbolProps = {
   className: string;
   label: string;
+  color?: string;
 };
 
-export default function AfuChatBrandSymbol({ className, label }: AfuChatBrandSymbolProps) {
+export default function AfuChatBrandSymbol({ className, label, color }: AfuChatBrandSymbolProps) {
   return (
-    <span className={className} role="img" aria-label={label}>
+    <span className={className} role="img" aria-label={label} style={color ? { color } : undefined}>
       <span
         aria-hidden="true"
         className="block h-full w-full bg-current"

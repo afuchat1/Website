@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { PRODUCT_DATA } from '@/data/products';
 import BrandLogo from '@/components/layout/BrandLogo';
+import ProductLogo from '@/components/products/ProductLogo';
 import AfuChatStoreBadges from '@/components/layout/AfuChatStoreBadges';
 
 function StoreButtons() {
@@ -41,7 +42,7 @@ export default function Footer() {
               {PRODUCT_DATA.slice(0, 4).map(p => (
                 <li key={p.id}>
                   <Link href={p.path} className="flex items-center gap-2.5 text-white/38 hover:text-white text-sm transition-colors group">
-                    <p.icon aria-hidden="true" className="w-4 h-4 flex-shrink-0 text-white/50 transition-colors group-hover:text-white" />
+                    <ProductLogo product={p} decorative className="w-4 h-4 flex-shrink-0" />
                     {p.name}
                   </Link>
                 </li>
@@ -56,7 +57,7 @@ export default function Footer() {
               {PRODUCT_DATA.slice(4, 8).map(p => (
                 <li key={p.id}>
                   <Link href={p.path} className="flex items-center gap-2.5 text-white/38 hover:text-white text-sm transition-colors group">
-                    <p.icon aria-hidden="true" className="w-4 h-4 flex-shrink-0 text-white/50 transition-colors group-hover:text-white" />
+                    <ProductLogo product={p} decorative className="w-4 h-4 flex-shrink-0" />
                     {p.name}
                   </Link>
                 </li>
