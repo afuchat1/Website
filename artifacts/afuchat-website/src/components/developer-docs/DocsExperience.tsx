@@ -14,7 +14,7 @@ import Footer from '@/components/layout/Footer';
 import { AFUCHAT_GUIDE_GROUPS } from '@/data/afuchat-guide-plans';
 import { illSecDeveloper } from '@/data/illustrations';
 import ConceptDiagram from './ConceptDiagram';
-import { SDKLogoDirectory, TechStackMark } from './TechStackMark';
+import { HostingTechnologyList, SDKLogoDirectory, TechStackMark } from './TechStackMark';
 import styles from './DocsExperience.module.css';
 
 export type DocsNavItem = {
@@ -36,8 +36,10 @@ export type DocsArticle = {
     id: string;
     title: string;
     body: string;
+    paragraphs?: string[];
     bullets?: string[];
     steps?: string[];
+    afterBullets?: string[];
     links?: { label: string; href: string }[];
   }>;
   illustration?: string;
@@ -333,6 +335,7 @@ export default function DocsExperience({
   const showProductionProductStatus =
     current?.href.startsWith(`${homeHref}/products/`) && current.status === 'Production';
   const isProductsIndex = current?.href === `${homeHref}/products`;
+  const isCloudHosting = current?.href === `${homeHref}/products/cloud-hosting`;
   const productItems = sections.find((group) => group.title === 'Products')?.items
     .filter((item) => item.href !== current?.href) ?? [];
   const sdkSlug = current?.breadcrumbs[0] === 'SDKs' && current.breadcrumbs.length > 1
@@ -522,7 +525,7 @@ export default function DocsExperience({
                     <span>Product status: Production</span>
                   </p>
                 )}
-                <p className={styles.articleDescription}>{current.description}</p>
+                {!isCloudHosting && <p className={styles.articleDescription}>{current.description}</p>}
               </header>
               {current.illustration && (
                 <ImageWithFallback
@@ -542,7 +545,9 @@ export default function DocsExperience({
                         </strong>
                         {section.body.slice(section.body.indexOf('. ') + 1)}
                       </p>
-                    ) : <p>{section.body}</p>}
+                    ) : (section.paragraphs ?? [section.body]).map((paragraph, index) => (
+                      <p key={`${section.id}-paragraph-${index}`}>{paragraph}</p>
+                    ))}
                     {section.id === 'diagram' && section.bullets && (
                       <ConceptDiagram title={current.title} steps={section.bullets} />
                     )}
@@ -580,6 +585,8 @@ export default function DocsExperience({
                         items={sections.find((group) => group.title === 'SDKs')?.items
                           .filter((item) => item.href !== current.href) ?? []}
                       />
+                    ) : isCloudHosting && section.id === 'supported-project-types' && section.bullets ? (
+                      <HostingTechnologyList items={section.bullets} />
                     ) : section.bullets && section.bullets.length > 0 && (
                       <ul className={styles.articleBullets}>
                         {section.bullets.map((bullet, index) => (
@@ -609,6 +616,9 @@ export default function DocsExperience({
                         ))}
                       </ul>
                     )}
+                    {section.afterBullets?.map((paragraph, index) => (
+                      <p key={`${section.id}-after-bullets-${index}`}>{paragraph}</p>
+                    ))}
                     {section.links && section.links.length > 0 && (
                       <div className={styles.articleActions}>
                         {section.links.map((link) => (

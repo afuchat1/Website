@@ -5,8 +5,10 @@ export type DocsSection = {
   id: string;
   title: string;
   body: string;
+  paragraphs?: string[];
   bullets?: string[];
   steps?: string[];
+  afterBullets?: string[];
   links?: { label: string; href: string }[];
 };
 
@@ -80,6 +82,21 @@ function section(
   };
 }
 
+function proseSection(
+  id: string,
+  title: string,
+  paragraphs: string[],
+  bullets?: string[],
+  steps?: string[],
+  afterBullets?: string[],
+): DocsSection {
+  return {
+    ...section(id, title, paragraphs[0] ?? '', bullets, undefined, steps),
+    paragraphs,
+    ...(afterBullets ? { afterBullets } : {}),
+  };
+}
+
 function createProductDoc(item: CatalogItem): DeveloperDoc {
   const marketingProduct = item.marketingProductId
     ? PRODUCT_DATA.find((product) => product.id === item.marketingProductId)
@@ -88,6 +105,7 @@ function createProductDoc(item: CatalogItem): DeveloperDoc {
   const isPayments = item.slug === 'payments';
   const isAfuChat = item.slug === 'afuchat';
   const isEngagera = item.slug === 'engagera';
+  const isCloudHosting = item.slug === 'cloud-hosting';
   const title = isPayments ? 'Payments' : item.title;
   const pageTitle = item.pageTitle ?? marketingProduct?.name ?? title;
   const tagline = marketingProduct?.tagline;
@@ -101,6 +119,18 @@ function createProductDoc(item: CatalogItem): DeveloperDoc {
   const illustrationAlt = item.slug === 'afuchat'
     ? 'AfuChat app icon'
     : marketingProduct ? `${marketingProduct.name} product illustration` : undefined;
+
+  if (isCloudHosting) {
+    return {
+      title,
+      href: toHref('products', item.slug),
+      description,
+      group: 'Products',
+      status: 'Coming soon',
+      breadcrumbs: ['Products', title],
+      sections: details.guideSections ?? [],
+    };
+  }
 
   return {
     title,
@@ -433,6 +463,222 @@ const productCatalog: CatalogItem[] = [
       security: 'The product listing names Zero Knowledge Encryption. This developer documentation does not specify algorithms, key ownership, recovery, access scopes, or sharing permissions.',
       securityBullets: ['Do not infer encryption or key-management implementation details.', 'Protect credentials and user files in any future integration.'],
       availability: 'AfuCloud has a product listing, but this developer page does not confirm public API or SDK availability. No launch date, pricing, country coverage, endpoint, package, or credential is published here.',
+    },
+  },
+  {
+    slug: 'cloud-hosting',
+    title: 'AfuCloud Hosting',
+    description: 'Welcome to AfuCloud Hosting, a frontend hosting platform by AfuChat.',
+    owner: 'AfuCloud',
+    details: {
+      guideSections: [
+        proseSection('introduction', 'Introduction', [
+          'Welcome to AfuCloud Hosting, a frontend hosting platform by AfuChat.',
+          'AfuCloud makes it possible for developers, businesses, and teams to publish their websites and frontend applications online. Connect a GitHub repository, configure your project, and deploy your website through AfuCloud.',
+          'Our goal is to make website hosting accessible and affordable, particularly for developers and businesses that need a simple way to publish their projects without managing hosting infrastructure themselves.',
+          'AfuCloud Hosting is designed around frontend deployment. It focuses on building and delivering the frontend of your application.',
+        ]),
+        proseSection('what-is-hosting', 'What is AfuCloud Hosting?', [
+          'AfuCloud Hosting is a serverless frontend hosting service.',
+          'Instead of purchasing and managing a traditional hosting server, you publish your frontend project through AfuCloud. Your project is built and prepared for deployment, and visitors can access the published website through its deployment address or connected custom domain.',
+          'AfuCloud is intended to support projects built with modern frontend technologies.',
+          'You do not need to purchase a VPS or configure a traditional shared hosting account to publish a supported frontend project.',
+        ]),
+        proseSection(
+          'hosting-works',
+          'How hosting works',
+          ['The intended deployment process is:'],
+          undefined,
+          [
+            'Create an AfuCloud project.',
+            'Connect your GitHub repository.',
+            'Select the repository containing your website.',
+            "Configure the project's build settings.",
+            'Start a deployment.',
+            'AfuCloud builds your project.',
+            'Your website becomes available through its AfuCloud deployment address.',
+            'Connect a custom domain when you want to use your own domain name.',
+          ],
+          [
+            'Future deployments can be triggered when you update your connected repository, depending on the GitHub integration and deployment features available.',
+          ],
+        ),
+        proseSection(
+          'supported-project-types',
+          'Supported project types',
+          ['AfuCloud Hosting is intended for frontend projects, including:'],
+          [
+            'HTML, CSS and JavaScript websites.',
+            'React applications.',
+            'Vue applications.',
+            'Vite projects.',
+            'Static Next.js exports.',
+            'Other compatible static frontend applications.',
+          ],
+          undefined,
+          ['Support for a framework depends on whether its output can be built and served as a static frontend website.'],
+        ),
+        proseSection('frontend-backend', 'Frontend hosting and backend services', [
+          'AfuCloud Hosting focuses on frontend hosting.',
+          'Your frontend is the part of your application that visitors see and interact with. It includes pages, layouts, styling, images and client-side application code.',
+          'Your backend handles operations such as authentication, database access, payments, server-side processing and other application logic.',
+          "AfuCloud's initial hosting offering does not include a customer database, PHP hosting, server-side rendering, backend functions or email hosting.",
+          'You can connect your frontend project to external backend services such as Supabase or Firebase when your application requires them.',
+          'AfuCloud Hosting and AfuChat Cloud storage are separate products. Hosting a website does not mean that your project automatically receives AfuChat Cloud storage services.',
+        ]),
+        proseSection(
+          'projects-and-deployments',
+          'Projects and deployments',
+          [
+            'A project represents a website or frontend application that you want to host on AfuCloud.',
+            'Each project can be connected to a GitHub repository and configured with its own build settings.',
+            'Deployments are published versions of your project.',
+            'The planned hosting experience includes:',
+          ],
+          [
+            'GitHub repository integration.',
+            'Project build configuration.',
+            'Production deployments.',
+            'Preview deployments.',
+            'Deployment history.',
+            'Custom domain connections.',
+            'HTTPS through SSL.',
+            'Environment variable configuration.',
+          ],
+          undefined,
+          ['These features describe the intended AfuCloud Hosting experience. Availability depends on the actual release of each feature.'],
+        ),
+        proseSection('custom-domains', 'Custom domains', [
+          'A custom domain allows visitors to access your website using your own domain name instead of an AfuCloud-provided address.',
+          'For example, a business can use its own domain to publish its website.',
+          'Custom domain support and the required domain configuration will be provided as the relevant hosting functionality becomes available.',
+          'Do not publish invented DNS records or configuration instructions.',
+        ]),
+        proseSection('environment-variables', 'Environment variables', [
+          'Environment variables allow developers to configure values used by their frontend projects without placing those values directly in their source code.',
+          'They may be used for configuration such as public service URLs and other frontend environment settings.',
+          'Never place private server credentials, secret API keys or database passwords in frontend environment variables. Values included in frontend builds may be visible to website visitors.',
+          'Environment variable management is a planned AfuCloud Hosting capability.',
+        ]),
+        proseSection('hosting-plans', 'AfuCloud Hosting Plans', [
+          'AfuCloud is designed to offer straightforward hosting packages with clear monthly prices.',
+          'The following are the proposed hosting plans.',
+        ]),
+        proseSection(
+          'free-plan',
+          'Free — $0/month',
+          ['Designed for individuals, beginners and developers who want to publish a small frontend project.', 'Includes:'],
+          [
+            '1 project.',
+            '250 MB storage.',
+            '1 custom domain.',
+            'Up to 100 builds per month.',
+            'GitHub integration.',
+            'Preview deployments.',
+            'SSL/HTTPS.',
+            'Environment variable configuration.',
+            'An AfuCloud subdomain.',
+            'Community support.',
+          ],
+        ),
+        proseSection(
+          'starter-plan',
+          'Starter — $3/month',
+          ['Designed for developers and small businesses hosting a few websites.', 'Includes:'],
+          [
+            '3 projects.',
+            '2 GB storage.',
+            'Up to 3 custom domains.',
+            'Up to 300 builds per month.',
+            'GitHub integration.',
+            'Preview deployments.',
+            'SSL/HTTPS.',
+            'Environment variable configuration.',
+            'Deployment history.',
+          ],
+        ),
+        proseSection(
+          'business-plan',
+          'Business — $8/month',
+          ['Designed for growing businesses and developers managing several projects.', 'Includes:'],
+          [
+            '10 projects.',
+            '10 GB storage.',
+            'Up to 10 custom domains.',
+            'Up to 1,000 builds per month.',
+            'GitHub integration.',
+            'Preview deployments.',
+            'SSL/HTTPS.',
+            'Environment variable configuration.',
+            'Deployment history.',
+            'Deployment rollback.',
+            'Analytics.',
+            'Priority support.',
+          ],
+        ),
+        proseSection(
+          'agency-plan',
+          'Agency — $20/month',
+          ['Designed for agencies and teams managing websites for multiple clients.', 'Includes:'],
+          [
+            '30 projects.',
+            '30 GB storage.',
+            'Up to 30 custom domains.',
+            'Up to 3,000 builds per month.',
+            'GitHub integration.',
+            'Preview deployments.',
+            'SSL/HTTPS.',
+            'Environment variable configuration.',
+            'Deployment history.',
+            'Deployment rollback.',
+            'Analytics.',
+            'Client project management.',
+            'Priority support.',
+          ],
+          undefined,
+          ['All prices and package limits above are proposed pricing and product specifications. They must not be presented as proof that paid subscriptions, billing, or all listed features are already operational.'],
+        ),
+        proseSection(
+          'hosting-limits',
+          'Understanding the hosting limits',
+          [],
+          [
+            'Projects: The maximum number of separate websites or frontend applications you can host under your plan.',
+            'Storage: The allocated storage available for your hosted project files.',
+            'Custom domains: The maximum number of custom domain names you can connect under your plan.',
+            'Builds per month: The number of project build operations included in your monthly plan.',
+            'Preview deployments: Temporary deployment versions used to review changes before publishing them as the production version.',
+            'Production deployment: The published version of your website intended for visitors.',
+          ],
+        ),
+        proseSection('traditional-hosting', 'Is AfuCloud traditional shared hosting?', [
+          'No. AfuCloud Hosting is designed around frontend builds and deployments rather than traditional shared hosting accounts.',
+          'Traditional shared hosting commonly provides a hosting account where users can upload website files and may receive services such as PHP, databases and email, depending on the provider.',
+          "AfuCloud's initial hosting offering focuses on frontend projects. It is not being presented as a replacement for every type of traditional hosting.",
+        ]),
+        proseSection('vps-hosting', 'Does AfuCloud provide VPS hosting?', [
+          'The hosting plans described in this documentation are frontend hosting plans, not VPS packages.',
+          'AfuCloud VPS hosting is not included in this initial offering.',
+        ]),
+        section('email-hosting', 'Does AfuCloud provide email hosting?', 'No. Email hosting is not included in these frontend hosting packages.'),
+        proseSection('complete-application', 'Can I host a complete application?', [
+          'You can host the frontend of an application that connects to a backend service.',
+          "However, AfuCloud's initial hosting offering does not provide the backend infrastructure, database or server-side functions needed to run every type of application independently.",
+        ]),
+        proseSection('custom-domain-faq', 'Can I use my own domain?', [
+          'Custom domain support is part of the planned hosting experience. The availability of this functionality depends on the actual release of the relevant features.',
+        ]),
+        section('manage-server', 'Do I need to manage a server?', "The purpose of AfuCloud's frontend hosting model is to let developers publish supported frontend projects without managing a traditional hosting server themselves."),
+        proseSection('hosting-availability', 'Is AfuCloud Hosting available now?', [
+          'AfuCloud Hosting is under development and its infrastructure and hosting capabilities are subject to release.',
+          'The plans and features in this documentation describe the proposed product offering. Do not imply that customers can already deploy live projects, purchase subscriptions or use unreleased features.',
+        ]),
+        proseSection('hosting-goal', 'Our goal', [
+          'AfuCloud aims to make frontend hosting simple and affordable.',
+          'We want developers, startups, businesses and agencies to have an accessible way to publish their websites and frontend applications without the complexity and cost of managing traditional hosting infrastructure.',
+          'AfuCloud — Hosting made accessible.',
+        ]),
+      ],
     },
   },
   {
