@@ -13,7 +13,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Footer from '@/components/layout/Footer';
 import { AFUCHAT_GUIDE_GROUPS } from '@/data/afuchat-guide-plans';
 import { illSecDeveloper } from '@/data/illustrations';
+import { AFUCHAT_ORIGIN_LOGO } from '@/data/products';
 import ConceptDiagram from './ConceptDiagram';
+import AfuChatBrandSymbol from '../products/AfuChatBrandSymbol';
 import { HostingTechnologyList, SDKLogoDirectory, TechStackMark } from './TechStackMark';
 import styles from './DocsExperience.module.css';
 
@@ -528,11 +530,18 @@ export default function DocsExperience({
                 {!isCloudHosting && <p className={styles.articleDescription}>{current.description}</p>}
               </header>
               {current.illustration && (
-                <ImageWithFallback
-                  src={current.illustration}
-                  alt={current.illustrationAlt ?? ''}
-                  className={current.illustration.startsWith('/illustrations/docs/') ? styles.productIllustration : undefined}
-                />
+                current.illustration === AFUCHAT_ORIGIN_LOGO ? (
+                  <AfuChatBrandSymbol
+                    className={styles.afuchatSymbolIllustration}
+                    label={current.illustrationAlt ?? 'AfuChat unified brand symbol'}
+                  />
+                ) : (
+                  <ImageWithFallback
+                    src={current.illustration}
+                    alt={current.illustrationAlt ?? ''}
+                    className={current.illustration.startsWith('/illustrations/docs/') ? styles.productIllustration : undefined}
+                  />
+                )
               )}
               <div className={styles.articleBody}>
                 {current.sections.map((section) => (

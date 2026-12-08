@@ -31,9 +31,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: socialImage,
-          width: product.id === 'afuchat' ? 1305 : 1200,
-          height: product.id === 'afuchat' ? 1205 : 630,
-          alt: product.id === 'afuchat' ? 'Official AfuChat product logo' : `${product.name} by AfuChat, ${product.tagline}`,
+          width: product.id === 'afuchat' ? 1254 : 1200,
+          height: product.id === 'afuchat' ? 1254 : 630,
+          alt: product.id === 'afuchat' ? 'AfuChat unified brand symbol' : `${product.name} by AfuChat, ${product.tagline}`,
         },
       ],
     },

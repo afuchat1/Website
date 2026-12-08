@@ -11,7 +11,7 @@ import {
 
 export type ProductIcon = LucideIcon;
 
-export const AFUCHAT_ORIGIN_LOGO = '/assets/afuchat-product-logo-blue.png';
+export const AFUCHAT_ORIGIN_LOGO = '/assets/afuchat-unified-brand-symbol.svg';
 
 export interface ProductData {
   id: string;
@@ -82,8 +82,8 @@ export const PRODUCT_DATA: ProductData[] = [
     bgColor: "#F0EFFF",
     path: "/products/afuchat",
     icon: MessageCircle,
-    illustration: "/assets/afuchat-app-icon.png",
-    icon3d: "/assets/afuchat-app-icon.png",
+    illustration: AFUCHAT_ORIGIN_LOGO,
+    icon3d: AFUCHAT_ORIGIN_LOGO,
     documentationLinks: [{
       title: 'AfuChat platform guide',
       description: 'A feature-by-feature guide to the AfuChat mobile platform.',

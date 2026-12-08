@@ -3,7 +3,6 @@
 
 // ── 3-D product icons ─────────────────────────────────────────────────────
 export const icon3dAfumail   = '/illustrations/icon3d-afumail.webp';
-export const icon3dAfuchat   = '/illustrations/icon3d-afuchat.webp';
 export const icon3dAfuai     = '/illustrations/icon3d-afuai.webp';
 export const icon3dAfucloud  = '/illustrations/icon3d-afucloud.webp';
 export const icon3dAfumovies = '/illustrations/icon3d-afumovies.webp';

@@ -112,12 +112,12 @@ function createProductDoc(item: CatalogItem): DeveloperDoc {
   const description = isAfuChat ? item.description : marketingProduct?.description ?? item.description;
   const capabilities = details.capabilities ?? marketingProduct?.features ?? item.capabilities ?? [];
   const illustration = item.slug === 'afuchat'
-    ? '/assets/afuchat-app-icon.png'
+    ? '/assets/afuchat-unified-brand-symbol.svg'
     : marketingProduct
       ? productDocIllustrations[marketingProduct.id] ?? marketingProduct.illustration
       : undefined;
   const illustrationAlt = item.slug === 'afuchat'
-    ? 'AfuChat app icon'
+    ? 'AfuChat unified brand symbol'
     : marketingProduct ? `${marketingProduct.name} product illustration` : undefined;
 
   if (isCloudHosting) {
