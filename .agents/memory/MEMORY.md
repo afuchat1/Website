@@ -2,3 +2,4 @@
 - [Next.js on Replit dev setup](nextjs-replit-dev.md) — key quirks for running Next.js App Router in Replit's proxied iframe environment.
 - [next/font/google hydration fix](next-font-google-hydration.md) — next/font/google causes React 19 hydration mismatch on Replit; use direct Google Fonts <link> tag instead.
 - [AfuChat product source](afuchat-product-source.md) — Use the AfuChat app repository as the reference for its official logo and supported product features.
+- [Company naming](company-naming.md) — Use “ATL Uganda” for the abbreviated brand; “AfuChat Technologies Limited” stays unchanged.

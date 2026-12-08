@@ -66,7 +66,7 @@ export default function Partners() {
           </h2>
           <p className="text-[var(--platform-muted)] text-sm sm:text-base leading-relaxed">
             Our network includes brands built by ATL Uganda and organizations whose platforms we host
-            on ATL infrastructure. The relationship varies by partner; each listing represents a
+            on ATL Uganda infrastructure. The relationship varies by partner; each listing represents a
             real connection to AfuChat Technologies Limited.
           </p>
         </div>
@@ -105,15 +105,15 @@ export default function Partners() {
         <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10">
           <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Why build with us?</h2>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--platform-muted)] sm:text-base">
-            We develop our own digital brands and host partner platforms on ATL infrastructure.
+            We develop our own digital brands and host partner platforms on ATL Uganda infrastructure.
             Whether you need a product built, an existing platform hosted, or another defined
             collaboration, we agree on the scope and responsibilities before work begins.
           </p>
         </motion.div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
             {[
-              { icon: Layers, color: '#1F95FF', title: 'Products built by ATL', desc: 'We create digital brands and products with a clear identity, audience, and purpose.' },
-              { icon: Puzzle, color: '#16C784', title: 'ATL infrastructure', desc: 'We host partner platforms on ATL infrastructure, giving their digital services a place to run.' },
+              { icon: Layers, color: '#1F95FF', title: 'Products built by ATL Uganda', desc: 'We create digital brands and products with a clear identity, audience, and purpose.' },
+              { icon: Puzzle, color: '#16C784', title: 'ATL Uganda infrastructure', desc: 'We host partner platforms on ATL Uganda infrastructure, giving their digital services a place to run.' },
               { icon: MessageCircle, color: '#F59E0B', title: 'Build and hosting', desc: 'Where a project needs both, product development and hosting can be discussed together.' },
               { icon: FileCheck2, color: '#EC4899', title: 'Defined responsibilities', desc: 'We agree on development, hosting, operating responsibilities, and availability before work begins.' },
             ].map((item, i) => (
@@ -129,12 +129,12 @@ export default function Partners() {
       {/* Programs */}
       <div className="max-container container-pad py-16 sm:py-20">
         <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Ways to work with ATL</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Ways to work with ATL Uganda</h2>
         </motion.div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
             {[
-              { title: 'Product Development', desc: 'Discuss building a digital product or brand with ATL. Project scope, responsibilities, and ownership are agreed before work begins.', link: 'Share a proposal →' },
-              { title: 'Platform Hosting', desc: 'Discuss hosting an existing organization’s platform on ATL infrastructure. Requirements, availability, and responsibilities are confirmed before onboarding.', link: 'Share a proposal →' },
+              { title: 'Product Development', desc: 'Discuss building a digital product or brand with ATL Uganda. Project scope, responsibilities, and ownership are agreed before work begins.', link: 'Share a proposal →' },
+              { title: 'Platform Hosting', desc: 'Discuss hosting an existing organization’s platform on ATL Uganda infrastructure. Requirements, availability, and responsibilities are confirmed before onboarding.', link: 'Share a proposal →' },
               { title: 'Technology Partners', desc: 'Discuss potential integrations. Work only with interfaces and technical documentation that are publicly available for the product involved.', link: 'Share a proposal →' },
               { title: 'Reseller Partners', desc: 'Explore whether one or more AfuChat products fit your customers. Product availability and commercial terms are confirmed before any agreement.', link: 'Share a proposal →' },
               { title: 'Media Partners', desc: 'Discuss content and distribution opportunities related to AfuNews or AfuMovies. Rights, regions, and terms must be agreed individually.', link: 'Share a proposal →' },
