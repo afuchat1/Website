@@ -16,6 +16,7 @@ export const PARTNER_BRANDS: PartnerBrand[] = [
     image: '/partners/ngabo.png',
     width: 567,
     height: 567,
+    website: 'https://ngabomma.org',
   },
   {
     slug: 'honeybee-ministries',
@@ -24,6 +25,7 @@ export const PARTNER_BRANDS: PartnerBrand[] = [
     image: '/partners/honeybee-ministries.png',
     width: 395,
     height: 373,
+    website: 'https://honeybeeministriesug.org',
   },
   {
     slug: 'ajs-digital-services',
@@ -32,6 +34,7 @@ export const PARTNER_BRANDS: PartnerBrand[] = [
     image: '/partners/ajs-digital-services.png',
     width: 484,
     height: 183,
+    website: 'https://ajsdigitalservices.com',
   },
   {
     slug: 'mindset-media-radio',
@@ -40,6 +43,7 @@ export const PARTNER_BRANDS: PartnerBrand[] = [
     image: '/partners/mindset-media-radio.png',
     width: 175,
     height: 180,
+    website: 'https://mmradioug.org',
   },
   {
     slug: 'sabula-shoe-spot',
