@@ -139,7 +139,7 @@ button {
   margin: 0;
   padding: 0;
   list-style: none;
-  animation: partners-slide 42s linear infinite;
+  animation: partners-slide 36s linear infinite;
 }
 
 .partners-marquee:hover .partners-track,
@@ -239,7 +239,7 @@ button {
   }
 
   .partners-track {
-    animation-duration: 36s;
+    animation-duration: 32s;
   }
 
   .partner-logo-toggle,

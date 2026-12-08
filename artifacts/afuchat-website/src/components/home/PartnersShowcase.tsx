@@ -77,6 +77,10 @@ export default function PartnersShowcase() {
       />
       <div className="partners-showcase-heading">
         <h2 id="partners-showcase-title">Our partners</h2>
+        <p>
+          We work alongside organizations across technology, community services, media, and retail.
+          Their different strengths connect our products with the people and businesses they serve.
+        </p>
       </div>
       <div className="partners-marquee" aria-label="Partner logos">
         <ul className="partners-track">
