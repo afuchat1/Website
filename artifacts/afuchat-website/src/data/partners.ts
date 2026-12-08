@@ -52,7 +52,7 @@ export const PARTNER_BRANDS: PartnerBrand[] = [
   {
     slug: 'kamorix',
     name: 'Kamorix',
-    description: 'A partner brand represented by its angular K emblem.',
+    description: 'An automotive and industrial-equipment business in Gulu City, Uganda, sourcing vehicles, machinery, equipment, and automotive spare parts.',
     image: '/partners/kamorix.svg',
     width: 1200,
     height: 760,
