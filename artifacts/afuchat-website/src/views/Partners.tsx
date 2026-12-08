@@ -5,6 +5,7 @@ import { illSecEcosystem, illSecContact } from '@/data/illustrations';
 import { FileCheck2, Layers, MessageCircle, Puzzle } from 'lucide-react';
 import Link from 'next/link';
 import Footer from '@/components/layout/Footer';
+import { PARTNER_BRANDS } from '@/data/partners';
 
 function preparePartnerApplication(event: FormEvent<HTMLFormElement>) {
   event.preventDefault();
@@ -57,6 +58,41 @@ export default function Partners() {
           </motion.div>
         </div>
       </div>
+
+      <section aria-labelledby="partners-directory-title" className="max-container container-pad pb-16 sm:pb-20">
+        <div className="mb-8 max-w-3xl">
+          <h2 id="partners-directory-title" className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
+            Our partners
+          </h2>
+          <p className="text-[var(--platform-muted)] text-sm sm:text-base leading-relaxed">
+            These organizations and brands are partners of AfuChat Technologies Limited. Each brings
+            its own experience and community across technology, community services, media, retail,
+            and other areas.
+          </p>
+        </div>
+        <ul className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {PARTNER_BRANDS.map((partner) => (
+            <li id={`partner-${partner.slug}`} key={partner.slug} className="flex items-start gap-4">
+              <img
+                src={partner.image}
+                alt={`${partner.name}, partner of AfuChat Technologies Limited`}
+                width={partner.width}
+                height={partner.height}
+                loading="lazy"
+                decoding="async"
+                className="h-12 w-12 shrink-0 object-contain"
+              />
+              <div>
+                <h3 className="text-base font-semibold text-white">{partner.name}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--platform-muted)]">{partner.description}</p>
+                <p className="mt-2 text-xs font-medium text-[var(--platform-muted)]">
+                  Partner of AfuChat Technologies Limited
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {/* Why partner */}
       <div className="max-container container-pad py-16 sm:py-20">

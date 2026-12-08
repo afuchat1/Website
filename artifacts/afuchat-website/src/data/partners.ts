@@ -1,4 +1,5 @@
 export type PartnerBrand = {
+  slug: string;
   name: string;
   description: string;
   image: string;
@@ -8,6 +9,7 @@ export type PartnerBrand = {
 
 export const PARTNER_BRANDS: PartnerBrand[] = [
   {
+    slug: 'ngabo-mma-network-ministries',
     name: 'NGABO (MMA) Network & Ministries',
     description: 'A Ugandan ministry and community organization offering leadership training, counseling, technology awareness, and business coaching.',
     image: '/partners/ngabo.png',
@@ -15,6 +17,7 @@ export const PARTNER_BRANDS: PartnerBrand[] = [
     height: 567,
   },
   {
+    slug: 'honeybee-ministries',
     name: 'Honeybee Ministries',
     description: 'A Ugandan community organization supporting children with special needs, vulnerable young people, and families.',
     image: '/partners/honeybee-ministries.png',
@@ -22,6 +25,7 @@ export const PARTNER_BRANDS: PartnerBrand[] = [
     height: 373,
   },
   {
+    slug: 'ajs-digital-services',
     name: 'AJS Digital Services & IT Solutions',
     description: 'An ICT training academy and digital services provider based in Entebbe.',
     image: '/partners/ajs-digital-services.png',
@@ -29,6 +33,7 @@ export const PARTNER_BRANDS: PartnerBrand[] = [
     height: 183,
   },
   {
+    slug: 'mindset-media-radio',
     name: 'Mindset Media Radio',
     description: 'An Entebbe radio station with programming in English and Luganda, news, and community content.',
     image: '/partners/mindset-media-radio.png',
@@ -36,6 +41,7 @@ export const PARTNER_BRANDS: PartnerBrand[] = [
     height: 180,
   },
   {
+    slug: 'sabula-shoe-spot',
     name: 'Sabula Shoe Spot',
     description: 'A footwear retailer based in Uganda.',
     image: '/partners/sabula-shoe-spot.png',
@@ -43,6 +49,7 @@ export const PARTNER_BRANDS: PartnerBrand[] = [
     height: 165,
   },
   {
+    slug: 'kamorix',
     name: 'Kamorix',
     description: 'A partner brand represented by its angular K emblem.',
     image: '/partners/kamorix.svg',
@@ -50,3 +57,23 @@ export const PARTNER_BRANDS: PartnerBrand[] = [
     height: 760,
   },
 ];
+
+const SITE_URL = 'https://afuchat.com';
+
+export const PARTNER_LIST_STRUCTURED_DATA = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'AfuChat Technologies Limited partners',
+  numberOfItems: PARTNER_BRANDS.length,
+  itemListElement: PARTNER_BRANDS.map((partner, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/partners#partner-${partner.slug}`,
+      url: `${SITE_URL}/partners#partner-${partner.slug}`,
+      name: partner.name,
+      description: `${partner.name} is a partner of AfuChat Technologies Limited. ${partner.description}`,
+    },
+  })),
+};

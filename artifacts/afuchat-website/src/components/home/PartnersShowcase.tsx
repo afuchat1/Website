@@ -1,22 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { PARTNER_BRANDS } from '@/data/partners';
-
-const partnerListJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: 'AfuChat Technologies Limited partners',
-  itemListElement: PARTNER_BRANDS.map((partner, index) => ({
-    '@type': 'ListItem',
-    position: index + 1,
-    item: {
-      '@type': 'Organization',
-      name: partner.name,
-      description: partner.description,
-    },
-  })),
-};
+import { PARTNER_BRANDS, PARTNER_LIST_STRUCTURED_DATA } from '@/data/partners';
 
 function PartnerCard({ partner, colored, onToggle, duplicate = false }: {
   partner: (typeof PARTNER_BRANDS)[number];
@@ -73,7 +58,7 @@ export default function PartnersShowcase() {
     <section className="partners-showcase" aria-labelledby="partners-showcase-title">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(partnerListJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(PARTNER_LIST_STRUCTURED_DATA).replace(/</g, '\\u003c') }}
       />
       <div className="partners-showcase-heading">
         <h2 id="partners-showcase-title">Our partners</h2>
